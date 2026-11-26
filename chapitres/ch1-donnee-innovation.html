@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 1. De la Fintech à l’IA générative | Finance augmentée</title>
+<meta name="description" content="Révolution de la donnée, économie de la donnée, qualité et gouvernance, Big Data, Smart Data et Open Data, automatiser ou augmenter, types d’innovation, dilemme de l’innovateur, diffusion des innovations et test diagnostique.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch1">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">1</span><h1>De la Fintech à l’IA générative</h1></div>
+  <p class="chapeau">La donnée comme ressource économique, les conditions de sa qualité et de son ouverture, la distinction entre automatiser et augmenter, et les cadres d’analyse de l’innovation qui serviront tout au long du cours.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Définir la donnée, en caractériser les propriétés économiques et en mesurer la qualité.</li>
+    <li>Distinguer Big Data, Smart Data et Open Data et situer le cadre européen de l’ouverture et du partage des données.</li>
+    <li>Analyser un processus financier tâche par tâche pour déterminer ce qui peut être automatisé et ce qui peut être augmenté.</li>
+    <li>Distinguer innovations incrémentales, radicales et disruptives et expliquer le dilemme de l’innovateur.</li>
+    <li>Modéliser la diffusion d’une innovation.</li>
+    <li>Évaluer vos acquis de départ grâce au test diagnostique.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>La finance a toujours été une industrie de l’information : un prêt est une décision prise sous incertitude, un prix de marché agrège des informations dispersées, un audit vérifie la fidélité d’une représentation chiffrée. Ce qui a changé au cours des deux dernières décennies n’est donc pas l’importance de l’information, mais le volume, la variété et la vitesse des données disponibles, le coût de leur traitement et la capacité des algorithmes à en extraire des prédictions, puis, avec l’intelligence artificielle générative, à produire du texte, du code et des synthèses. Les fintechs ont été la première manifestation visible de ce changement ; l’intelligence artificielle générative en est la plus récente.</p>
+
+<p>Ce chapitre d’ouverture pose deux questions qui structurent la suite du cours. La première porte sur la ressource : pourquoi la donnée est-elle devenue centrale, et à quelles conditions crée-t-elle de la valeur ? La seconde porte sur le changement : comment analyser l’effet d’une technologie sur les métiers de la finance et sur la position concurrentielle des acteurs établis ? La section 1.1 traite de la donnée, la section 1.2 de ses grandes catégories et de son cadre juridique, la section 1.3 de la distinction entre automatiser et augmenter, la section 1.4 des types d’innovation et de leur diffusion, la section 1.5 de la trajectoire qui mène des fintechs à l’intelligence artificielle générative. Le chapitre se termine par le test diagnostique de la séance 1.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s1-1"><span class="num">1.1</span>La révolution de la donnée</h2>
+
+<h3 id="s1-1-1"><span class="num">1.1.1</span>Définitions</h3>
+
+<p>Une donnée est l’enregistrement d’un fait (un montant, une date, un identifiant, un texte, une image). L’information naît de la mise en contexte des données (le montant est celui d’une facture impayée depuis soixante jours), et la connaissance de leur interprétation au regard d’un modèle (ce retard est typique d’un client en difficulté). On distingue les données structurées, organisées en champs prédéfinis comme dans une base de données ou un fichier des écritures comptables, et les données non structurées, comme les contrats, les courriels, les rapports annuels ou les enregistrements d’appels, qui représentent la plus grande part de l’information des entreprises et que l’intelligence artificielle générative rend désormais exploitables. On distingue aussi les données personnelles, qui se rapportent à une personne physique identifiée ou identifiable et relèvent du règlement général sur la protection des données, et les données non personnelles. En finance, on oppose enfin les données traditionnelles (comptables, de marché, de crédit) et les données dites alternatives (flux bancaires, empreinte numérique, images satellites, textes), dont le chapitre 4 a montré l’apport au scoring.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Donnée</b>Un montant de 12 400 euros, une date, un identifiant client</div><div class="etape "><b>Information</b>Une facture impayée depuis soixante jours</div><div class="etape "><b>Connaissance</b>Un retard typique d’un client en difficulté</div><div class="etape accent"><b>Décision</b>Relance, provision, révision de la limite de crédit</div></div><figcaption><b>Schéma 1.1.</b> De la donnée à la décision. Chaque étape ajoute du contexte ou un modèle d’interprétation ; la valeur n’apparaît qu’au moment de la décision.</figcaption></figure>
+
+
+<h3 id="s1-1-2"><span class="num">1.1.2</span>L’économie de la donnée</h3>
+
+<p>La propriété économique fondamentale de la donnée est sa non-rivalité : un même historique de transactions peut être utilisé simultanément par plusieurs modèles ou plusieurs entreprises sans s’épuiser, contrairement à un bien matériel. Jones et Tonetti montrent que la non-rivalité engendre des rendements croissants et des gains sociaux potentiellement importants à un usage large des données ; ils montrent aussi que, par crainte de la destruction créatrice, les entreprises peuvent être incitées à thésauriser leurs données, ce qui conduit à une utilisation inefficace, et qu’attribuer aux consommateurs des droits sur leurs données peut rapprocher l’allocation de l’optimum <cite data-ref="jones2020">(Jones et Tonetti, 2020)</cite>. Ce résultat éclaire directement deux politiques étudiées dans le cours : l’open banking, qui oblige les banques à partager les données de compte avec l’accord du client (chapitre 2), et le droit à la portabilité.</p>
+
+<p>Deux autres caractéristiques complètent le tableau. La collecte, le nettoyage et la structuration des données représentent des coûts fixes importants, alors que le coût marginal d’un usage supplémentaire est faible, ce qui favorise les acteurs de grande taille. Et la valeur d’une donnée dépend de son usage : un même jeu de données est presque sans valeur pour une décision et décisif pour une autre, ce qui rend son évaluation comptable difficile et explique qu’elle figure rarement au bilan.</p>
+
+<h3 id="s1-1-3"><span class="num">1.1.3</span>Collecter et structurer : la qualité et la gouvernance des données</h3>
+
+<p>Un modèle ne vaut pas mieux que les données qui l’alimentent. La qualité d’un jeu de données s’apprécie selon plusieurs dimensions, que l’on mesure par des indicateurs simples : l’exactitude (la donnée correspond-elle à la réalité), la complétude (les champs obligatoires sont-ils renseignés), la validité (respectent-ils le format et les valeurs admises), l’unicité (chaque entité n’est-elle enregistrée qu’une fois), la cohérence (les données concordent-elles d’un système à l’autre) et l’actualité (sont-elles à jour au moment de la décision). La gouvernance des données organise les responsabilités correspondantes : un propriétaire métier pour chaque domaine de données, des règles de qualité documentées, une traçabilité de l’origine et des transformations de chaque donnée, un référentiel unique des données de base (clients, fournisseurs, comptes).</p>
+<div class="tableau-conteneur"><table><caption>Tableau 1.1. Les dimensions de la qualité des données</caption><thead><tr><th>Dimension</th><th>Question posée</th><th>Indicateur</th><th>Exemple en finance</th></tr></thead><tbody><tr><td>Exactitude</td><td>La donnée correspond-elle à la réalité ?</td><td>Taux d’écart avec une source de référence</td><td>IBAN fournisseur conforme au relevé d’identité bancaire</td></tr><tr><td>Complétude</td><td>Les champs obligatoires sont-ils renseignés ?</td><td>Part des champs obligatoires renseignés</td><td>SIREN présent dans chaque fiche client</td></tr><tr><td>Validité</td><td>Les valeurs respectent-elles le format et le domaine admis ?</td><td>Part des valeurs conformes</td><td>Dates valides, codes pays normalisés</td></tr><tr><td>Unicité</td><td>Chaque entité n’est-elle enregistrée qu’une fois ?</td><td>Part des enregistrements sans doublon</td><td>Un même client sous deux raisons sociales</td></tr><tr><td>Cohérence</td><td>Les données concordent-elles d’un système à l’autre ?</td><td>Écarts entre systèmes</td><td>Chiffre d’affaires du reporting égal à celui de la comptabilité</td></tr><tr><td>Actualité</td><td>Les données sont-elles à jour au moment de la décision ?</td><td>Ancienneté de la dernière mise à jour</td><td>Adresse de facturation vérifiée depuis moins de trois ans</td></tr></tbody></table></div>
+
+
+<p>Le secteur bancaire a été conduit à formaliser ces exigences après la crise financière de 2007-2008, au cours de laquelle de nombreuses banques s’étaient révélées incapables d’agréger rapidement leurs expositions aux risques. Le Comité de Bâle a publié en 2013 des principes pour l’agrégation des données de risque et la production des rapports sur les risques, qui portent sur la gouvernance, l’architecture des données, l’exactitude, l’exhaustivité, l’actualité et l’adaptabilité <cite data-ref="bcbs239">(Comité de Bâle sur le contrôle bancaire, 2013)</cite>. Ces principes s’appliquent d’abord aux grandes banques systémiques, mais leur logique vaut pour toute direction financière qui veut fonder ses décisions sur ses données. L’exercice 1.1 fait calculer des indicateurs de qualité.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-1-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="1.1"></div></div>
+<h2 id="s1-2"><span class="num">1.2</span>Big Data, Smart Data, Open Data</h2>
+
+<p>Le terme de Big Data désigne des ensembles de données que leur volume, leur vitesse de production et leur variété rendent impossibles à traiter avec les outils classiques ; on y ajoute souvent la véracité, c’est-à-dire la fiabilité incertaine des sources, et la valeur. En finance, les flux de transactions de paiement, les données de marché à haute fréquence ou les journaux d’activité des applications relèvent de cette catégorie. Le terme de Smart Data, moins normalisé, désigne le mouvement inverse : sélectionner, qualifier et structurer, parmi la masse disponible, les données pertinentes pour une décision donnée. La plupart des usages de la finance d’entreprise relèvent davantage du second que du premier : un contrôleur de gestion a rarement un problème de volume, mais souvent un problème de qualité et de cohérence.</p>
+
+<p>L’Open Data désigne la mise à disposition de données réutilisables librement par tous. Dans l’Union européenne, la directive (UE) 2019/1024 du 20 juin 2019 encadre l’ouverture et la réutilisation des informations du secteur public <cite data-ref="opendata2019">(Directive (UE) 2019/1024, 2019)</cite>. Elle a introduit la notion d’ensembles de données de forte valeur, dont la liste et les modalités de publication gratuite ont été fixées par le règlement d’exécution (UE) 2023/138, applicable depuis juin 2024 <cite data-ref="hvd2023">(Règlement d’exécution (UE) 2023/138, 2023)</cite> ; parmi ces ensembles figurent les données sur les entreprises et leur propriété, qui intéressent directement l’analyse financière et la connaissance des clients. Le règlement (UE) 2023/2854 sur les données, applicable depuis le 12 septembre 2025, complète ce dispositif pour les données privées : il organise notamment l’accès des utilisateurs aux données générées par leurs produits connectés et facilite le changement de fournisseur de services d’informatique en nuage <cite data-ref="dataact2023">(Commission européenne, s. d.)</cite>. Ce cadre est en cours de simplification : la Commission a proposé en novembre 2025 un règlement dit omnibus numérique qui regrouperait plusieurs de ces textes, dont la directive sur les données ouvertes, au sein du règlement sur les données <cite data-ref="omnibus2025">(Commission européenne, 2025)</cite>.</p>
+
+<!-- ===================================================================== -->
+
+<div class="tableau-conteneur"><table><caption>Tableau 1.2. Big Data, Smart Data et Open Data</caption><thead><tr><th></th><th>Big Data</th><th>Smart Data</th><th>Open Data</th></tr></thead><tbody><tr><td>Idée centrale</td><td>Volume, vitesse et variété hors de portée des outils classiques</td><td>Sélection et qualification des données utiles à une décision</td><td>Données librement réutilisables par tous</td></tr><tr><td>Exemple en finance</td><td>Flux de transactions de paiement, données de marché à haute fréquence</td><td>Indicateurs de trésorerie fiables pour le comité de direction</td><td>Données sur les entreprises et leur propriété</td></tr><tr><td>Enjeu principal</td><td>Infrastructure et coût de traitement</td><td>Qualité, gouvernance, pertinence</td><td>Réutilisation, interopérabilité, protection des données personnelles</td></tr><tr><td>Cadre juridique</td><td>RGPD si données personnelles</td><td>RGPD, règles sectorielles</td><td>Directive (UE) 2019/1024, règlement d’exécution (UE) 2023/138, règlement sur les données</td></tr></tbody></table></div>
+<h2 id="s1-3"><span class="num">1.3</span>Finance augmentée : automatiser ou augmenter</h2>
+
+<p>L’effet d’une technologie sur le travail s’analyse au niveau des tâches plutôt que des métiers. Autor, Levy et Murnane ont montré que l’informatisation se substitue aux tâches cognitives et manuelles routinières, qui peuvent être décrites par des règles explicites, et complète les tâches non routinières de résolution de problèmes et de communication complexe ; une part importante de son effet passe par la transformation du contenu des métiers eux-mêmes plutôt que par la disparition de métiers entiers <cite data-ref="autor2003">(Autor et al., 2003)</cite>. Les technologies étudiées dans ce cours déplacent cette frontière : l’apprentissage automatique prend en charge des tâches de prédiction sans règle explicite, et l’intelligence artificielle générative des tâches de rédaction, de synthèse et de codage qui relevaient jusque-là du travail non routinier.</p>
+<figure class="schema"><div class="matrice"><div></div><div class="axe">Routinière</div><div class="axe">Non routinière</div><div class="axe vertical">Cognitive</div><div class="case forte"><b>Automatisation</b>Rapprochements, saisie, contrôles de cohérence, calculs de reporting</div><div class="case "><b>Augmentation</b>Analyse, rédaction de commentaires, synthèse documentaire, arbitrage</div><div class="axe vertical">Manuelle ou relationnelle</div><div class="case forte"><b>Automatisation</b>Tri et numérisation du courrier, traitement des chèques</div><div class="case faible"><b>Jugement humain</b>Négociation, relation avec un client en difficulté, décision engageant la responsabilité</div></div><figcaption><b>Schéma 1.2.</b> L’analyse par les tâches : l’informatisation se substitue aux tâches routinières et complète les tâches non routinières ; l’IA générative étend son champ à une partie des tâches cognitives non routinières.</figcaption></figure>
+
+
+<p>Automatiser une tâche, c’est la confier entièrement à la machine, l’humain n’intervenant que sur les exceptions et le contrôle ; augmenter une tâche, c’est la faire accomplir par l’humain avec l’aide d’un outil qui le rend plus rapide ou plus précis. La distinction a une conséquence quantitative simple mais souvent négligée.</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 1.1 (accélération d’un processus, sous la forme de la loi d’Amdahl)</span>
+  <p>Soit un processus dont une fraction \(f\) du temps de traitement est accélérée d’un facteur \(s > 1\), le reste étant inchangé. Le facteur d’accélération du processus est :</p>
+  \[ \begin{gathered} A(f, s) = \frac{1}{(1 - f) + f / s} \\ \text{et} \\ \lim_{s \to \infty} A(f, s) = \frac{1}{1 - f} \end{gathered} \]
+</div>
+<div class="demonstration">
+  <span class="etiquette">Démonstration.</span> En normalisant à 1 le temps initial, le nouveau temps est \((1 - f) + f/s\), dont l’inverse est le facteur d’accélération. Lorsque \(s\) tend vers l’infini, \(f/s\) tend vers zéro. <span class="cqfd">□</span>
+</div>
+
+<p>Même une automatisation parfaite d’une partie du processus ne peut réduire le temps total en dessous de la part non traitée : si 60 % du temps de clôture mensuelle est automatisable, la clôture ne peut au mieux être accélérée que d’un facteur 2,5. Les gains se heurtent alors aux tâches restantes, typiquement la validation, l’arbitrage et la communication, qui deviennent le goulet d’étranglement. C’est pourquoi les projets qui se contentent d’outiller les tâches existantes déçoivent souvent, et pourquoi la reconception du processus, qui modifie aussi les tâches restantes, est la condition de gains importants. L’exercice 1.3 applique cette proposition à un processus financier.</p>
+
+<!-- ===================================================================== -->
+
+<div class="outil tri" data-tri="taches"></div>
+
+<div class="pratique" id="pratique-1-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="1.3"></div></div>
+<h2 id="s1-4"><span class="num">1.4</span>Types d’innovation et dilemme de l’innovateur</h2>
+
+<h3 id="s1-4-1"><span class="num">1.4.1</span>Incrémentale, radicale, disruptive</h3>
+
+<p>Une innovation incrémentale améliore un produit ou un processus existant sans en changer la nature ; une innovation radicale repose sur une technologie ou un principe nouveau. La notion d’innovation disruptive, introduite par Christensen, est d’une autre nature : elle ne qualifie pas le degré de nouveauté technique, mais la trajectoire concurrentielle <cite data-ref="christensen1997">(Christensen, 1997)</cite>. Les entreprises établies améliorent leurs produits pour leurs clients les plus exigeants et les plus rentables ; ces innovations, qu’elles soient modestes ou spectaculaires, sont dites de continuité. Une innovation disruptive prend pied soit sur le bas de marché, auprès de clients que l’offre existante dépasse ou sert mal, soit sur un marché nouveau de non-consommateurs, avec une offre d’abord inférieure sur les critères habituels mais plus simple, moins chère ou plus accessible ; elle progresse ensuite jusqu’à satisfaire les exigences du cœur de marché, en conservant ses avantages <cite data-ref="christensen2015">(Christensen et al., 2015)</cite>. Les auteurs insistent eux-mêmes sur le fait que le terme est très souvent employé à tort pour désigner toute innovation qui bouleverse un secteur.</p>
+<div class="tableau-conteneur"><table><caption>Tableau 1.3. Quatre notions d’innovation</caption><thead><tr><th>Notion</th><th>Ce qui la caractérise</th><th>Exemple</th><th>Réaction typique des acteurs établis</th></tr></thead><tbody><tr><td>Incrémentale</td><td>Amélioration d’un produit ou d’un processus existant</td><td>Nouvelle fonction dans une application bancaire</td><td>Adoption rapide</td></tr><tr><td>Radicale</td><td>Technologie ou principe nouveau</td><td>Registre distribué, grands modèles de langage</td><td>Expérimentation, partenariats</td></tr><tr><td>De continuité</td><td>Amélioration, modeste ou spectaculaire, pour les meilleurs clients</td><td>Offre premium de banque privée enrichie</td><td>Investissement prioritaire</td></tr><tr><td>Disruptive</td><td>Offre d’abord inférieure mais simple ou bon marché, sur le bas de marché ou auprès de non-consommateurs, qui progresse ensuite</td><td>Compte de paiement ouvert chez un buraliste</td><td>Négligence initiale, puis rachat ou imitation</td></tr></tbody></table></div>
+
+
+<p>Le dilemme de l’innovateur tient à ce que les entreprises établies ont de bonnes raisons de ne pas réagir : l’offre de l’entrant ne concerne d’abord que des clients peu rentables, ses marges sont faibles, et les processus d’allocation des ressources qui ont fait leur succès les orientent vers leurs meilleurs clients. Lorsqu’elles réagissent, il est souvent tard. La figure 1.1 représente ces trajectoires, et l’exercice 1.2 en calcule les dates de croisement. Appliquer ce cadre à la finance demande de la prudence : certaines néobanques ont pris pied sur des segments mal servis (l’inclusion bancaire, les petits professionnels), ce qui correspond au schéma, tandis que d’autres innovations très visibles relèvent plutôt de la continuité.</p>
+
+<figure class="figure" data-figure="disruption">
+  <div class="curseurs">
+    <label>Croissance annuelle de la performance des acteurs établis : <output data-sortie="gi"></output><input type="range" name="gi" min="2" max="20" step="1" value="8"></label>
+    <label>Croissance annuelle de la performance de l’entrant : <output data-sortie="ge"></output><input type="range" name="ge" min="5" max="45" step="1" value="25"></label>
+    <label>Croissance annuelle des exigences du cœur de marché : <output data-sortie="gd"></output><input type="range" name="gd" min="0" max="10" step="1" value="3"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Trajectoires de performance d'une innovation disruptive"></canvas></div>
+  <p class="lecture"><span>L’entrant satisfait le cœur de marché au bout de : <b data-sortie="t1"></b></span><span>Les acteurs établis dépassent les besoins depuis : <b data-sortie="t0"></b></span></p>
+  <figcaption><b>Figure 1.1.</b> Trajectoires de performance dans le schéma de Christensen, en indice (cœur de marché = 100 à la date initiale, offre établie = 110, offre de l’entrant = 50), sur une échelle logarithmique. L’entrant, d’abord inférieur, atteint les exigences du cœur de marché lorsque sa croissance excède celle de ces exigences, tandis que les acteurs établis dépassent ce que leurs clients savent utiliser.</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-1-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="1.2"></div></div>
+<h3 id="s1-4-2"><span class="num">1.4.2</span>La diffusion des innovations</h3>
+
+<p>Une innovation ne produit ses effets qu’en se diffusant. Le modèle de Bass décrit la diffusion d’un nouveau produit comme le résultat de deux comportements : l’innovation, adoption spontanée sous l’effet de facteurs externes comme la publicité, et l’imitation, adoption sous l’influence des adopteurs précédents <cite data-ref="bass1969">(Bass, 1969)</cite>. En notant \(F(t)\) la part du marché potentiel ayant adopté à la date \(t\), \(p\) le coefficient d’innovation et \(q\) le coefficient d’imitation, le taux d’adoption parmi les non-adopteurs vaut \(p + q F(t)\).</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 1.2 (modèle de Bass)</span>
+  <p>La solution de \(F'(t) = (p + q F(t))(1 - F(t))\) avec \(F(0) = 0\) est :</p>
+  \[ F(t) = \frac{1 - e^{-(p + q) t}}{1 + \frac{q}{p}\, e^{-(p + q) t}} \]
+  <p>Si \(q > p\), le nombre d’adoptions par période atteint son maximum à la date \(t^\ast = \tfrac{\ln (q/p)}{p + q}\), à laquelle la part cumulée vaut \(F(t^\ast) = \tfrac{1}{2} - \tfrac{p}{2q}\).</p>
+</div>
+
+<p>Lorsque l’imitation domine, la courbe cumulée a la forme d’un S : une phase de démarrage lente, une accélération, puis une saturation. Ce profil a deux conséquences pratiques pour le cours. Pour un business case, il justifie les profils de montée en charge du chapitre 6. Pour l’analyse concurrentielle, il explique pourquoi les acteurs établis sous-estiment souvent une innovation pendant sa phase de démarrage. La figure 1.2 permet de faire varier les deux coefficients, et l’exercice 1.4 en calcule les grandeurs caractéristiques.</p>
+
+<figure class="figure" data-figure="bass">
+  <div class="curseurs">
+    <label>Coefficient d’innovation p : <output data-sortie="p"></output><input type="range" name="p" min="0.005" max="0.1" step="0.005" value="0.02"></label>
+    <label>Coefficient d’imitation q : <output data-sortie="q"></output><input type="range" name="q" min="0.05" max="0.8" step="0.01" value="0.4"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Diffusion selon le modèle de Bass"></canvas></div>
+  <p class="lecture"><span>Date du pic des adoptions : <b data-sortie="tpic"></b></span><span>Part cumulée au pic : <b data-sortie="fpic"></b></span><span>Date à laquelle la moitié du marché a adopté : <b data-sortie="t50"></b></span></p>
+  <figcaption><b>Figure 1.2.</b> Part cumulée des adopteurs (courbe pleine, échelle de gauche) et adoptions par période (courbe pointillée, échelle de droite) dans le modèle de Bass, en années. Un coefficient d’imitation élevé rend la diffusion plus tardive à démarrer mais plus brutale.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-1-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="1.4"></div></div>
+<h2 id="s1-5"><span class="num">1.5</span>De la Fintech à l’IA générative</h2>
+
+<p>La transformation numérique de la finance s’est faite par vagues successives, chacune s’appuyant sur la précédente. L’informatisation des opérations bancaires et comptables a d’abord automatisé les tâches routinières de traitement. La banque en ligne puis mobile a déplacé la relation client vers les écrans. Après la crise de 2007-2008, des entrants spécialisés, les fintechs, ont profité de la défiance envers les banques, de la baisse du coût de l’informatique en nuage et d’une réglementation qui ouvrait l’accès aux paiements pour dégrouper la chaîne de valeur bancaire, comme l’a montré le chapitre 2. L’apprentissage automatique s’est ensuite diffusé dans la détection de la fraude, le scoring et la conformité (chapitres 3 et 4). L’intelligence artificielle générative, enfin, étend l’automatisation et l’augmentation aux tâches de rédaction, de synthèse et d’analyse documentaire (chapitre 5).</p>
+<figure class="schema"><ol class="frise"><li class="passe"><time>Années 1970-1990</time> Informatisation des opérations bancaires et comptables</li><li class="passe"><time>Années 2000</time> Banque en ligne puis mobile</li><li class="passe"><time>Après 2008</time> Essor des fintechs, dégroupage de la chaîne de valeur bancaire</li><li class="passe"><time>2015</time> Deuxième directive sur les services de paiement : ouverture de l’accès aux comptes</li><li class="passe"><time>Années 2010</time> Diffusion de l’apprentissage automatique : fraude, scoring, conformité</li><li class="passe"><time>30 novembre 2022</time> Mise à disposition du public d’un assistant conversationnel fondé sur un grand modèle de langage</li><li class="passe"><time>1<sup>er</sup> août 2024</time> Entrée en vigueur du règlement européen sur l’intelligence artificielle</li><li class="futur"><time>2026-2027</time> Facture électronique, obligations de transparence puis des systèmes à haut risque</li></ol><figcaption><b>Schéma 1.3.</b> Les vagues de la transformation numérique de la finance, chacune s’appuyant sur la précédente et appelant une réponse réglementaire.</figcaption></figure>
+
+
+<p>Deux constantes traversent ces vagues et donnent son fil au cours. La première est que la technologie ne produit de valeur qu’adossée à des données de qualité, à des processus repensés et à des compétences adaptées, ce qui explique les délais entre l’apparition d’une technologie et ses effets mesurables. La seconde est que chaque vague a appelé une réponse réglementaire, de la deuxième directive sur les services de paiement au règlement sur l’intelligence artificielle, qui fait de la conformité une dimension de la conception des projets et non une contrainte ajoutée après coup (chapitre 3). Le chapitre 6 réunit ces éléments dans la démarche du business case.</p>
+
+<!-- ===================================================================== -->
+<h2 id="test">Test diagnostique</h2>
+
+<p>Ce test, non noté, permet de situer vos acquis en début de cours. Il couvre les six séances ; ne vous inquiétez pas des questions que vous ne savez pas traiter, elles annoncent précisément ce que le cours vous apportera. Le même test sera repris en séance 6 pour mesurer votre progression. Aucune réponse n’est enregistrée.</p>
+
+<div id="test-diagnostique" class="test-diagnostique"></div>
+
+<!-- ===================================================================== -->
+<h2 id="synthese">Synthèse</h2>
+
+<p>La donnée est devenue la ressource centrale de la finance parce qu’elle est non rivale, que son traitement est devenu peu coûteux et que les algorithmes savent en extraire des prédictions et, désormais, des textes. Sa valeur dépend toutefois de sa qualité, de sa gouvernance et de son usage, et son partage, encouragé par le droit européen, peut produire des gains collectifs importants. L’effet des technologies sur les métiers s’analyse tâche par tâche, en distinguant ce qui est automatisé de ce qui est augmenté ; la loi d’Amdahl rappelle que les gains d’un processus sont plafonnés par la part qui n’est pas transformée, d’où l’importance de la reconception des processus. Les cadres de l’innovation disruptive et de la diffusion permettent enfin d’analyser la dynamique concurrentielle entre nouveaux entrants et acteurs établis, à condition de ne pas qualifier de disruptive toute innovation spectaculaire.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<details class="question"><summary>1. Qu’implique la non-rivalité de la donnée ?</summary>
+<p>Des rendements croissants et des gains sociaux potentiellement importants à un usage large ; mais les entreprises peuvent être incitées à thésauriser leurs données, d’où l’intérêt de politiques de partage et de droits accordés aux personnes sur leurs données (Jones et Tonetti, 2020).</p></details>
+
+<details class="question"><summary>2. Citez quatre dimensions de la qualité des données et un indicateur pour chacune.</summary>
+<p>Complétude (part des champs obligatoires renseignés), validité (part des valeurs conformes au format), unicité (part des enregistrements sans doublon), actualité (part des données mises à jour depuis moins d’une durée donnée) ; on peut y ajouter l’exactitude et la cohérence.</p></details>
+
+<details class="question"><summary>3. Distinguez Big Data, Smart Data et Open Data.</summary>
+<p>Le Big Data désigne des données d’un volume, d’une vitesse et d’une variété hors de portée des outils classiques ; le Smart Data la sélection et la qualification des données pertinentes pour une décision ; l’Open Data les données librement réutilisables, encadrées dans l’Union par la directive (UE) 2019/1024.</p></details>
+
+<details class="question"><summary>4. Si 70 % du temps d’un processus est accéléré d’un facteur 5, quelle est l’accélération globale ? Et au maximum ?</summary>
+<p>\(A = 1/(0{,}3 + 0{,}7/5) = 1/0{,}44 \approx 2{,}27\) ; au maximum \(1/0{,}3 \approx 3{,}33\), quelle que soit la performance de l’outil.</p></details>
+
+<details class="question"><summary>5. Qu’est-ce qu’une innovation disruptive au sens de Christensen ?</summary>
+<p>Une innovation qui prend pied sur le bas de marché ou auprès de non-consommateurs avec une offre d’abord inférieure sur les critères habituels mais plus simple ou moins chère, puis progresse jusqu’à satisfaire le cœur de marché. Elle se distingue des innovations de continuité, même spectaculaires, destinées aux meilleurs clients des acteurs établis.</p></details>
+
+<details class="question"><summary>6. Pourquoi les acteurs établis réagissent-ils tardivement aux innovations disruptives ?</summary>
+<p>Parce que leurs processus d’allocation des ressources, orientés vers leurs clients les plus rentables, les conduisent rationnellement à négliger une offre qui ne concerne d’abord que des clients peu rentables et dégage de faibles marges ; c’est le dilemme de l’innovateur.</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-1-1">Exercice 1.1</a> : Mesurer la qualité d’un référentiel clients</li><li><a href="#pratique-1-2">Exercice 1.2</a> : Quand l’entrant rejoint-il le cœur de marché ? Les trajectoires de Christensen</li><li><a href="#pratique-1-3">Exercice 1.3</a> : Accélérer la clôture mensuelle : ce que l’automatisation peut et ne peut pas faire</li><li><a href="#pratique-1-4">Exercice 1.4</a> : Prévoir la diffusion d’une application de paiement avec le modèle de Bass</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="ch0-prerequis.html"><small>Chapitre précédent</small>0. Prérequis quantitatifs</a>
+  <a href="ch2-fintechs-open-banking.html" style="text-align:right"><small>Chapitre suivant</small>2. Fintechs, néobanques et open banking</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch1.js"></script>
+<script src="../assets/js/figures-ch1.js"></script>
+</body>
+</html>

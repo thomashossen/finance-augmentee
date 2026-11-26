@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 3. RegTech, régulation et éthique | Finance augmentée</title>
+<meta name="description" content="RegTech et SupTech, connaissance client et lutte contre le blanchiment automatisées, criblage des noms, surveillance des transactions, règlement sur l’intelligence artificielle, RGPD, DORA, services de paiement, MiCA, superviseurs, coût environnemental de l’IA.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch3">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">3</span><h1>RegTech, régulation et éthique</h1></div>
+  <p class="chapeau">Comment la technologie transforme la conformité, ce que le droit européen exige désormais des usages numériques de la finance, et quels arbitrages éthiques demeurent hors de portée de la seule règle de droit.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Expliquer les fondements économiques de la régulation financière et la place qu’y occupent la RegTech et la SupTech.</li>
+    <li>Décrire et critiquer les dispositifs automatisés de connaissance client, de criblage et de surveillance des transactions.</li>
+    <li>Situer un projet technologique dans le cadre européen applicable : intelligence artificielle, protection des données, résilience opérationnelle numérique, services de paiement et cryptoactifs.</li>
+    <li>Identifier l’autorité compétente et le calendrier d’application des textes.</li>
+    <li>Chiffrer quelques arbitrages de conformité (coût d’un outil, plafond de sanction, concentration des prestataires, empreinte énergétique) et en discuter les limites éthiques.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Depuis la crise financière de 2008, le volume des obligations réglementaires pesant sur les établissements financiers s’est considérablement accru : exigences prudentielles renforcées, reporting plus granulaire, vigilance accrue en matière de blanchiment, protection des données personnelles, puis, plus récemment, encadrement de la résilience numérique et de l’intelligence artificielle. La conformité est devenue une fonction coûteuse, consommatrice de main-d'œuvre et exposée à l’erreur humaine. Les autorités comme les établissements se sont alors tournés vers la technologie pour satisfaire ces exigences à moindre coût et avec une meilleure qualité <cite data-ref="fsb2020">(Financial Stability Board, 2020)</cite>. Mais la technologie n’est pas seulement un outil de conformité : elle est aussi un objet de régulation, et chaque innovation (paiement instantané, cryptoactif, modèle d’apprentissage, prestataire infonuagique) suscite son propre corpus de règles.</p>
+
+<p>Ce double mouvement organise le chapitre autour d’une question : la technologie allège-t-elle la charge de la conformité ou la déplace-t-elle, en substituant aux risques qu’elle maîtrise des risques nouveaux (opacité des modèles, dépendance aux prestataires, cyberattaques, coût environnemental) que le droit doit à son tour encadrer ? La section 3.1 pose les fondements économiques de la régulation et définit la RegTech. La section 3.2 traite de la connaissance client et de la lutte contre le blanchiment automatisées. La section 3.3 évoque le reporting réglementaire. La section 3.4 présente le cadre européen applicable aux technologies financières, et la section 3.5 les autorités qui le mettent en œuvre. La section 3.6 aborde les questions éthiques que la règle de droit ne suffit pas à trancher. Le chapitre se termine par des questions de révision et six exercices corrigés à valeurs renouvelables.</p>
+
+<div class="encadre attention">
+  <span class="etiquette">Mise en garde sur les dates</span>
+  <p>Le droit des technologies financières évolue au rythme des textes de simplification et des reports de calendrier. Les dates mentionnées sont celles en vigueur au 26 novembre 2026 ; elles sont reprises dans le <a href="../ressources/reglementation.html">calendrier réglementaire</a>.</p>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="s3-1"><span class="num">3.1</span>Réguler la finance à l’ère numérique</h2>
+
+<h3 id="s3-1-1"><span class="num">3.1.1</span>Les fondements économiques de la régulation financière</h3>
+
+<p>La finance est régulée plus intensément que la plupart des secteurs pour trois raisons économiques. La première tient aux asymétries d’information : l’épargnant ne peut évaluer seul la solidité d’une banque ni la qualité d’un produit financier, si bien que des règles de solvabilité, de transparence et de commercialisation suppléent à son information imparfaite. La deuxième tient aux externalités : la défaillance d’un établissement se propage aux autres par les expositions croisées, les ventes forcées d’actifs et la contagion de la défiance, et ce coût collectif n’est pas internalisé par l’établissement qui prend le risque ; c’est le fondement de la régulation prudentielle et de la notion de risque systémique. La troisième tient à l’intégrité du système : le secteur financier est le canal par lequel transitent les produits du crime et le financement du terrorisme, ce qui justifie d’en faire un auxiliaire de la puissance publique, tenu de connaître ses clients et de signaler les opérations suspectes.</p>
+
+<p>Ces trois fondements se retrouvent dans les textes étudiés plus loin. La protection des données et la réglementation des services de paiement répondent aux asymétries d’information entre l’établissement et son client. La résilience opérationnelle numérique répond à un risque systémique d’un type nouveau, celui d’une panne ou d’une attaque informatique qui paralyserait simultanément plusieurs établissements dépendant d’un même prestataire. La lutte contre le blanchiment répond à l’exigence d’intégrité. Le règlement sur l’intelligence artificielle, enfin, combine protection des personnes et sécurité des produits.</p>
+
+<h3 id="s3-1-2"><span class="num">3.1.2</span>RegTech et SupTech</h3>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 3.1 (RegTech et SupTech)</span>
+  <p>On appelle RegTech l’application de technologies nouvelles par les établissements régulés pour satisfaire leurs obligations réglementaires, et SupTech leur application par les autorités pour améliorer leurs capacités de supervision <cite data-ref="fsb2020">(Financial Stability Board, 2020)</cite>.</p>
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>Technologies de la régulation</b></span><ul><li><span class="noeud "><b>RegTech</b><small>au service des assujettis</small></span><ul><li><span class="noeud feuille"><b>Connaissance du client</b><small>identification, vérification</small></span></li><li><span class="noeud feuille"><b>Criblage et surveillance</b><small>sanctions, transactions</small></span></li><li><span class="noeud feuille"><b>Reporting réglementaire</b><small>collecte, contrôle, transmission</small></span></li></ul></li><li><span class="noeud "><b>SupTech</b><small>au service des superviseurs</small></span><ul><li><span class="noeud feuille"><b>Collecte des données</b><small>remises automatisées</small></span></li><li><span class="noeud feuille"><b>Analyse</b><small>détection d’anomalies, priorisation des contrôles</small></span></li></ul></li></ul></li></ul></div><figcaption><b>Schéma 3.1.</b> RegTech et SupTech : deux faces de l’usage de la technologie dans la régulation financière.</figcaption></figure>
+
+</div>
+
+<p>Le rapport du Conseil de stabilité financière consacré à ces technologies en identifie les ressorts : l’augmentation de la disponibilité et de la granularité des données, l’informatique en nuage et les interfaces de programmation, qui permettent de collecter, stocker et analyser de vastes ensembles de données. Pour les autorités, la SupTech améliore la surveillance et l’analyse et produit des indicateurs de risque en temps quasi réel ; pour les établissements, la RegTech améliore la qualité de la conformité et la gestion des risques. Le rapport identifie aussi des risques propres : la dépendance excessive à des méthodes construites sur des données historiques, susceptibles de conduire à des inférences erronées sur l’avenir, et la transparence limitée de certains outils <cite data-ref="fsb2020">(Financial Stability Board, 2020)</cite>. On retrouve ici, appliquées à la conformité, les questions de stabilité et d’explicabilité étudiées au chapitre 4.</p>
+
+<h3 id="s3-1-3"><span class="num">3.1.3</span>L’économie de la conformité</h3>
+
+<p>La conformité présente une structure de coûts marquée par des coûts fixes élevés (systèmes, procédures, gouvernance, expertise juridique) et des coûts variables liés au volume traité (dossiers d’entrée en relation, alertes, déclarations). Si l’on note \(F\) le coût fixe annuel et \(c\) le coût unitaire, le coût moyen \(C(q)/q = F/q + c\) décroît avec le volume \(q\) : la réglementation crée des économies d’échelle qui favorisent les grands établissements et peuvent constituer une barrière à l’entrée. Un outil RegTech modifie typiquement cette structure en augmentant le coût fixe (licence, intégration, gouvernance du modèle) et en diminuant le coût unitaire (moins d’alertes à traiter, traitement plus rapide). Il n’est rentable qu’au-delà d’un volume critique :</p>
+\[ F_1 + c_1 q < F_0 + c_0 q \iff q > q^\ast = \frac{F_1 - F_0}{c_0 - c_1} \]
+<p>Ce raisonnement simple éclaire deux réalités du marché. Les fournisseurs de solutions de conformité mutualisent les coûts fixes entre de nombreux clients, ce qui rend l’outil accessible à des établissements de taille moyenne ; en contrepartie, ils créent une dépendance à un prestataire que la réglementation sur la résilience opérationnelle oblige désormais à gérer. Le gain d’un outil ne se limite pas, par ailleurs, à la productivité : un outil qui réduit les faux négatifs diminue le risque de sanction et de réputation, dont la valeur est réelle mais difficile à chiffrer. L’exercice 3.1 applique ce raisonnement au remplacement d’un dispositif de criblage.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-3-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="3.1"></div></div>
+<h2 id="s3-2"><span class="num">3.2</span>Connaissance client et lutte contre le blanchiment automatisées</h2>
+
+<h3 id="s3-2-1"><span class="num">3.2.1</span>Le cadre : vigilance, approche par les risques et réforme européenne</h3>
+
+<p>Les établissements assujettis à la lutte contre le blanchiment de capitaux et le financement du terrorisme doivent identifier leurs clients et leurs bénéficiaires effectifs, évaluer le risque que présente chaque relation, exercer une vigilance constante sur les opérations, déclarer leurs soupçons à la cellule de renseignement financier (Tracfin en France) et appliquer sans délai les mesures de gel des avoirs. L’approche est fondée sur les risques : l’intensité des diligences est proportionnée au risque de la relation, ce qui suppose précisément des outils de notation du risque client. La distinction entre obligations de moyens et de résultat est essentielle pour la conception des outils : la vigilance en matière de blanchiment relève d’une obligation de moyens, alors que l’application des mesures de gel des avoirs et des embargos relève d’une obligation de résultat <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>. Un faux négatif n’a donc pas la même gravité dans les deux cas.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Entrée en relation</b>Identification et vérification du client et du bénéficiaire effectif</div><div class="etape "><b>Criblage</b>Listes de sanctions et de personnes politiquement exposées</div><div class="etape "><b>Surveillance</b>Scénarios et modèles sur les transactions</div><div class="etape accent"><b>Alerte</b>Analyse par un opérateur, recherche d’informations</div><div class="etape neutre"><b>Décision</b>Classement motivé ou déclaration de soupçon à Tracfin</div></div><figcaption><b>Schéma 3.2.</b> Le dispositif automatisé de lutte contre le blanchiment, de l’entrée en relation à la déclaration de soupçon.</figcaption></figure>
+
+
+<p>Le droit applicable est en cours de refonte. Le paquet européen publié au Journal officiel le 19 juin 2024 comprend un règlement directement applicable, qui harmonise les obligations des entités assujetties et s’appliquera à compter du 10 juillet 2027, une sixième directive relative à l’organisation des dispositifs nationaux, à transposer à la même date, et un règlement instituant une Autorité européenne de lutte contre le blanchiment de capitaux et le financement du terrorisme <cite data-ref="amlr2024, cssf2024aml">(Règlement (UE) 2024/1624, 2024 ; Commission de surveillance du secteur financier, 2024)</cite>. Établie à Francfort-sur-le-Main, cette autorité a été créée en juillet 2025 et exercera à partir du 1<sup>er</sup> janvier 2028 une supervision directe sur un nombre limité d’établissements présentant les risques transfrontaliers les plus élevés <cite data-ref="amla2024, ibr2025aml">(Règlement (UE) 2024/1620, 2024 ; Institut des réviseurs d’entreprises, 2025)</cite>.</p>
+
+<h3 id="s3-2-2"><span class="num">3.2.2</span>Le criblage des noms</h3>
+
+<p>Le criblage consiste à comparer le nom des clients, des bénéficiaires et des contreparties des virements aux listes de personnes visées par des mesures restrictives. La difficulté est d’ordre linguistique : un même nom peut être orthographié différemment selon la translittération, comporter des fautes de saisie, des inversions de prénom et de nom ou des particules omises. Une comparaison stricte manquerait des correspondances réelles, ce qui est inacceptable pour une obligation de résultat ; une comparaison trop tolérante produit une avalanche de fausses alertes. Les outils recourent donc à des mesures de similarité entre chaînes de caractères, dont la plus classique est la distance d’édition.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 3.2 (distance de Levenshtein)</span>
+  <p>La distance de Levenshtein \(d(a, b)\) entre deux chaînes est le nombre minimal d’opérations élémentaires (insertion, suppression ou substitution d’un caractère) nécessaires pour transformer \(a\) en \(b\). Elle se calcule par programmation dynamique : en notant \(D_{i,j}\) la distance entre les \(i\) premiers caractères de \(a\) et les \(j\) premiers de \(b\) :</p>
+  \[ \begin{gathered} D_{i,0} = i, \quad D_{0,j} = j \\ D_{i,j} = \min\left\{ D_{i-1,j} + 1,\; D_{i,j-1} + 1,\; D_{i-1,j-1} + \mathbb{1}[a_i \ne b_j] \right\} \end{gathered} \]
+  <p>On en déduit une similarité normalisée \(s(a, b) = 1 - d(a, b) / \max(|a|, |b|)\), comprise entre 0 et 1, que l’on compare à un seuil d’alerte.</p>
+</div>
+
+<p>Le choix du seuil reproduit l’arbitrage étudié au chapitre 4 entre faux positifs et faux négatifs, avec une particularité : pour le gel des avoirs, l’obligation de résultat pousse le seuil vers la tolérance, et le coût se reporte sur les équipes qui examinent les alertes. C’est précisément là que l’apprentissage automatique intervient. Dans l’atelier consacré à ce thème par l’Autorité de contrôle prudentiel et de résolution, un établissement avait introduit un réseau de neurones, alimenté par des caractéristiques du message, des distances phonétiques, une décomposition des adresses et l’analyse des champs libres, non pour remplacer le criblage par règles mais pour orienter les alertes : les plus pertinentes étaient adressées directement aux analystes de second niveau, ce qui fluidifiait et sécurisait le traitement <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>. La figure 3.1 calcule la distance de Levenshtein entre deux noms saisis librement, et l’exercice 3.2 en fait reconstruire la matrice.</p>
+
+<figure class="figure" data-figure="levenshtein">
+  <div class="curseurs">
+    <label>Usage de la comparaison <select name="usage" style="width:100%;padding:.35rem;border:1px solid var(--filet-fort);background:var(--papier);color:var(--encre)"><option value="criblage">Criblage contre une liste de gel des avoirs</option><option value="verification">Vérification du bénéficiaire d’un virement</option></select></label>
+    <label><span data-sortie="libelle-a">Nom figurant sur la liste de gel des avoirs</span> <input type="text" name="a" value="MOHAMMED AL HASSAN" autocomplete="off" style="width:100%;padding:.35rem;border:1px solid var(--filet-fort);font:0.95rem var(--mono)"></label>
+    <label>Nom du bénéficiaire saisi dans le virement <input type="text" name="b" value="MOHAMED ALHASAN" autocomplete="off" style="width:100%;padding:.35rem;border:1px solid var(--filet-fort);font:0.95rem var(--mono)"></label>
+    <label>Seuil de similarité : <output data-sortie="seuil"></output><input type="range" name="seuil" min="0.5" max="1" step="0.01" value="0.8"></label>
+  </div>
+  <p class="lecture"><span>Distance : <b data-sortie="d"></b></span><span>Similarité normalisée : <b data-sortie="s"></b></span></p>
+  <p class="lecture"><span>Décision : <b data-sortie="decision"></b></span></p>
+  <div class="tableau-conteneur" data-sortie-html="matrice"></div>
+  <figcaption><b>Figure 3.1.</b> Distance de Levenshtein entre deux noms et décision qui en résulte. Les deux usages obéissent à des logiques opposées. En criblage, une forte similarité avec un nom de la liste de gel des avoirs signale une correspondance probable : l’alerte est déclenchée et le virement suspendu, alors qu’un nom dissemblable laisse le virement s’exécuter. En vérification du bénéficiaire, c’est au contraire une faible similarité entre le nom saisi et le titulaire du compte qui signale un risque : le payeur en est averti avant d’autoriser le virement. Le tableau affiche la matrice de programmation dynamique lorsque les noms comptent au plus seize caractères ; la case en bas à droite donne la distance. Les espaces comptent comme des caractères, ce qui pénalise la fusion ou la séparation de noms composés : les outils professionnels normalisent donc les chaînes avant comparaison.</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-3-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="3.2"></div></div>
+<h3 id="s3-2-3"><span class="num">3.2.3</span>La surveillance des transactions</h3>
+
+<p>La surveillance des transactions repose traditionnellement sur des scénarios : seuils de montant, fréquences inhabituelles, fractionnements, opérations avec des pays à risque. Ces règles sont transparentes et faciles à justifier devant le superviseur, mais elles produisent un grand nombre de fausses alertes et sont connues des fraudeurs, qui s’en jouent en restant juste sous les seuils. L’apprentissage automatique apporte trois types de gains : la segmentation de la clientèle en groupes homogènes, qui permet d’adapter les seuils au profil ; la détection d’anomalies non supervisée, qui repère des comportements atypiques sans exemple préalable ; et la priorisation des alertes par un modèle supervisé entraîné sur les résultats des enquêtes passées.</p>
+
+<p>Ce dernier usage soulève une difficulté méthodologique que le chapitre 4 a déjà signalée en crédit : les étiquettes ne sont connues que pour les transactions qui ont été alertées puis instruites. Un modèle entraîné sur ces seules données apprend la politique d’alerte passée autant que la réalité du blanchiment, et risque de reproduire ses angles morts. Le même atelier de l’Autorité de contrôle prudentiel et de résolution montre la réponse pratique : maintenir une part d’annotation humaine indépendante de l’algorithme, afin de préserver la capacité à mesurer les faux négatifs et de fournir de nouvelles données d’apprentissage <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>. La surveillance du modèle doit en outre être bien plus fréquente que pour un modèle de crédit, car les comportements de blanchiment évoluent en réaction aux contrôles eux-mêmes.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s3-3"><span class="num">3.3</span>Le reporting réglementaire</h2>
+
+<p>Les établissements transmettent aux superviseurs un volume considérable de données : états prudentiels, données statistiques, déclarations d’incidents, registres de prestataires. La production de ces états mobilise de nombreux retraitements manuels entre les systèmes comptables, de risque et de gestion, avec un risque d’erreur et d’incohérence entre états. La RegTech y intervient à trois niveaux : l’automatisation de la collecte et du contrôle de qualité des données, la traduction des exigences réglementaires en règles exécutables par la machine, et l’analyse automatique des textes réglementaires pour identifier les obligations applicables. Le Conseil de stabilité financière souligne le rôle potentiellement déterminant des standards de données et de la traduction des règles dans un format lisible par la machine <cite data-ref="fsb2020">(Financial Stability Board, 2020)</cite>.</p>
+
+<p>Les grands modèles de langage ouvrent des perspectives nouvelles pour la troisième fonction : résumer un texte, en extraire les obligations, comparer deux versions. Les précautions du chapitre 4 s’appliquent pleinement : un modèle de langage peut inventer un article, confondre deux versions d’un texte ou omettre une exception. En matière de conformité, toute extraction automatique doit être rapprochée du texte officiel publié au Journal officiel, identifié par son identifiant européen de législation, et validée par un juriste. L’outil accélère la veille ; il ne la certifie pas.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s3-4"><span class="num">3.4</span>Le cadre européen applicable aux technologies financières</h2>
+
+
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>Cadre européen des technologies financières</b></span><ul><li><span class="noeud "><b>Intelligence artificielle</b><small>Règlement (UE) 2024/1689, omnibus (UE) 2026/1744</small></span></li><li><span class="noeud "><b>Données</b><small>RGPD (UE) 2016/679, règlement sur les données (UE) 2023/2854</small></span></li><li><span class="noeud "><b>Résilience</b><small>DORA (UE) 2022/2554</small></span></li><li><span class="noeud "><b>Paiements</b><small>DSP2 (UE) 2015/2366, virements instantanés (UE) 2024/886, PSR et PSD3 en cours</small></span></li><li><span class="noeud "><b>Cryptoactifs</b><small>MiCA (UE) 2023/1114</small></span></li><li><span class="noeud "><b>Blanchiment</b><small>AMLR (UE) 2024/1624, AMLD6, AMLA (UE) 2024/1620</small></span></li></ul></li></ul></div><figcaption><b>Schéma 3.3.</b> Carte des principaux textes européens étudiés dans le cours, par domaine.</figcaption></figure>
+<h3 id="s3-4-1"><span class="num">3.4.1</span>Le règlement sur l’intelligence artificielle</h3>
+
+<p>Le règlement (UE) 2024/1689 repose sur une approche graduée par les risques <cite data-ref="aiact2024">(Règlement (UE) 2024/1689, 2024)</cite>. Au sommet, certaines pratiques sont interdites par son article 5, comme la notation sociale ou la manipulation exploitant les vulnérabilités des personnes ; ces interdictions s’appliquent depuis le 2 février 2025. Viennent ensuite les systèmes à haut risque, énumérés notamment à l’annexe III, qui comprend pour la finance l’évaluation de la solvabilité des personnes physiques (à l’exception de la détection de la fraude financière) et l’évaluation des risques et la tarification en matière d’assurance vie et d’assurance maladie ; leurs obligations, détaillées au chapitre 4, s’appliqueront le 2 décembre 2027 depuis le report décidé par le règlement (UE) 2026/1744 <cite data-ref="omnibus2026">(Règlement (UE) 2026/1744, 2026)</cite>. Le règlement impose par ailleurs des obligations de transparence, applicables depuis le 2 août 2026, par exemple lorsqu’une personne interagit avec un système conversationnel ou lorsqu’un contenu est généré artificiellement, ainsi que des obligations propres aux fournisseurs de modèles d’intelligence artificielle à usage général, applicables depuis le 2 août 2025. Un chatbot de service client bancaire relève ainsi des obligations de transparence sans être un système à haut risque, tandis qu’un outil de scoring de particuliers fondé sur le même modèle de langage serait à haut risque. Le règlement omnibus a toutefois accordé aux fournisseurs de systèmes génératifs mis sur le marché avant le 2 août 2026 un délai, jusqu’au 2 décembre 2026, pour le marquage lisible par machine des contenus générés (article 50, paragraphe 2) ; à cette même date s’appliquent deux nouvelles interdictions, relatives à la génération de contenus intimes non consentis et de contenus pédopornographiques. Il a enfin assoupli l’obligation de maîtrise de l’intelligence artificielle de l’article 4, applicable depuis le 2 février 2025 : fournisseurs et déployeurs doivent désormais prendre des mesures pour favoriser cette maîtrise chez leur personnel, sans être tenus d’en garantir un niveau déterminé <cite data-ref="omnibus2026">(Règlement (UE) 2026/1744, 2026)</cite>.</p>
+<figure class="schema"><ol class="frise"><li class="passe"><time>1<sup>er</sup> août 2024</time> Entrée en vigueur</li><li class="passe"><time>2 février 2025</time> Pratiques interdites et obligation de maîtrise de l’IA (assouplie en 2026)</li><li class="passe"><time>2 août 2025</time> Obligations des fournisseurs de modèles à usage général</li><li class="passe"><time>2 août 2026</time> Obligations de transparence (article 50)</li><li class="futur"><time>2 décembre 2026</time> Deux nouvelles interdictions ; fin du délai de marquage des contenus pour les systèmes génératifs déjà sur le marché</li><li class="futur"><time>2 décembre 2027</time> Systèmes à haut risque de l’annexe III, dont le scoring de crédit des particuliers</li><li class="futur"><time>2 août 2028</time> Systèmes à haut risque de l’annexe I</li></ol><figcaption><b>Schéma 3.4.</b> Calendrier d’application du règlement sur l’intelligence artificielle, compte tenu du report décidé par le règlement (UE) 2026/1744.</figcaption></figure>
+
+
+<div class="encadre droit">
+  <span class="etiquette">Encadré 3.1 (plafonds des amendes administratives)</span>
+  <p>L’article 99 du règlement sur l’intelligence artificielle prévoit trois paliers d’amendes : jusqu’à 35 millions d’euros ou 7 % du chiffre d’affaires annuel mondial de l’exercice précédent pour la violation des interdictions de l’article 5 ; jusqu’à 15 millions d’euros ou 3 % pour la violation des obligations des opérateurs ; jusqu’à 7,5 millions d’euros ou 1 % pour la fourniture d’informations inexactes aux autorités. Le montant le plus élevé est retenu, sauf pour les petites et moyennes entreprises, y compris les jeunes pousses, pour lesquelles le plafond est le plus faible des deux montants <cite data-ref="aiact2024">(Règlement (UE) 2024/1689, 2024)</cite>. L’article 83 du règlement général sur la protection des données prévoit deux paliers, de 10 millions d’euros ou 2 % et de 20 millions d’euros ou 4 % du chiffre d’affaires annuel mondial, le montant le plus élevé étant retenu <cite data-ref="rgpd2016">(Règlement (UE) 2016/679, 2016)</cite>. Il s’agit de plafonds : le montant effectif dépend de la nature, de la gravité et de la durée du manquement, de son caractère intentionnel ou négligent et des mesures prises pour en atténuer les effets.</p>
+</div>
+
+<figure class="figure" data-figure="sanctions">
+  <div class="curseurs">
+    <label>Chiffre d’affaires annuel mondial : <output data-sortie="ca"></output><input type="range" name="logca" min="0" max="5" step="0.01" value="3"></label>
+    <label>Statut : <output data-sortie="statut"></output><input type="range" name="pme" min="0" max="1" step="1" value="0"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Plafonds d'amende selon le chiffre d'affaires"></canvas></div>
+  <p class="lecture"><span>Pratique interdite : <b data-sortie="p1"></b></span><span>Obligations des opérateurs : <b data-sortie="p2"></b></span><span>Protection des données, palier supérieur : <b data-sortie="p3"></b></span></p>
+  <figcaption><b>Figure 3.2.</b> Plafonds d’amende en fonction du chiffre d’affaires (échelle logarithmique, en millions d’euros). Pour une grande entreprise, le plafond est constant jusqu’au chiffre d’affaires où le pourcentage dépasse le montant fixe (500 millions d’euros pour les deux paliers du règlement sur l’intelligence artificielle et pour le palier supérieur du règlement général sur la protection des données), puis proportionnel. Pour une petite ou moyenne entreprise, le plafond du règlement sur l’intelligence artificielle est au contraire le plus faible des deux montants.</figcaption>
+</figure>
+
+
+<div class="outil" data-outil="ia-act"></div>
+
+<div class="pratique" id="pratique-3-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="3.4"></div></div>
+<h3 id="s3-4-2"><span class="num">3.4.2</span>La protection des données personnelles</h3>
+
+<p>Toute technologie financière qui traite des données de clients personnes physiques relève du règlement général sur la protection des données. Son article 5 pose les principes qui structurent la conception d’un projet : licéité, loyauté et transparence du traitement ; limitation des finalités ; minimisation des données ; exactitude ; limitation de la durée de conservation ; intégrité et confidentialité ; et responsabilité du responsable de traitement, qui doit être en mesure de démontrer sa conformité <cite data-ref="rgpd2016">(Règlement (UE) 2016/679, 2016)</cite>. Le principe de minimisation entre en tension directe avec la logique de l’apprentissage automatique, pour laquelle davantage de variables semble toujours préférable : l’utilisation de l’empreinte numérique en scoring, étudiée au chapitre 4, doit être justifiée par la finalité poursuivie et proportionnée. Lorsqu’un traitement est susceptible d’engendrer un risque élevé pour les droits des personnes, notamment en cas d’évaluation systématique fondée sur un traitement automatisé, l’article 35 impose une analyse d’impact préalable. L’article 22 et la jurisprudence relative aux décisions automatisées ont été présentés au chapitre 4.</p>
+
+<h3 id="s3-4-3"><span class="num">3.4.3</span>La résilience opérationnelle numérique</h3>
+
+<p>Le règlement (UE) 2022/2554 sur la résilience opérationnelle numérique du secteur financier, dit DORA, s’applique depuis le 17 janvier 2025 à un large ensemble d’entités financières : établissements de crédit, de paiement et de monnaie électronique, entreprises d’investissement, prestataires de services sur cryptoactifs, entreprises d’assurance, sociétés de gestion et infrastructures de marché notamment <cite data-ref="dora2022">(Règlement (UE) 2022/2554, 2022)</cite>. Il s’articule en cinq volets. Le premier impose un cadre de gestion du risque lié aux technologies de l’information et de la communication, placé sous la responsabilité de l’organe de direction. Le deuxième organise la classification et la notification des incidents majeurs aux autorités, obligatoire depuis l’entrée en application. Le troisième prévoit un programme de tests de résilience, pouvant aller jusqu’à des tests de pénétration fondés sur la menace pour les entités les plus importantes. Le quatrième encadre le recours aux prestataires tiers : tenue d’un registre d’informations sur tous les accords contractuels, clauses contractuelles minimales, stratégie de sortie et analyse du risque de concentration. Le cinquième favorise le partage d’informations sur les cybermenaces. En France, l’Autorité de contrôle prudentiel et de résolution a publié une notice décrivant le cadre de gestion des risques attendu <cite data-ref="acpr2024dora">(Autorité de contrôle prudentiel et de résolution, 2024)</cite>.</p>
+
+<p>L’innovation la plus marquante de ce règlement est la supervision directe, par les trois autorités européennes de surveillance, des prestataires tiers de services informatiques désignés comme critiques, au premier rang desquels figurent les grands fournisseurs d’informatique en nuage <cite data-ref="amf2024dora">(Autorité des marchés financiers, s. d.)</cite>. Le risque visé est celui de la concentration : lorsque de nombreux établissements dépendent d’un petit nombre de prestataires, une défaillance de l’un d’eux devient un risque systémique. L’indice de Herfindahl-Hirschman, somme des carrés des parts de chaque prestataire dans les dépenses ou les fonctions critiques, et son inverse, le nombre équivalent de prestataires, fournissent une mesure simple de cette concentration à l’échelle d’un établissement ; l’exercice 3.3 les met en œuvre.</p>
+
+
+<div class="pratique" id="pratique-3-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="3.3"></div></div>
+<h3 id="s3-4-4"><span class="num">3.4.4</span>Les services de paiement</h3>
+
+<p>La deuxième directive sur les services de paiement, la directive (UE) 2015/2366, a ouvert le marché à deux nouveaux types de prestataires : les prestataires de services d’information sur les comptes, qui agrègent les données de comptes détenus dans plusieurs banques, et les prestataires de services d’initiation de paiement, qui déclenchent un virement depuis le compte du client <cite data-ref="dsp2_2015">(Directive (UE) 2015/2366, 2015)</cite>. Les banques teneuses de comptes doivent leur donner accès, avec le consentement du client, par des interfaces sécurisées : c’est le fondement juridique de l’open banking, étudié au chapitre 2. La directive impose aussi l’authentification forte du client, qui combine au moins deux éléments appartenant à des catégories différentes (connaissance, possession, inhérence) et indépendants les uns des autres, de sorte que la compromission de l’un ne remette pas en cause la fiabilité des autres ; ses modalités sont précisées par le règlement délégué (UE) 2018/389 <cite data-ref="rts2018">(Règlement délégué (UE) 2018/389, 2018)</cite>. L’exercice 3.5 montre pourquoi l’exigence d’indépendance est décisive.</p>
+
+<p>Le cadre est en cours de remplacement. Le 27 novembre 2025, le Parlement européen et le Conseil sont parvenus à un accord provisoire sur un règlement relatif aux services de paiement et sur une troisième directive, qui visent notamment à renforcer la prévention de la fraude et la protection contre les frais cachés <cite data-ref="pe2025psr">(Parlement européen, 2025)</cite>. Le règlement fixera directement les droits et obligations des prestataires et des utilisateurs, et la directive intégrera les établissements de monnaie électronique au régime des établissements de paiement. À la date de rédaction de ce chapitre, l’adoption formelle des deux textes n’est pas achevée et ils n’ont pas été publiés au Journal officiel ; leur application interviendra après une période de transition, et le calendrier réglementaire sera mis à jour dès leur publication.</p>
+
+
+<div class="pratique" id="pratique-3-5"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="3.5"></div></div>
+<h3 id="s3-4-5"><span class="num">3.4.5</span>Les marchés de cryptoactifs</h3>
+
+<p>Le règlement (UE) 2023/1114 du 31 mai 2023 sur les marchés de cryptoactifs, dit MiCA, a créé un cadre harmonisé pour l’émission de cryptoactifs et la fourniture de services sur ces actifs <cite data-ref="mica2023">(Règlement (UE) 2023/1114, 2023)</cite>. Ses dispositions relatives aux jetons se référant à un ou plusieurs actifs et aux jetons de monnaie électronique, c’est-à-dire aux stablecoins, s’appliquent depuis le 30 juin 2024, et le reste du règlement depuis le 30 décembre 2024 <cite data-ref="amf2023mica">(Autorité des marchés financiers, 2023)</cite>. Les prestataires de services sur cryptoactifs doivent désormais obtenir un agrément, délivré en France par l’Autorité des marchés financiers, qui leur ouvre un passeport européen. La France avait accordé aux prestataires de services sur actifs numériques enregistrés ou agréés sous le régime national antérieur une période transitoire de dix-huit mois ; elle a pris fin le 1<sup>er</sup> juillet 2026, et les prestataires qui n’ont pas obtenu l’agrément européen ne peuvent plus fournir leurs services en France <cite data-ref="amf2026mica">(Autorité des marchés financiers, 2026)</cite>. Les cryptoactifs sont par ailleurs soumis à la lutte contre le blanchiment, y compris à l’obligation de transmettre des informations sur l’émetteur et le bénéficiaire des transferts.</p>
+
+<div class="tableau-conteneur">
+<table>
+  <caption>Tableau 3.1. Les principaux textes européens applicables aux technologies financières (état au 26 novembre 2026)</caption>
+  <thead><tr><th>Texte</th><th>Objet</th><th>Application</th><th>Autorités compétentes en France</th></tr></thead>
+  <tbody>
+    <tr><td>Règlement (UE) 2016/679</td><td>Protection des données personnelles</td><td>Depuis le 25 mai 2018</td><td>Commission nationale de l’informatique et des libertés</td></tr>
+    <tr><td>Directive (UE) 2015/2366</td><td>Services de paiement, accès aux comptes, authentification forte</td><td>En vigueur ; remplacement adopté politiquement en 2025, publication attendue</td><td>Autorité de contrôle prudentiel et de résolution, Banque de France</td></tr>
+    <tr><td>Règlement (UE) 2023/1114</td><td>Marchés de cryptoactifs</td><td>Stablecoins depuis le 30 juin 2024 ; le reste depuis le 30 décembre 2024 ; fin de la période transitoire française le 1<sup>er</sup> juillet 2026</td><td>Autorité des marchés financiers ; Autorité de contrôle prudentiel et de résolution pour les émetteurs de jetons de monnaie électronique</td></tr>
+    <tr><td>Règlement (UE) 2022/2554</td><td>Résilience opérationnelle numérique</td><td>Depuis le 17 janvier 2025</td><td>Autorité de contrôle prudentiel et de résolution, Autorité des marchés financiers ; autorités européennes pour les prestataires critiques</td></tr>
+    <tr><td>Règlement (UE) 2024/1689</td><td>Intelligence artificielle</td><td>Échelonnée de 2025 à 2028 ; haut risque de l’annexe III le 2 décembre 2027</td><td>Autorités de surveillance du marché désignées ; superviseurs financiers pour les établissements financiers</td></tr>
+    <tr><td>Règlement (UE) 2024/1624 et directive (UE) 2024/1640</td><td>Lutte contre le blanchiment</td><td>10 juillet 2027</td><td>Autorité de contrôle prudentiel et de résolution, Autorité des marchés financiers, Tracfin ; autorité européenne pour la supervision directe dès 2028</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="s3-5"><span class="num">3.5</span>Les autorités de supervision</h2>
+
+<p>En France, la supervision financière est organisée selon un modèle à deux piliers. L’Autorité de contrôle prudentiel et de résolution, adossée à la Banque de France, agrée et contrôle les établissements de crédit, les établissements de paiement et de monnaie électronique et les organismes d’assurance ; elle veille à leur solidité financière, à la protection de leur clientèle et au respect de leurs obligations en matière de blanchiment, et prépare la résolution des établissements défaillants. Son pôle Fintech-Innovation accompagne les porteurs de projets et conduit les travaux sur l’intelligence artificielle cités dans ce cours. L’Autorité des marchés financiers veille à la protection de l’épargne investie, à l’information des investisseurs et au bon fonctionnement des marchés ; elle agrée les sociétés de gestion et, depuis l’entrée en application du règlement MiCA, les prestataires de services sur cryptoactifs, ce qui lui confère un rôle nouveau dans la supervision de cet écosystème <cite data-ref="amf2026mica">(Autorité des marchés financiers, 2026)</cite>.</p>
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>Supervision financière</b></span><ul><li><span class="noeud "><b>Niveau européen</b></span><ul><li><span class="noeud feuille"><b>BCE</b><small>mécanisme de surveillance unique</small></span></li><li><span class="noeud feuille"><b>ABE, AEMF, AEAPP</b><small>normes techniques, supervision des prestataires critiques (DORA)</small></span></li><li><span class="noeud feuille"><b>AMLA</b><small>lutte contre le blanchiment</small></span></li></ul></li><li><span class="noeud "><b>Niveau national</b></span><ul><li><span class="noeud feuille"><b>ACPR</b><small>banques, paiement, monnaie électronique, assurance</small></span></li><li><span class="noeud feuille"><b>AMF</b><small>marchés, gestion, prestataires sur cryptoactifs</small></span></li><li><span class="noeud feuille"><b>CNIL</b><small>protection des données personnelles</small></span></li></ul></li></ul></li></ul></div><figcaption><b>Schéma 3.5.</b> Les autorités de supervision compétentes pour un projet de finance numérique en France.</figcaption></figure>
+
+
+<p>Ces autorités nationales s’inscrivent dans un système européen. La Banque centrale européenne supervise directement, dans le cadre du mécanisme de surveillance unique, les banques les plus importantes de la zone euro. L’Autorité bancaire européenne, l’Autorité européenne des marchés financiers et l’Autorité européenne des assurances et des pensions professionnelles élaborent les normes techniques, harmonisent les pratiques de supervision et assurent, au titre de DORA, la supervision des prestataires informatiques critiques. La nouvelle autorité européenne de lutte contre le blanchiment complétera ce dispositif. Pour un projet technologique, identifier l’autorité compétente n’est pas une formalité : elle détermine l’interlocuteur des démarches d’agrément, les attentes en matière de documentation et le régime de sanctions.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s3-6"><span class="num">3.6</span>Éthique : ce que la règle ne tranche pas</h2>
+
+<h3 id="s3-6-1"><span class="num">3.6.1</span>Biais et cybersécurité</h3>
+
+<p>Le chapitre 4 a montré que l’équité algorithmique impose un choix normatif entre critères incompatibles : le droit exige un examen des biais, il ne dit pas quel critère retenir. La même indétermination vaut pour la cybersécurité des modèles d’apprentissage. Au-delà des menaces classiques sur la confidentialité, l’intégrité et la disponibilité des systèmes, ces modèles sont exposés à des attaques spécifiques, que le document de réflexion de l’Autorité de contrôle prudentiel et de résolution recense : empoisonnement des données d’apprentissage, exemples adverses conçus pour tromper le modèle, extraction du modèle par interrogations répétées <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>. Un modèle de détection de la fraude dont le seuil peut être déduit par essais et erreurs devient un mode d’emploi pour le fraudeur. Le niveau de transparence d’un dispositif de contrôle est donc lui-même un arbitrage entre l’exigence d’explication et le risque de contournement.</p>
+
+<h3 id="s3-6-2"><span class="num">3.6.2</span>Le coût environnemental de l’intelligence artificielle</h3>
+
+<p>L’entraînement et l’utilisation des modèles d’intelligence artificielle ont lieu dans des centres de données dont la consommation d’électricité croît rapidement. Selon l’Agence internationale de l’énergie, ces centres ont consommé environ 415 térawattheures en 2024, soit près de 1,5 % de la consommation mondiale d’électricité, après une croissance d’environ 12 % par an sur cinq ans ; dans son scénario central, leur consommation ferait plus que doubler pour atteindre environ 945 térawattheures en 2030, l’intelligence artificielle étant le principal moteur de cette croissance <cite data-ref="iea2025">(Agence internationale de l’énergie, 2025)</cite>. Sa mise à jour publiée en 2026 estime la consommation de 2025 à 485 térawattheures, en hausse de 17 %, et maintient une trajectoire proche de 950 térawattheures en 2030 <cite data-ref="iea2026">(Agence internationale de l’énergie, 2026)</cite>. Les incertitudes sont considérables : selon les hypothèses d’adoption et d’efficacité, la fourchette retenue pour 2035 s’étend de 700 à 1 700 térawattheures <cite data-ref="iea2025">(Agence internationale de l’énergie, 2025)</cite>.</p>
+
+<p>Pour une direction financière, la question pertinente n’est pas la consommation mondiale mais l’empreinte de ses propres usages, qui se calcule comme le produit du nombre de requêtes, de l’énergie consommée par requête (y compris le refroidissement des centres de données) et de l’intensité carbone de l’électricité utilisée. Chacun de ces facteurs est incertain : l’énergie par requête varie de plusieurs ordres de grandeur selon la taille du modèle et la longueur des réponses, et l’intensité carbone dépend du pays et de l’heure. Cette incertitude n’interdit pas le raisonnement : elle invite à travailler par scénarios et à privilégier le levier le plus robuste, la sobriété, qui consiste à choisir le plus petit modèle adapté à la tâche, à limiter la longueur des sorties et à ne pas recourir à l’intelligence artificielle générative lorsqu’une requête dans une base de données ou un calcul de tableur suffit. L’exercice 3.6 met en œuvre ce calcul sur des hypothèses explicites.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-3-6"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="3.6"></div></div>
+<h2 id="synthese">Synthèse</h2>
+
+<p>La technologie ne supprime pas la charge de la conformité : elle en modifie la structure, en substituant des coûts fixes à des coûts variables et en déplaçant le risque. Le criblage automatisé réduit les erreurs de saisie mais dépend d’un seuil dont le choix est un arbitrage ; la surveillance des transactions par apprentissage gagne en précision mais apprend sur des étiquettes biaisées par la politique d’alerte passée ; l’externalisation vers l’informatique en nuage abaisse les coûts mais crée une concentration que DORA oblige à gérer. Le droit européen a pris acte de ces déplacements en encadrant successivement les données, les paiements, les cryptoactifs, la résilience numérique, le blanchiment et l’intelligence artificielle, avec des calendriers échelonnés que tout projet doit intégrer dès sa conception. Restent les questions que la règle ne tranche pas, comme le choix d’un critère d’équité, le degré de transparence d’un dispositif de contrôle ou la sobriété des usages, qui relèvent du jugement et de la gouvernance des établissements.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<details class="question"><summary>1. Quels sont les fondements économiques de la régulation financière ?</summary>
+<p>Les asymétries d’information entre l’établissement et l’épargnant ou l’emprunteur, qui justifient les règles de transparence et de protection de la clientèle ; les externalités liées au risque systémique, qui justifient la régulation prudentielle ; l’exigence d’intégrité du système financier, qui justifie la lutte contre le blanchiment et le financement du terrorisme.</p></details>
+
+<details class="question"><summary>2. Distinguez RegTech et SupTech et donnez un risque commun aux deux.</summary>
+<p>La RegTech désigne l’usage de technologies nouvelles par les établissements pour satisfaire leurs obligations ; la SupTech, leur usage par les autorités pour superviser. Un risque commun, souligné par le Conseil de stabilité financière, est la dépendance excessive à des méthodes construites sur des données historiques, susceptibles de mal anticiper l’avenir, ainsi que la transparence limitée de certains outils.</p></details>
+
+<details class="question"><summary>3. Pourquoi un faux négatif n’a-t-il pas la même gravité en surveillance des transactions et en criblage pour le gel des avoirs ?</summary>
+<p>La vigilance en matière de blanchiment relève d’une obligation de moyens : l’établissement doit démontrer un dispositif adapté et proportionné au risque. Le gel des avoirs relève d’une obligation de résultat : laisser passer un paiement au profit d’une personne visée constitue en soi un manquement. Le seuil du criblage est donc fixé de manière plus tolérante, au prix d’un plus grand nombre d’alertes à examiner.</p></details>
+
+<details class="question"><summary>4. Quels sont les cinq volets du règlement DORA ?</summary>
+<p>La gestion du risque lié aux technologies de l’information et de la communication ; la classification et la notification des incidents majeurs ; les tests de résilience opérationnelle numérique ; la gestion du risque lié aux prestataires tiers, avec la supervision européenne des prestataires critiques ; le partage d’informations sur les cybermenaces.</p></details>
+
+<details class="question"><summary>5. Pourquoi l’authentification forte exige-t-elle des éléments indépendants ?</summary>
+<p>Parce que la sécurité de la combinaison repose sur le fait que l’attaquant doive compromettre séparément chaque élément. Si un même vecteur d’attaque, par exemple une page d’hameçonnage relayant en temps réel le mot de passe et le code reçu par message, permet d’obtenir les deux éléments à la fois, la probabilité de succès n’est plus le produit des probabilités individuelles et la protection s’effondre.</p></details>
+
+<details class="question"><summary>6. Un chatbot de service client bancaire et un outil de scoring de particuliers fondés sur le même modèle de langage relèvent-ils du même régime au titre du règlement sur l’intelligence artificielle ?</summary>
+<p>Non. Le règlement qualifie les systèmes selon leur destination. Le chatbot relève des obligations de transparence (informer l’utilisateur qu’il interagit avec un système d’intelligence artificielle), applicables depuis le 2 août 2026. L’outil de scoring relève des systèmes à haut risque de l’annexe III, dont les obligations s’appliqueront le 2 décembre 2027.</p></details>
+
+<details class="question"><summary>7. Comment raisonner sur l’empreinte environnementale d’un usage d’intelligence artificielle générative dans une direction financière ?</summary>
+<p>En décomposant l’empreinte en un produit de facteurs (nombre de requêtes, énergie par requête incluant le refroidissement, intensité carbone de l’électricité), en reconnaissant l’incertitude de chacun et en raisonnant par scénarios. Le levier le plus robuste est la sobriété : choisir le plus petit modèle adapté, limiter la longueur des sorties et réserver l’intelligence artificielle générative aux tâches qui la justifient.</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-3-1">Exercice 3.1</a> : Faut-il remplacer le dispositif de criblage ? Rentabilité d’un outil RegTech</li><li><a href="#pratique-3-2">Exercice 3.2</a> : Criblage d’un virement : distance de Levenshtein et seuil d’alerte</li><li><a href="#pratique-3-3">Exercice 3.3</a> : Mesurer la concentration des prestataires informatiques</li><li><a href="#pratique-3-4">Exercice 3.4</a> : Calculer les plafonds d’amende applicables à un projet d’intelligence artificielle</li><li><a href="#pratique-3-5">Exercice 3.5</a> : Authentification forte : pourquoi l’indépendance des facteurs est décisive</li><li><a href="#pratique-3-6">Exercice 3.6</a> : Estimer l’empreinte d’un assistant d’IA générative et l’effet de la sobriété</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="ch2-fintechs-open-banking.html"><small>Chapitre précédent</small>2. Fintechs, néobanques et open banking</a>
+  <a href="ch4-ia-scoring.html" style="text-align:right"><small>Chapitre suivant</small>4. IA, apprentissage automatique et scoring</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch3.js"></script>
+<script src="../assets/js/figures-ch3.js"></script>
+</body>
+</html>

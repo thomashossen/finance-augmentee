@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliographie | Finance augmentée</title>
+<meta name="description" content="Bibliographie au format APA du cours de finance augmentée.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="bibliographie">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre"><h1>Bibliographie générale</h1></header>
+<div id="bibliographie-complete"></div>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+document.addEventListener('fa:pret', function () {
+  var refs = window.FA_REFS || {}, zone = document.getElementById('bibliographie-complete');
+  var types = [['article', 'Articles et actes de conférence'], ['ouvrage', 'Ouvrages'], ['droit', 'Textes juridiques et jurisprudence'], ['institution', 'Publications des superviseurs et normalisateurs'], ['entreprise', 'Communications d’entreprises']];
+  var html = '';
+  types.forEach(function (t) {
+    var ids = Object.keys(refs).filter(function (k) { return refs[k].type === t[0]; })
+      .sort(function (a, b) { return FA.cleTri(refs[a]).localeCompare(FA.cleTri(refs[b]), 'fr'); });
+    if (!ids.length) return;
+    html += '<h2 id="type-' + t[0] + '">' + t[1] + '</h2><ol class="references">' + ids.map(function (k) {
+      return '<li id="ref-' + k + '">' + FA.lierUrls(refs[k].apa) + ' <span class="ref-chapitres">Chapitre' + (refs[k].chapitres.length > 1 ? 's ' : ' ') + refs[k].chapitres.join(', ') + '.</span></li>';
+    }).join('') + '</ol>';
+  });
+  zone.innerHTML = html;
+  FA.typographie(zone);
+});
+</script>
+</body>
+</html>

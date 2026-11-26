@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 5. Reporting automatisé et IA générative | Finance augmentée</title>
+<meta name="description" content="Automatisation du reporting, analyse d’écarts prix, volume et mix, commentaires de gestion, revue de contrats, analyse des journaux, sondage d’audit, analyse d’états financiers par IA générative, facturation électronique et atelier noté.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch5">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">5</span><h1>Reporting automatisé et IA générative</h1></div>
+  <p class="chapeau">Ce que l’automatisation et l’intelligence artificielle générative changent concrètement au travail du contrôleur de gestion, de l’auditeur et du financier d’entreprise, et la méthode qui permet d’en tirer parti sans perdre la maîtrise des chiffres.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Décomposer un écart de chiffre d’affaires ou de coût en effets prix, volume, mix et rendement, et en automatiser le calcul.</li>
+    <li>Faire rédiger un commentaire de gestion par un outil d’intelligence artificielle générative en l’ancrant dans les données et en vérifiant chaque affirmation.</li>
+    <li>Dimensionner un sondage d’audit et le comparer à un test exhaustif des écritures.</li>
+    <li>Évaluer la fiabilité d’un outil d’extraction ou d’analyse documentaire et le coût d’une chaîne de traitement.</li>
+    <li>Situer la réforme de la facturation électronique et en chiffrer les effets sur le besoin en fonds de roulement.</li>
+    <li>Réaliser l’atelier noté de la séance 5.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Les métiers de la finance d’entreprise consacrent une part importante de leur temps à des tâches de collecte, de rapprochement, de mise en forme et de commentaire : produire le reporting mensuel, expliquer les écarts au budget, relire des contrats, tester des écritures, synthétiser des rapports annuels. Ces tâches sont précisément celles que l’automatisation et l’intelligence artificielle générative promettent d’accélérer. La promesse est réelle, mais elle repose sur une confusion fréquente entre deux opérations de nature différente : le calcul, qui doit être exact et reproductible, et la rédaction, qui doit être claire et fidèle. Les outils d’intelligence artificielle générative excellent dans la seconde et sont peu fiables dans la première, ce qui dicte la méthode.</p>
+
+<p>Le chapitre examine donc la question suivante : l’intelligence artificielle générative transforme-t-elle le travail d’analyse financière lui-même, ou seulement sa mise en forme, et où passe la frontière entre ce qui peut être automatisé, ce qui peut être augmenté et ce qui doit rester sous le jugement professionnel ? La section 5.1 traite du reporting et de l’analyse d’écarts du contrôleur de gestion. La section 5.2 aborde le travail de l’auditeur. La section 5.3 examine l’analyse d’états financiers et la synthèse de rapports annuels. La section 5.4 présente les outils, dont la facturation électronique. La section 5.5 décrit l’atelier noté. Le chapitre se termine par des questions de révision et six exercices automatisés.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s5-1"><span class="num">5.1</span>Le contrôleur de gestion : automatiser le reporting</h2>
+
+<h3 id="s5-1-1"><span class="num">5.1.1</span>La chaîne du reporting</h3>
+
+<p>Un reporting de gestion enchaîne six étapes : la collecte des données dans les systèmes sources (comptabilité, ventes, achats, paie, production), leur rapprochement et leur contrôle de cohérence, le calcul des indicateurs, l’analyse des écarts, la rédaction des commentaires et la diffusion. Les quatre premières relèvent de l’automatisation déterministe : extractions programmées, référentiel unique des données, règles de contrôle (équilibre des balances, concordance entre comptabilité générale et analytique, contrôle des variations anormales), calculs reproductibles. Leur automatisation précède de loin l’intelligence artificielle générative, et elle en est la condition : un commentaire fluide sur des données fausses est pire que l’absence de commentaire, car il donne l’apparence de la maîtrise. L’intelligence artificielle générative intervient surtout à la cinquième étape, la rédaction, et marginalement à la quatrième, en suggérant des pistes d’explication que le contrôleur vérifie.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Collecte</b>Extractions programmées des systèmes sources<span class="tag">automatiser</span></div><div class="etape "><b>Rapprochement</b>Contrôles de cohérence et d’équilibre<span class="tag">automatiser</span></div><div class="etape "><b>Calcul</b>Indicateurs, écarts, consolidation<span class="tag">automatiser</span></div><div class="etape neutre"><b>Analyse</b>Recherche des causes avec les opérationnels<span class="tag">augmenter</span></div><div class="etape accent"><b>Rédaction</b>Commentaire ancré dans les chiffres et les faits validés<span class="tag">IA générative</span></div><div class="etape "><b>Diffusion</b>Comité de direction, tableaux de bord<span class="tag">automatiser</span></div></div><figcaption><b>Schéma 5.1.</b> La chaîne du reporting de gestion. Les quatre premières étapes relèvent de l’automatisation déterministe ; l’IA générative intervient surtout à la rédaction.</figcaption></figure>
+
+
+<h3 id="s5-1-2"><span class="num">5.1.2</span>L’analyse d’écarts</h3>
+
+<p>L’analyse d’écarts décompose la différence entre le réalisé et le budget en effets attribuables à des causes distinctes. Pour le chiffre d’affaires d’une entreprise vendant plusieurs produits, on distingue l’effet des prix, l’effet du volume global et l’effet de la composition des ventes, ou mix.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 5.1 (écarts sur chiffre d’affaires)</span>
+  <p>Soient, pour chaque produit \(i\), les quantités et prix budgétés \(q_i^b, p_i^b\) et réalisés \(q_i^r, p_i^r\), les quantités totales \(Q^b = \sum_i q_i^b\) et \(Q^r = \sum_i q_i^r\), les parts budgétées \(s_i^b = q_i^b / Q^b\) et le prix moyen budgété \(\bar p^b = \sum_i s_i^b p_i^b\). On définit :</p>
+  \[ \begin{gathered} E_{\text{prix}} = \sum_i (p_i^r - p_i^b)\, q_i^r \\ E_{\text{volume}} = (Q^r - Q^b)\, \bar p^b \\ E_{\text{mix}} = \sum_i (q_i^r - s_i^b Q^r)\, p_i^b \end{gathered} \]
+</div>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 5.1 (exhaustivité de la décomposition)</span>
+  <p>La somme des trois écarts égale l’écart total : \(E_{\text{prix}} + E_{\text{volume}} + E_{\text{mix}} = \sum_i p_i^r q_i^r - \sum_i p_i^b q_i^b\).</p>
+</div>
+<div class="demonstration">
+  <span class="etiquette">Démonstration.</span> \(E_{\text{volume}} + E_{\text{mix}} = Q^r \bar p^b - Q^b \bar p^b + \sum_i q_i^r p_i^b - Q^r \sum_i s_i^b p_i^b = \sum_i q_i^r p_i^b - \sum_i q_i^b p_i^b\), puisque \(Q^b \bar p^b = \sum_i q_i^b p_i^b\). En ajoutant \(E_{\text{prix}} = \sum_i p_i^r q_i^r - \sum_i p_i^b q_i^r\), on obtient l’écart total. <span class="cqfd">□</span>
+</div>
+
+<p>L’effet de mix mesure ce que l’entreprise gagne ou perd en vendant, à volume total donné, une proportion plus forte de produits chers ou de produits bon marché. Il est souvent l’écart le plus informatif pour la direction commerciale et le plus mal compris. La même logique s’applique aux coûts : pour une matière consommée, l’écart total entre le coût réel et le coût préétabli de la production réelle se décompose en un écart sur prix, \((P^r - P^s)\,Q^r\), et un écart sur quantité ou rendement, \((Q^r - Q^s)\,P^s\), où \(Q^s\) est la quantité standard allouée à la production réelle. La décomposition dépend de conventions (ordre de calcul, prix de référence), qui doivent être fixées une fois pour toutes dans les règles de gestion et appliquées de manière constante : c’est exactement ce qu’un calcul automatisé garantit et ce qu’un outil génératif ne garantit pas. La figure 5.1 illustre la décomposition, et les exercices 5.1 et 5.2 la font calculer.</p>
+
+<figure class="figure" data-figure="ecarts">
+  <div class="curseurs">
+    <label>Quantité réalisée, produit A : <output data-sortie="qa"></output><input type="range" name="qa" min="600" max="1400" step="10" value="1100"></label>
+    <label>Quantité réalisée, produit B : <output data-sortie="qb"></output><input type="range" name="qb" min="200" max="800" step="10" value="380"></label>
+    <label>Prix réalisé, produit A : <output data-sortie="pa"></output><input type="range" name="pa" min="80" max="120" step="1" value="96"></label>
+    <label>Prix réalisé, produit B : <output data-sortie="pb"></output><input type="range" name="pb" min="200" max="300" step="1" value="262"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Décomposition de l'écart de chiffre d'affaires"></canvas></div>
+  <p class="lecture"><span>Écart total : <b data-sortie="total"></b></span><span>Volume : <b data-sortie="vol"></b></span><span>Mix : <b data-sortie="mix"></b></span><span>Prix : <b data-sortie="prix"></b></span></p>
+  <figcaption><b>Figure 5.1.</b> Passage du chiffre d’affaires budgété au chiffre d’affaires réalisé pour deux produits. Budget : 1 000 unités de A à 100 euros et 500 unités de B à 250 euros. Faire glisser une partie des ventes de B vers A à volume constant fait apparaître un effet de mix négatif, puisque B est le produit le plus cher.</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-5-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="5.1"></div></div>
+
+<div class="pratique" id="pratique-5-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="5.2"></div></div>
+<h3 id="s5-1-3"><span class="num">5.1.3</span>Le commentaire de gestion généré</h3>
+
+<p>La rédaction du commentaire est la tâche que l’intelligence artificielle générative transforme le plus visiblement : à partir d’un tableau d’écarts, elle produit en quelques secondes un texte structuré, hiérarchisé et correctement rédigé. Le risque principal n’est pas la faute de calcul, puisque les chiffres lui sont fournis, mais l’invention de causes : interrogé sur un écart de volume, un modèle de langage proposera spontanément une explication plausible (une campagne commerciale, un effet saisonnier, la pression concurrentielle) qui ne figure nulle part dans les données. Un tel commentaire est dangereux parce qu’il est vraisemblable. La méthode consiste à ancrer la génération : fournir au modèle le tableau d’écarts calculé par l’outil déterministe, les faits opérationnels connus et validés par les responsables (une rupture d’approvisionnement, une hausse tarifaire décidée), et une consigne explicite interdisant toute cause non fournie et exigeant de signaler les écarts inexpliqués comme tels. Le contrôle porte ensuite sur trois points : chaque nombre du commentaire doit se retrouver dans le tableau, chaque cause doit se rattacher à un fait fourni, et les écarts significatifs ne doivent pas être passés sous silence.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s5-2"><span class="num">5.2</span>L’auditeur augmenté</h2>
+
+<h3 id="s5-2-1"><span class="num">5.2.1</span>Revue de contrats et papiers de travail</h3>
+
+<p>La revue de contrats est l’une des tâches d’audit les plus consommatrices de temps : identifier, dans des dizaines ou des centaines de documents, les clauses qui ont une incidence comptable (durée et options de renouvellement d’un bail, clauses de résiliation et de pénalités, indexation, transfert de contrôle, obligations de performance d’un contrat de vente). Les modèles de langage permettent d’en extraire automatiquement une fiche structurée. Leur fiabilité se mesure comme celle d’un classifieur, en comparant leur extraction à une revue humaine sur un échantillon : la précision est la part des informations extraites qui sont exactes, le rappel la part des informations présentes que l’outil a retrouvées. Une erreur d’extraction n’est pas seulement un bruit : un modèle peut produire une clause absente du contrat, ce qui fausse directement la conclusion. L’exercice 5.4 fait estimer ces taux et leur intervalle de confiance.</p>
+
+<p>Les papiers de travail doivent permettre à un auditeur expérimenté, extérieur à la mission, de comprendre les travaux réalisés, les éléments probants obtenus et les conclusions. Lorsqu’un outil d’intelligence artificielle est utilisé, cette exigence impose de conserver la requête, la version de l’outil, la sortie obtenue et la vérification effectuée, faute de quoi le travail n’est ni reproductible ni contrôlable. Elle impose aussi de protéger la confidentialité des données du client, couvertes par le secret professionnel, ce qui exclut les outils grand public et conduit les cabinets comme les entreprises à déployer des environnements internes sécurisés, à l’image de la démarche décrite au chapitre 2 pour un grand assureur.</p>
+
+
+<div class="pratique" id="pratique-5-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="5.4"></div></div>
+<h3 id="s5-2-2"><span class="num">5.2.2</span>Analyse des journaux et normes d’audit</h3>
+
+<p>Le chapitre 4 a montré que la normalisation du fichier des écritures comptables permet de tester la totalité des écritures plutôt qu’un échantillon <cite data-ref="bofip2017fec">(Direction générale des finances publiques, 2017)</cite>, et que des tests statistiques comme la loi de Benford ou des méthodes non supervisées orientent l’examen vers les écritures atypiques. Les normes internationales d’audit intègrent progressivement ces pratiques. La norme révisée relative aux responsabilités de l’auditeur à l’égard de la fraude, publiée par le Conseil des normes internationales d’audit et d’assurance en juillet 2025, s’applique aux audits des périodes ouvertes à compter du 15 décembre 2026 et traite notamment de l’utilisation d’outils et de techniques automatisés <cite data-ref="iaasb2025isa240">(International Auditing and Assurance Standards Board, s. d.)</cite>. Le même conseil a soumis à consultation en août 2026, jusqu’au 15 décembre 2026, des projets de révision des normes relatives aux éléments probants, aux réponses aux risques et aux procédures analytiques, qui visent à les adapter à un environnement d’audit fondé sur la technologie <cite data-ref="iaasb2026ed500">(International Auditing and Assurance Standards Board, 2026)</cite>. Ces projets ne sont pas des normes applicables : un auditeur ne peut s’en prévaloir comme d’un référentiel en vigueur.</p>
+
+<h3 id="s5-2-3"><span class="num">5.2.3</span>Sondage statistique ou test exhaustif</h3>
+
+<p>Lorsque l’auditeur teste un contrôle interne par sondage, il cherche à s’assurer, avec un niveau de confiance donné, que le taux d’anomalie dans la population ne dépasse pas un taux tolérable \(p_t\). Si l’échantillon de taille \(n\) ne contient aucune anomalie, la probabilité de cette observation lorsque le vrai taux vaut \(p_t\) est \((1 - p_t)^n\). Pour pouvoir conclure avec une confiance \(1 - \alpha\), il faut donc que cette probabilité soit au plus \(\alpha\).</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 5.2 (taille d’un échantillon sans anomalie attendue)</span>
+  <p>La taille minimale d’un échantillon permettant de conclure, en l’absence d’anomalie constatée, que le taux d’anomalie est inférieur à \(p_t\) avec une confiance \(1 - \alpha\) est :</p>
+  \[ n^\ast = \left\lceil \frac{\ln \alpha}{\ln (1 - p_t)} \right\rceil \approx \frac{-\ln \alpha}{p_t} \]
+  <p>Pour une confiance de 95 %, \(-\ln 0{,}05 \approx 3\), d’où la règle approchée \(n^\ast \approx 3 / p_t\).</p>
+</div>
+
+<p>Un taux tolérable de 5 % exige ainsi une soixantaine d’éléments, un taux de 1 % environ trois cents. Le test exhaustif rendu possible par les données normalisées change la nature de la question : il ne s’agit plus d’inférer le taux d’anomalie d’une population à partir d’un échantillon, mais d’identifier toutes les exceptions à une règle, puis de les examiner. Le test exhaustif ne dispense pas du jugement, car une règle mal spécifiée laissera passer des anomalies ou produira un nombre ingérable d’exceptions ; il déplace l’effort de l’échantillonnage vers la conception des règles et l’investigation des exceptions. La figure 5.2 montre la probabilité de détecter au moins une anomalie selon la taille de l’échantillon, et l’exercice 5.5 met la proposition en œuvre.</p>
+
+<figure class="figure" data-figure="sondage">
+  <div class="curseurs">
+    <label>Taux d’anomalie réel dans la population : <output data-sortie="p"></output><input type="range" name="p" min="0.2" max="10" step="0.1" value="2"></label>
+    <label>Taille de l’échantillon : <output data-sortie="n"></output><input type="range" name="n" min="10" max="500" step="5" value="150"></label>
+  </div>
+  <div class="zone-graphique basse"><canvas role="img" aria-label="Probabilité de détecter au moins une anomalie"></canvas></div>
+  <p class="lecture"><span>Probabilité de détecter au moins une anomalie : <b data-sortie="det"></b></span><span>Taille nécessaire pour 95 % : <b data-sortie="n95"></b></span></p>
+  <figcaption><b>Figure 5.2.</b> Probabilité \(1 - (1 - p)^n\) qu’un échantillon de \(n\) éléments contienne au moins une anomalie lorsque le taux réel est \(p\). Pour des anomalies rares, les échantillons usuels laissent une probabilité élevée de ne rien voir, ce que le test exhaustif supprime.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-5-5"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="5.5"></div></div>
+<h2 id="s5-3"><span class="num">5.3</span>Le financier d’entreprise : analyse d’états financiers et rapports annuels</h2>
+
+<h3 id="s5-3-1"><span class="num">5.3.1</span>Ce que disent les évaluations</h3>
+
+<p>L’analyse d’états financiers et la synthèse de rapports annuels semblent faites pour les grands modèles de langage : les documents sont longs, la question est précise et la réponse attendue est un chiffre ou une synthèse argumentée. Les évaluations rigoureuses invitent pourtant à la prudence. Le jeu d’évaluation FinanceBench, construit à partir de documents publics de sociétés cotées américaines, compte plus de dix mille questions assorties de leur réponse et de l’extrait justificatif. Sur un échantillon de cent cinquante cas revus manuellement, ses auteurs constatent qu’un modèle de pointe associé à un système de recherche documentaire répondait incorrectement ou refusait de répondre à 81 % des questions, et que l’injection de longs extraits pertinents améliore les résultats au prix d’une latence peu compatible avec un usage en entreprise <cite data-ref="islam2023">(Islam et al., 2023)</cite>. Les échecs tiennent souvent moins au raisonnement qu’à la recherche documentaire : le système ne retrouve pas la bonne page, puis le modèle répond quand même.</p>
+
+<p>À l’inverse, une étude très diffusée en 2024 affirmait qu’un modèle de langage, à partir d’états financiers anonymisés et standardisés, prédisait le sens de la variation future des bénéfices mieux que les analystes financiers et aussi bien qu’un réseau de neurones spécialisé <cite data-ref="kim2024">(Kim et al., 2024)</cite>. Ses auteurs l’ont retirée de la circulation en février 2025, le temps de réexaminer leurs résultats. Cet épisode est instructif pour la pratique professionnelle elle-même : un résultat spectaculaire, largement repris, peut ne pas résister à l’examen, et la vérification de l’état d’une source (publication, version, retrait) fait partie de la diligence de l’analyste.</p>
+
+<h3 id="s5-3-2"><span class="num">5.3.2</span>Une méthode en trois temps</h3>
+
+<p>La méthode qui découle de ces constats sépare trois opérations. L’extraction des données (lire un bilan, retrouver un montant dans l’annexe) peut être confiée à l’outil, à condition qu’il cite la page et l’extrait d’où provient chaque donnée, de façon que chaque valeur soit vérifiable, et qu’un contrôle de cohérence élémentaire soit appliqué : un bilan équilibré, des totaux qui se recoupent, une capacité d’autofinancement qui se reconstitue à partir du compte de résultat. Le calcul des ratios et des agrégats doit être effectué par un outil déterministe, tableur ou programme, dont les formules sont visibles et testables. L’interprétation, enfin, peut être préparée par le modèle, qui excelle à structurer une analyse et à formuler des hypothèses, mais elle doit être validée par l’analyste, qui seul engage sa responsabilité. Cette séparation n’est pas une précaution excessive : elle reproduit la répartition entre automatisation et augmentation qui traverse tout le cours.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Extraire</b>L’outil lit le document et cite la page de chaque donnée ; contrôles de cohérence<span class="tag">outil + vérification</span></div><div class="etape neutre"><b>Calculer</b>Ratios et agrégats dans un tableur ou un programme aux formules visibles<span class="tag">outil déterministe</span></div><div class="etape accent"><b>Interpréter</b>Le modèle structure et propose ; l’analyste valide et engage sa responsabilité<span class="tag">jugement humain</span></div></div><figcaption><b>Schéma 5.2.</b> La méthode en trois temps pour l’analyse d’états financiers assistée par un grand modèle de langage.</figcaption></figure>
+
+
+
+<div class="tableau-conteneur"><table><caption>Tableau 5.1. Ce que chaque métier automatise, augmente ou garde sous son jugement</caption><thead><tr><th>Métier</th><th>Automatiser</th><th>Augmenter</th><th>Jugement professionnel</th></tr></thead><tbody><tr><td>Contrôleur de gestion</td><td>Collecte, rapprochement, calcul des écarts</td><td>Rédaction des commentaires, recherche de pistes</td><td>Explication des causes, recommandations</td></tr><tr><td>Auditeur</td><td>Tests exhaustifs des écritures, extraction de clauses</td><td>Revue documentaire, préparation des papiers de travail</td><td>Matérialité, investigation des exceptions, opinion</td></tr><tr><td>Financier d’entreprise</td><td>Agrégation bancaire, rapprochement, prévision de base</td><td>Synthèse de rapports, analyse comparative</td><td>Décision d’investissement et de financement</td></tr></tbody></table></div>
+<h3 id="s5-3-3"><span class="num">5.3.3</span>Le coût d’une chaîne de traitement</h3>
+
+<p>Le coût direct d’un outil d’intelligence artificielle générative facturé à l’usage dépend du nombre de jetons traités en entrée et produits en sortie, multiplié par les tarifs unitaires du fournisseur, qui diffèrent selon le modèle et évoluent rapidement. Ce coût direct est souvent faible au regard du coût humain qu’il remplace ; le coût déterminant est ailleurs, dans la vérification. Si une fraction \(v\) des documents doit être revue par un professionnel, le coût de la revue peut excéder de loin celui du traitement automatique, et le gain net dépend alors essentiellement de la qualité de l’outil, qui détermine \(v\). L’exercice 5.3 fait chiffrer cet arbitrage sur des tarifs hypothétiques, et le chapitre 6 en tirera un business case complet.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-5-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="5.3"></div></div>
+<h2 id="s5-4"><span class="num">5.4</span>Les outils</h2>
+
+<h3 id="s5-4-1"><span class="num">5.4.1</span>Assistants intégrés au tableur et logiciels de gestion</h3>
+
+<p>Les assistants d’intelligence artificielle intégrés aux tableurs proposent de rédiger des formules, de construire des tableaux croisés et des graphiques ou de commenter une plage de données à partir d’une demande en langage naturel. Ils abaissent la barrière technique, mais introduisent un risque connu de longue date des modèles en tableur : l’erreur silencieuse, une formule plausible qui porte sur la mauvaise plage, ignore une ligne ou confond deux colonnes. Toute formule générée doit donc être relue et testée sur un cas dont le résultat est connu. Les logiciels de gestion destinés aux petites et moyennes entreprises, dont le syllabus cite des exemples, combinent quant à eux la récupération automatique des flux bancaires par les interfaces de l’open banking étudiées au chapitre 2, la lecture automatique des factures, la catégorisation des opérations, le rapprochement et la prévision de trésorerie. Leur intérêt pour le contrôleur de gestion est de disposer de données à jour et catégorisées ; leur limite est celle de toute catégorisation automatique, qui doit être contrôlée avant de servir de base à une décision.</p>
+
+<h3 id="s5-4-2"><span class="num">5.4.2</span>La facturation électronique</h3>
+
+<p>La réforme française de la facturation électronique entre les entreprises assujetties à la taxe sur la valeur ajoutée est entrée dans sa phase d’application. Depuis le 1<sup>er</sup> septembre 2026, toutes les entreprises concernées doivent être en mesure de recevoir des factures électroniques, et les grandes entreprises et les entreprises de taille intermédiaire doivent en émettre ; les petites et moyennes entreprises et les microentreprises seront tenues d’émettre à compter du 1<sup>er</sup> septembre 2027. Les factures transitent par une plateforme agréée par l’État, et de nouvelles mentions obligatoires s’ajoutent aux factures émises <cite data-ref="sp2026fe">(Service public, 2026)</cite>. Une facture électronique au sens de la réforme n’est pas un fichier image envoyé par courriel, mais un ensemble de données structurées, exploitables directement par les systèmes du destinataire.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Fournisseur</b>Émet la facture sous forme de données structurées</div><div class="etape neutre"><b>Plateforme agréée du fournisseur</b>Contrôle, transmet, conserve</div><div class="etape neutre"><b>Plateforme agréée du client</b>Reçoit et met à disposition</div><div class="etape accent"><b>Client</b>Intègre automatiquement : rapprochement, comptabilisation, paiement</div></div><p class="note" style="margin-top:.8rem">En parallèle, les plateformes transmettent à l’administration fiscale les données extraites des factures ; pour les opérations hors du champ de la facture électronique (ventes aux particuliers, opérations internationales) et pour certains encaissements, l’entreprise transmet en outre des données de transaction et de paiement (e-reporting).</p><ol class="frise"><li class="passe"><time>1<sup>er</sup> septembre 2026</time> Réception pour toutes les entreprises ; émission et e-reporting pour les grandes entreprises et les ETI</li><li class="futur"><time>1<sup>er</sup> septembre 2027</time> Émission et e-reporting pour les PME, TPE et microentreprises</li><li class="futur"><time>1<sup>er</sup> juillet 2030</time> Facture électronique et déclaration numérique des opérations intracommunautaires (directive (UE) 2025/516)</li></ol><figcaption><b>Schéma 5.3.</b> Le circuit de la facture électronique entre entreprises. Les factures circulent sous forme de données structurées par des plateformes agréées, qui transmettent les données utiles à l’administration fiscale.</figcaption></figure>
+
+
+<p>Pour la fonction financière, l’enjeu dépasse la conformité. Des factures structurées rendent possible l’automatisation du traitement des factures fournisseurs (lecture, rapprochement avec la commande et la réception, comptabilisation, mise en paiement), réduisent les erreurs de saisie et accélèrent le cycle de facturation et d’encaissement, avec un effet direct sur le délai de paiement des clients et donc sur le besoin en fonds de roulement. Elles fournissent aussi une matière première fiable aux prévisions de trésorerie du chapitre 4. Le mouvement est européen : la directive (UE) 2025/516, qui adapte les règles de taxe sur la valeur ajoutée à l’ère numérique, impose à compter du 1<sup>er</sup> juillet 2030 la facturation électronique et une déclaration numérique des données pour les opérations intracommunautaires entre entreprises <cite data-ref="vida2025">(Directive (UE) 2025/516, 2025)</cite>. L’exercice 5.6 chiffre l’effet d’une réduction du délai de paiement sur le besoin en fonds de roulement.</p>
+
+<!-- ===================================================================== -->
+
+<div class="outil" data-outil="facture"></div>
+
+<div class="pratique" id="pratique-5-6"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="5.6"></div></div>
+<h2 id="s5-5"><span class="num">5.5</span>Atelier noté</h2>
+
+<p>L’atelier de la séance 5 compte pour 10 % de la note finale. Le syllabus en fixe le livrable : les requêtes utilisées, l’analyse ou le reporting produit, et la vérification critique des réponses. L’atelier est individuel et se réalise avec un outil d’intelligence artificielle générative accessible à tous les étudiants (l’outil mis à disposition par l’école ou, à défaut, la version gratuite d’un assistant grand public), sur des données fictives : aucune donnée réelle d’entreprise ne doit être saisie dans l’outil.</p>
+
+<div class="encadre">
+  <span class="etiquette">Sujet</span>
+  <p>Chaque étudiant reçoit une graine de l’exercice 5.1 et en télécharge l’énoncé. Il joue le rôle du contrôleur de gestion de l’entreprise et doit produire, pour le comité de direction, un commentaire de gestion d’une demi-page sur l’écart de chiffre d’affaires du mois, en s’appuyant sur trois faits opérationnels fournis par l’enseignant (par exemple une hausse tarifaire, une rupture de stock, une campagne promotionnelle).</p>
+</div>
+
+<p>La démarche attendue suit quatre étapes. L’étudiant calcule d’abord lui-même les écarts de prix, de volume et de mix, au tableur, et vérifie ses résultats avec le corrigé automatique. Il rédige ensuite une requête structurée qui fournit à l’outil le tableau d’écarts et les seuls faits autorisés, avec la consigne de ne citer aucune cause non fournie. Il obtient le commentaire, puis le vérifie ligne à ligne : nombres exacts, causes rattachées aux faits, écarts significatifs mentionnés, ton adapté au destinataire. Il remet enfin un dossier comprenant les requêtes, les réponses brutes de l’outil, le commentaire final après correction et une note d’une demi-page sur les erreurs relevées et leur correction.</p>
+
+<pre class="brut">Rôle : tu es contrôleur de gestion et tu rédiges pour le comité de direction.
+Données : voici le tableau d'écarts de chiffre d'affaires du mois, calculé par nos soins (en euros) :
+  [coller le tableau : budget, réalisé, écart total, écart prix, écart volume, écart mix, par produit]
+Faits opérationnels validés (les seules causes que tu peux citer) :
+  1. [fait 1]   2. [fait 2]   3. [fait 3]
+Tâche : rédige un commentaire de gestion d'une demi-page, hiérarchisé par importance des écarts.
+Contraintes : n'utilise que les chiffres du tableau, sans en recalculer ; ne cite aucune cause absente
+de la liste ; signale explicitement tout écart significatif que les faits ne suffisent pas à expliquer ;
+termine par deux questions à poser aux responsables opérationnels.</pre>
+
+<div class="tableau-conteneur">
+<table>
+  <caption>Tableau 5.1. Grille de notation de l’atelier (sur vingt points)</caption>
+  <thead><tr><th>Critère</th><th class="n">Points</th></tr></thead>
+  <tbody>
+    <tr><td>Exactitude des écarts calculés par l’étudiant</td><td class="n">4</td></tr>
+    <tr><td>Qualité de la requête (rôle, données, contraintes, format)</td><td class="n">4</td></tr>
+    <tr><td>Vérification critique : erreurs et inventions relevées, corrections justifiées</td><td class="n">7</td></tr>
+    <tr><td>Qualité du commentaire final (exactitude, hiérarchie, clarté, questions pertinentes)</td><td class="n">5</td></tr>
+  </tbody>
+  <tfoot><tr><td>Total</td><td class="n">20</td></tr></tfoot>
+</table>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="synthese">Synthèse</h2>
+
+<p>L’intelligence artificielle générative transforme la mise en forme de l’analyse financière bien davantage que l’analyse elle-même : elle rédige, structure, résume et suggère avec une efficacité remarquable, mais elle calcule et cite avec une fiabilité insuffisante pour des usages où l’exactitude engage la responsabilité professionnelle. La méthode qui en découle est constante à travers les trois métiers étudiés : automatiser de manière déterministe la collecte, le contrôle et le calcul ; confier à l’outil génératif la rédaction et l’extraction en l’ancrant dans des données fournies et en exigeant la traçabilité ; vérifier systématiquement, en mesurant la qualité de l’outil comme on mesure celle d’un classifieur ; documenter les requêtes et les vérifications. Les données structurées, qu’il s’agisse du fichier des écritures comptables ou des factures électroniques, sont la condition de cette automatisation, et c’est pourquoi la réforme de la facturation électronique compte davantage pour l’avenir de la fonction financière que tel ou tel assistant conversationnel.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<details class="question"><summary>1. Montrez que les écarts de prix, de volume et de mix épuisent l’écart total de chiffre d’affaires.</summary>
+<p>Voir la proposition 5.1 : la somme des écarts de volume et de mix vaut \(\sum_i q_i^r p_i^b - \sum_i q_i^b p_i^b\), écart du chiffre d’affaires réalisé valorisé aux prix budgétés ; l’écart de prix ajoute \(\sum_i (p_i^r - p_i^b) q_i^r\), ce qui donne l’écart total.</p></details>
+
+<details class="question"><summary>2. Quel est le principal risque d’un commentaire de gestion généré, et comment le maîtriser ?</summary>
+<p>L’invention de causes plausibles absentes des données. On le maîtrise en ancrant la génération (tableau d’écarts calculé, faits validés comme seules causes autorisées, consigne de signaler les écarts inexpliqués) et en vérifiant chaque nombre et chaque cause du texte produit.</p></details>
+
+<details class="question"><summary>3. Combien d’éléments faut-il tester, sans anomalie, pour conclure à un taux d’anomalie inférieur à 2 % avec 95 % de confiance ?</summary>
+<p>\(n^\ast = \lceil \ln 0{,}05 / \ln 0{,}98 \rceil = 149\), proche de la règle approchée \(3 / 0{,}02 = 150\).</p></details>
+
+<details class="question"><summary>4. Que retenir de l’évaluation FinanceBench pour l’usage des grands modèles de langage en analyse financière ?</summary>
+<p>Qu’un modèle de pointe associé à un système de recherche documentaire peut échouer ou refuser de répondre sur une large majorité de questions pourtant simples, souvent faute de retrouver le bon extrait. Il faut exiger la citation de la source de chaque donnée, contrôler la cohérence et effectuer les calculs avec des outils déterministes.</p></details>
+
+<details class="question"><summary>5. Pourquoi l’épisode de l’étude retirée sur la prévision des bénéfices est-il instructif ?</summary>
+<p>Parce qu’un résultat spectaculaire et largement repris peut être retiré par ses propres auteurs. Vérifier le statut d’une source (version, publication, retrait) fait partie de la diligence de l’analyste, d’autant plus lorsque la source sert à justifier un investissement ou une décision.</p></details>
+
+<details class="question"><summary>6. Quel est le calendrier de la facturation électronique en France, et quel en est l’intérêt pour la fonction financière ?</summary>
+<p>Réception obligatoire pour toutes les entreprises assujetties et émission obligatoire pour les grandes entreprises et les entreprises de taille intermédiaire depuis le 1<sup>er</sup> septembre 2026 ; émission obligatoire pour les petites et moyennes entreprises et les microentreprises au 1<sup>er</sup> septembre 2027. Les données structurées permettent d’automatiser le traitement des factures, d’accélérer l’encaissement et donc de réduire le besoin en fonds de roulement, et alimentent les prévisions de trésorerie.</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-5-1">Exercice 5.1</a> : Analyser l’écart de chiffre d’affaires : prix, volume et mix</li><li><a href="#pratique-5-2">Exercice 5.2</a> : Écart sur coût de matière : prix et rendement</li><li><a href="#pratique-5-3">Exercice 5.3</a> : Ce que coûte vraiment l’analyse documentaire par IA générative</li><li><a href="#pratique-5-4">Exercice 5.4</a> : Mesurer la fiabilité d’un outil d’extraction de clauses</li><li><a href="#pratique-5-5">Exercice 5.5</a> : Dimensionner un sondage de test des contrôles</li><li><a href="#pratique-5-6">Exercice 5.6</a> : Facturation électronique : effet sur le besoin en fonds de roulement</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="ch4-ia-scoring.html"><small>Chapitre précédent</small>4. IA, apprentissage automatique et scoring</a>
+  <a href="ch6-business-case.html" style="text-align:right"><small>Chapitre suivant</small>6. Du cas d’usage au business case</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch5.js"></script>
+<script src="../assets/js/figures-ch5.js"></script>
+</body>
+</html>

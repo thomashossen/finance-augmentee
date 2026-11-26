@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 0. Prérequis quantitatifs | Finance augmentée</title>
+<meta name="description" content="Rappels de taux et logarithmes, actualisation, probabilités et formule de Bayes, lois usuelles, intervalles de confiance, fonction logistique, soldes intermédiaires de gestion, capacité d’autofinancement et ratios, utilisés dans les chapitres 1 à 6.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch0">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">0</span><h1>Prérequis quantitatifs</h1></div>
+  <p class="chapeau">Les outils de calcul, de probabilités, de statistique et d’analyse financière sur lesquels reposent les chapitres 1 à 6, rappelés de façon autonome et rattachés à leurs usages dans le cours.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Manipuler taux, pourcentages, points de base, taux de croissance composés et logarithmes.</li>
+    <li>Actualiser des flux et calculer une annuité, une perpétuité et une mensualité d’emprunt.</li>
+    <li>Appliquer la formule de Bayes et éviter l’erreur du taux de base.</li>
+    <li>Utiliser les lois binomiale, géométrique, exponentielle et normale, et construire un intervalle de confiance.</li>
+    <li>Passer d’une probabilité à une cote et à un logarithme de cote, et calculer une élasticité.</li>
+    <li>Lire un compte de résultat par les soldes intermédiaires de gestion et calculer la capacité d’autofinancement et les principaux ratios.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Ce chapitre n’est pas traité en séance. Il rassemble les notions quantitatives que les chapitres suivants supposent acquises, afin que chacun puisse combler ses lacunes à son rythme avant les séances concernées. Chaque section indique les chapitres qui en font usage. Le niveau visé est celui d’un étudiant capable de refaire seul les calculs des exercices du cours et d’en contrôler les ordres de grandeur ; les démonstrations ne sont données que lorsqu’elles éclairent l’usage. Pour approfondir les probabilités et la statistique, on pourra se reporter à un manuel en libre accès comme celui de Diez, Çetinkaya-Rundel et Barr <cite data-ref="openintro2019">(Diez et al., 2019)</cite>.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s0-1"><span class="num">0.1</span>Taux, croissance et logarithmes</h2>
+
+<p>Un taux exprime une grandeur rapportée à une autre ; un pourcentage est un taux multiplié par cent. Il faut distinguer une variation en pourcentage d’une variation en points : un taux d’adoption qui passe de 40 % à 50 % augmente de 10 points, soit de 25 %. En finance, on mesure souvent les petites variations de taux en points de base, un point de base valant un centième de point de pourcentage, soit 0,01 %. Les commissions d’interchange du chapitre 2, plafonnées à 0,2 %, représentent ainsi 20 points de base.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 0.1 (croissance composée)</span>
+  <p>Une grandeur qui passe de \(V_0\) à \(V_n\) en \(n\) périodes a crû au taux de croissance annuel composé \(g = (V_n / V_0)^{1/n} - 1\). À taux constant \(g\), elle double en \(\ln 2 / \ln(1 + g)\) périodes, soit environ \(0{,}7 / g\) pour un taux faible. Un taux annuel \(r_a\) équivaut à un taux mensuel \(r_m = (1 + r_a)^{1/12} - 1\).</p>
+</div>
+
+<p>Le logarithme népérien transforme les produits en sommes et les puissances en produits : \(\ln(ab) = \ln a + \ln b\) et \(\ln(a^n) = n \ln a\). C’est ce qui permet de résoudre une équation de croissance exponentielle comme celles des trajectoires de disruption du chapitre 1 (\(a (1 + g_1)^t = b (1 + g_2)^t\) donne \(t = \ln(b/a) / \ln((1 + g_1)/(1 + g_2))\)), ou de passer d’une probabilité à un logarithme de cote dans le modèle logistique du chapitre 4. L’exponentielle est la fonction réciproque : \(e^{\ln x} = x\). La moyenne de taux de croissance successifs doit être géométrique et non arithmétique : une hausse de 50 % suivie d’une baisse de 50 % ne ramène pas au point de départ mais à 75 % de celui-ci. L’exercice 0.1 reprend ces calculs.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-0-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.1"></div></div>
+<h2 id="s0-2"><span class="num">0.2</span>Actualisation</h2>
+
+<p>Un euro aujourd’hui vaut plus qu’un euro demain, parce qu’il peut être placé et parce que l’avenir est incertain. Au taux \(r\), un flux \(F\) reçu dans \(t\) années vaut aujourd’hui \(F (1 + r)^{-t}\). Plusieurs formules fermées évitent de sommer les flux un à un.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 0.2 (formules d’actualisation usuelles)</span>
+  <p>Pour des flux payés en fin de période, la valeur actuelle d’une annuité constante \(F\) versée pendant \(T\) périodes est :</p>
+  \[ F \cdot \frac{1 - (1 + r)^{-T}}{r} \]
+  <p>et celle d’une perpétuité croissante, de premier flux \(F_1\) et de taux de croissance \(g < r\), est :</p>
+  \[ \frac{F_1}{r - g} \]
+  <p>La mensualité constante d’un emprunt de capital \(K\) sur \(n\) mois au taux mensuel \(r_m\) est \(M = K \, r_m / (1 - (1 + r_m)^{-n})\).</p>
+</div>
+
+<p>La perpétuité sans croissance (\(g = 0\)) donne \(F / r\), formule qui fonde la valeur vie client du chapitre 2 : un client qui rapporte une marge \(m\) par mois et reste actif avec une probabilité \(1 - \delta\) d’un mois à l’autre procure, sans actualisation, \(\sum_{t \ge 1} m (1 - \delta)^{t-1} = m/\delta\) : l’attrition y joue le rôle d’un taux d’actualisation. Le facteur d’annuité sert au coût annuel équivalent du chapitre 6, et la valeur actuelle nette et le taux de rentabilité interne, définis au chapitre 6, généralisent ces formules à des flux quelconques. L’exercice 0.2 les met en œuvre.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-0-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.2"></div></div>
+<h2 id="s0-3"><span class="num">0.3</span>Probabilités</h2>
+
+<h3 id="s0-3-1"><span class="num">0.3.1</span>Probabilité conditionnelle et formule de Bayes</h3>
+
+<p>La probabilité de \(A\) sachant \(B\) est \(P(A \mid B) = P(A \cap B) / P(B)\). Deux événements sont indépendants si \(P(A \cap B) = P(A)\,P(B)\). La formule de Bayes permet d’inverser un conditionnement :</p>
+
+\[ P(A \mid B) = \frac{P(B \mid A)\, P(A)}{P(B \mid A)\, P(A) + P(B \mid \bar A)\, P(\bar A)} \]
+
+<p>Son application la plus importante pour le cours concerne les systèmes de détection (fraude, blanchiment, criblage des sanctions). Soit une fraude de prévalence \(\pi\), un système qui la détecte avec une sensibilité \(s = P(\text{alerte} \mid \text{fraude})\) et une spécificité \(c = P(\text{pas d'alerte} \mid \text{légitime})\). La probabilité qu’une alerte corresponde à une fraude, appelée valeur prédictive positive, vaut :</p>
+
+\[ P(\text{fraude} \mid \text{alerte}) = \frac{s\, \pi}{s\, \pi + (1 - c)(1 - \pi)} \]
+
+<p>Lorsque la fraude est rare, cette probabilité est faible même pour un excellent système : avec une prévalence de 0,1 %, une sensibilité de 95 % et une spécificité de 99 %, moins d’une alerte sur dix correspond à une fraude. Ignorer la prévalence, c’est commettre l’erreur du taux de base, qui conduit à surestimer la fiabilité des alertes et à sous-estimer la charge des équipes qui les traitent (chapitres 3 et 4). La figure 0.1 représente ce raisonnement en fréquences naturelles, et l’exercice 0.3 le chiffre.</p>
+
+
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>1 000 opérations</b></span><ul><li><span class="noeud accent"><b>Fraudes</b><small>1 000 × π</small></span><ul><li><span class="noeud accent"><b>Alerte</b><small>sensibilité s</small></span></li><li><span class="noeud feuille"><b>Pas d’alerte</b><small>1 − s : fraude manquée</small></span></li></ul></li><li><span class="noeud "><b>Opérations légitimes</b><small>1 000 × (1 − π)</small></span><ul><li><span class="noeud accent"><b>Fausse alerte</b><small>1 − c</small></span></li><li><span class="noeud feuille"><b>Pas d’alerte</b><small>spécificité c</small></span></li></ul></li></ul></li></ul></div><figcaption><b>Schéma 0.1.</b> Arbre de probabilités d’un système de détection pour 1 000 opérations. La valeur prédictive positive est le rapport des vraies alertes à l’ensemble des alertes, c’est-à-dire des deux branches marquées en rouge.</figcaption></figure>
+<figure class="figure" data-figure="bayes">
+  <div class="curseurs">
+    <label>Prévalence de la fraude : <output data-sortie="pi"></output><input type="range" name="pi" min="0.5" max="20" step="0.5" value="2"></label>
+    <label>Sensibilité : <output data-sortie="s"></output><input type="range" name="s" min="50" max="100" step="1" value="90"></label>
+    <label>Spécificité : <output data-sortie="c"></output><input type="range" name="c" min="80" max="100" step="0.5" value="95"></label>
+  </div>
+  <div class="grille-bayes" aria-hidden="true"></div>
+  <p class="lecture"><span>Alertes pour 1 000 opérations : <b data-sortie="alertes"></b></span><span>dont fraudes : <b data-sortie="vp"></b></span><span>Valeur prédictive positive : <b data-sortie="vpp"></b></span></p>
+  <figcaption><b>Figure 0.1.</b> Mille opérations représentées par des carrés. Rouge plein : fraudes détectées ; rouge clair : fraudes manquées ; orange : fausses alertes ; gris : opérations légitimes sans alerte. Lorsque la prévalence baisse, les fausses alertes deviennent majoritaires parmi les alertes, même avec une spécificité élevée.</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-0-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.3"></div></div>
+<h3 id="s0-3-2"><span class="num">0.3.2</span>Variables aléatoires et lois usuelles</h3>
+
+<p>L’espérance d’une variable aléatoire est sa moyenne pondérée par les probabilités, et sa variance l’espérance du carré de l’écart à la moyenne ; l’écart-type est la racine de la variance. L’espérance est linéaire, \(\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]\), et, pour des variables indépendantes, les variances s’additionnent. Le tableau 0.1 récapitule les lois utilisées dans le cours.</p>
+
+<div class="tableau-conteneur">
+<table>
+  <caption>Tableau 0.1. Lois de probabilité utilisées dans le cours</caption>
+  <thead><tr><th>Loi</th><th>Situation modélisée</th><th>Espérance et variance</th><th>Usage dans le cours</th></tr></thead>
+  <tbody>
+    <tr><td>Bernoulli \(\mathcal{B}(p)\)</td><td>Un événement de probabilité \(p\) (défaut, fraude)</td><td>\(p\) ; \(p(1 - p)\)</td><td>Chapitre 4</td></tr>
+    <tr><td>Binomiale \(\mathcal{B}(n, p)\)</td><td>Nombre de succès parmi \(n\) essais indépendants</td><td>\(np\) ; \(np(1 - p)\)</td><td>Chapitres 4 et 5</td></tr>
+    <tr><td>Géométrique</td><td>Nombre d’essais jusqu’au premier succès</td><td>\(1/p\) ; \((1 - p)/p^2\)</td><td>Chapitres 2 (attrition, preuve de travail)</td></tr>
+    <tr><td>Exponentielle \(\mathcal{E}(\lambda)\)</td><td>Durée d’attente d’un événement de taux \(\lambda\)</td><td>\(1/\lambda\) ; \(1/\lambda^2\)</td><td>Chapitre 2</td></tr>
+    <tr><td>Normale \(\mathcal{N}(\mu, \sigma^2)\)</td><td>Somme de nombreux effets indépendants</td><td>\(\mu\) ; \(\sigma^2\)</td><td>Chapitres 4, 5 et 6</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Le théorème central limite explique l’omniprésence de la loi normale : la somme d’un grand nombre de variables indépendantes de même loi et de variance finie est approximativement normale. Ainsi, le nombre de défauts dans un portefeuille de \(n\) crédits indépendants de probabilité de défaut \(p\) suit une loi binomiale que l’on peut approcher par une loi normale de moyenne \(np\) et de variance \(np(1 - p)\) lorsque \(np\) et \(n(1 - p)\) sont assez grands. L’hypothèse d’indépendance est essentielle et souvent fausse en finance : les défauts sont corrélés par la conjoncture, ce qui épaissit la queue de la distribution des pertes et justifie les modèles de capital du chapitre 4. La figure 0.2 compare la loi binomiale et son approximation normale, et l’exercice 0.4 les applique.</p>
+
+<figure class="figure" data-figure="binomiale">
+  <div class="curseurs">
+    <label>Nombre de crédits n : <output data-sortie="n"></output><input type="range" name="n" min="10" max="1000" step="10" value="200"></label>
+    <label>Probabilité de défaut p : <output data-sortie="p"></output><input type="range" name="p" min="0.5" max="20" step="0.5" value="3"></label>
+  </div>
+  <div class="zone-graphique basse"><canvas role="img" aria-label="Loi binomiale et approximation normale"></canvas></div>
+  <p class="lecture"><span>Espérance : <b data-sortie="esp"></b></span><span>Écart-type : <b data-sortie="et"></b></span><span>np(1 − p) : <b data-sortie="cond"></b></span></p>
+  <figcaption><b>Figure 0.2.</b> Distribution du nombre de défauts (barres) et approximation normale (courbe). L’approximation est médiocre lorsque \(np(1 - p)\) est petit, typiquement pour des portefeuilles réduits ou des probabilités de défaut faibles : la loi binomiale est alors asymétrique.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-0-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.4"></div></div>
+<h2 id="s0-4"><span class="num">0.4</span>Statistique inférentielle</h2>
+
+<p>Un échantillon fournit une estimation d’une grandeur de la population, entachée d’une incertitude que l’intervalle de confiance quantifie. Pour une moyenne estimée par \(\bar x\) sur \(n\) observations d’écart-type \(s\), l’intervalle de confiance à 95 % est approximativement \(\bar x \pm 1{,}96\, s / \sqrt n\). Pour une proportion estimée par \(\hat p\), il est \(\hat p \pm 1{,}96 \sqrt{\hat p (1 - \hat p)/n}\), approximation valable lorsque \(n\hat p\) et \(n(1 - \hat p)\) dépassent une dizaine. La taille d’échantillon nécessaire pour estimer une proportion avec une marge \(e\) est \(n = 1{,}96^2\, p(1 - p) / e^2\), maximale pour \(p = 0{,}5\). Ces formules sont utilisées au chapitre 5 pour évaluer un outil d’extraction.</p>
+
+<p>Un test d’hypothèse confronte les données à une hypothèse nulle (par exemple, les premiers chiffres d’un journal comptable suivent la loi de Benford, chapitre 4). La valeur p est la probabilité d’observer un écart au moins aussi grand que celui constaté si l’hypothèse nulle était vraie ; une valeur p faible conduit à rejeter l’hypothèse. Trois mises en garde s’imposent. Une valeur p n’est pas la probabilité que l’hypothèse nulle soit vraie. Sur de très grands échantillons, des écarts minimes et sans importance pratique deviennent significatifs. Et multiplier les tests augmente mécaniquement la probabilité de faux positifs. L’exercice 0.5 construit des intervalles de confiance.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-0-5"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.5"></div></div>
+<h2 id="s0-5"><span class="num">0.5</span>Fonction logistique, cotes et élasticités</h2>
+
+<p>La cote d’un événement de probabilité \(p\) est \(p/(1 - p)\) : une probabilité de défaut de 20 % correspond à une cote de 1 contre 4. Le logarithme de la cote, \(\ln(p/(1 - p))\), parcourt tous les réels quand \(p\) parcourt \(]0, 1[\), ce qui permet de le modéliser comme une fonction linéaire de variables explicatives. C’est le principe de la régression logistique du chapitre 4, dont la fonction de lien est :</p>
+
+\[ \begin{gathered} p = \sigma(z) = \frac{1}{1 + e^{-z}} \\ z = \beta_0 + \beta_1 x_1 + \dots + \beta_k x_k \\ \sigma'(z) = \sigma(z)\bigl(1 - \sigma(z)\bigr) \end{gathered} \]
+
+<p>Une hausse d’une unité de \(x_j\) multiplie la cote par \(e^{\beta_j}\), quel que soit le niveau de départ ; en revanche, son effet sur la probabilité dépend du point de départ et vaut \(\beta_j\, p(1 - p)\) en première approximation, maximal pour \(p = 0{,}5\). C’est ce qui permet de construire les grilles de points du chapitre 4, où chaque point correspond à un multiple fixe de la cote. L’élasticité d’une grandeur \(Y\) à une variable \(X\) est le rapport des variations relatives, \(\varepsilon = (\partial Y / \partial X)(X / Y)\) ; sans unité, elle permet de comparer l’influence de variables de natures différentes, comme dans l’analyse de sensibilité du chapitre 6. L’exercice 0.6 applique ces notions.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-0-6"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.6"></div></div>
+<h2 id="s0-6"><span class="num">0.6</span>Lire les états financiers : soldes intermédiaires de gestion, capacité d’autofinancement et ratios</h2>
+
+<p>Le compte de résultat se lit par étapes, les soldes intermédiaires de gestion, qui isolent la contribution de chaque niveau d’activité. La marge commerciale est la différence entre les ventes de marchandises et leur coût d’achat. La production de l’exercice regroupe la production vendue, stockée et immobilisée. La valeur ajoutée retranche de la marge commerciale et de la production les consommations en provenance de tiers ; elle mesure la richesse créée par l’entreprise et se répartit entre personnel, État, prêteurs et actionnaires. L’excédent brut d’exploitation retranche de la valeur ajoutée, augmentée des subventions d’exploitation, les impôts et taxes et les charges de personnel ; indépendant des politiques d’amortissement et de financement, il est l’indicateur central de la performance opérationnelle et celui que visent la plupart des projets d’automatisation. Le résultat d’exploitation tient compte des dotations aux amortissements et provisions et des autres produits et charges ; le résultat courant avant impôts ajoute le résultat financier, et le résultat net le résultat exceptionnel, la participation des salariés et l’impôt sur les bénéfices.</p>
+<figure class="schema"><div class="flux vertical"><div class="etape "><b>Marge commerciale</b>Ventes de marchandises − coût d’achat des marchandises vendues</div><div class="etape "><b>Valeur ajoutée</b>Marge commerciale + production − consommations en provenance de tiers</div><div class="etape accent"><b>Excédent brut d’exploitation</b>Valeur ajoutée + subventions d’exploitation − impôts et taxes − charges de personnel<span class="tag">cible des projets d’automatisation</span></div><div class="etape "><b>Résultat d’exploitation</b>EBE − dotations + reprises ± autres produits et charges</div><div class="etape "><b>Résultat courant avant impôts</b>Résultat d’exploitation ± résultat financier</div><div class="etape "><b>Résultat net</b>± résultat exceptionnel − participation − impôt sur les bénéfices</div><div class="etape neutre"><b>Capacité d’autofinancement</b>Résultat net + dotations − reprises ± résultats de cession<span class="tag">trésorerie potentielle</span></div></div><figcaption><b>Schéma 0.2.</b> Cascade des soldes intermédiaires de gestion, de l’activité au résultat net, et passage à la capacité d’autofinancement par la méthode additive.</figcaption></figure>
+
+
+<p>La capacité d’autofinancement mesure la trésorerie potentielle dégagée par l’activité. Selon la méthode additive simplifiée, elle vaut le résultat net augmenté des dotations aux amortissements et provisions, diminué des reprises, et corrigé des plus ou moins-values de cession. Le besoin en fonds de roulement d’exploitation, différence entre stocks et créances clients d’une part et dettes fournisseurs d’autre part, mesure la trésorerie immobilisée par le cycle d’exploitation ; il s’exprime souvent en jours de chiffre d’affaires. Le délai moyen de paiement des clients vaut \(\text{créances clients TTC} / \text{chiffre d'affaires TTC} \times 365\) ; c’est lui que réduit la facturation électronique (chapitre 5). La rentabilité économique rapporte le résultat d’exploitation après impôt aux capitaux investis, et la rentabilité financière rapporte le résultat net aux capitaux propres. L’exercice 0.7 fait calculer ces soldes.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-0-7"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="0.7"></div></div>
+<h2 id="synthese">Synthèse</h2>
+
+<p>Les calculs du cours reposent sur un petit nombre d’outils : la croissance composée et le logarithme, l’actualisation et ses formules fermées, la formule de Bayes et l’attention à la prévalence, quelques lois de probabilité et le théorème central limite, l’intervalle de confiance, la fonction logistique et la notion de cote, enfin la lecture du compte de résultat par les soldes intermédiaires de gestion. Leur maîtrise permet de refaire les exercices, mais surtout de contrôler les ordres de grandeur des résultats produits par un tableur ou un outil d’intelligence artificielle, ce qui est l’une des compétences centrales que le cours entend développer.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<details class="question"><summary>1. Un taux passe de 2,40 % à 2,65 %. Exprimez la variation en points de base et en pourcentage.</summary>
+<p>25 points de base, soit une hausse relative de \(0{,}25 / 2{,}40 \approx 10{,}4\,\%\).</p></details>
+
+<details class="question"><summary>2. Que vaut aujourd’hui une perpétuité de 100 euros par an, au taux de 8 %, croissant de 2 % par an ?</summary>
+<p>\(100 / (0{,}08 - 0{,}02) \approx 1\,667\) euros.</p></details>
+
+<details class="question"><summary>3. Pourquoi un système de détection très performant produit-il surtout de fausses alertes lorsque la fraude est rare ?</summary>
+<p>Parce que le nombre de fausses alertes est proportionnel au nombre d’opérations légitimes, très largement majoritaires : même un faible taux de faux positifs appliqué à une masse énorme dépasse le nombre de vraies fraudes détectées. C’est l’erreur du taux de base.</p></details>
+
+<details class="question"><summary>4. Quel est l’intervalle de confiance à 95 % d’une proportion observée de 12 % sur 400 cas ?</summary>
+<p>\(0{,}12 \pm 1{,}96 \sqrt{0{,}12 \times 0{,}88 / 400} = 0{,}12 \pm 0{,}032\), soit de 8,8 % à 15,2 %.</p></details>
+
+<details class="question"><summary>5. Dans un modèle logistique, que signifie un coefficient de 0,7 sur une variable ?</summary>
+<p>Une hausse d’une unité de la variable multiplie la cote par \(e^{0{,}7} \approx 2{,}01\), soit un doublement environ, quel que soit le niveau de départ ; l’effet sur la probabilité dépend du point de départ.</p></details>
+
+<details class="question"><summary>6. Pourquoi l’excédent brut d’exploitation est-il l’indicateur privilégié pour mesurer l’effet d’un projet d’automatisation ?</summary>
+<p>Parce qu’il mesure la performance opérationnelle indépendamment des politiques d’amortissement, de financement et de fiscalité, et qu’il intègre directement les économies de charges externes et de personnel que vise le projet.</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-0-1">Exercice 0.1</a> : Taux, points de base et croissance composée</li><li><a href="#pratique-0-2">Exercice 0.2</a> : Actualiser : flux unique, annuité, perpétuité et mensualité</li><li><a href="#pratique-0-3">Exercice 0.3</a> : Que vaut une alerte ? La formule de Bayes appliquée à la détection de fraude</li><li><a href="#pratique-0-4">Exercice 0.4</a> : Nombre de défauts dans un portefeuille : loi binomiale et approximation normale</li><li><a href="#pratique-0-5">Exercice 0.5</a> : Intervalles de confiance d’une moyenne et d’une proportion</li><li><a href="#pratique-0-6">Exercice 0.6</a> : Probabilité, cote et logarithme de la cote dans un modèle logistique</li><li><a href="#pratique-0-7">Exercice 0.7</a> : Soldes intermédiaires de gestion, capacité d’autofinancement et délai client</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="../index.html"><small>Retour</small>Accueil et mode d’emploi</a>
+  <a href="ch1-donnee-innovation.html" style="text-align:right"><small>Chapitre suivant</small>1. De la Fintech à l’IA générative</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch0.js"></script>
+<script src="../assets/js/figures-ch0.js"></script>
+</body>
+</html>

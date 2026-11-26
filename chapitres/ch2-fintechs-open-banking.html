@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 2. Fintechs, néobanques et open banking | Finance augmentée</title>
+<meta name="description" content="Économie de l’intermédiation, marchés bifaces, néobanques et économie unitaire, open banking et paiements instantanés, blockchain, tokenisation, stablecoins, euro numérique et stratégies des grands acteurs.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch2">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">2</span><h1>Fintechs, néobanques et open banking</h1></div>
+  <p class="chapeau">Ce que les nouveaux entrants changent réellement à l’économie de la banque : le dégroupage de la chaîne de valeur, la concurrence par les plateformes, l’ouverture des données de paiement, la tokenisation et la perspective d’une monnaie numérique de banque centrale.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Expliquer la raison d’être des banques et ce que les fintechs remettent en cause dans leur modèle.</li>
+    <li>Analyser un marché de paiement comme un marché biface et en déduire la logique de tarification.</li>
+    <li>Évaluer l’économie unitaire d’une néobanque et comprendre pourquoi plusieurs d’entre elles deviennent établissements de crédit.</li>
+    <li>Décrire l’architecture de l’open banking, des paiements instantanés et de leurs usages en finance d’entreprise.</li>
+    <li>Expliquer le fonctionnement d’une blockchain, distinguer les formes de stablecoins et situer le projet d’euro numérique.</li>
+    <li>Caractériser les stratégies technologiques des grands groupes bancaires et assurantiels.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Les fintechs sont souvent présentées comme les concurrentes des banques. Cette présentation est trompeuse sur un point essentiel : la plupart d’entre elles n’exercent pas le métier bancaire dans son ensemble, mais un maillon de celui-ci (le paiement, le compte, le change, l’épargne programmée, le crédit à la consommation en ligne), avec une technologie et une expérience client qui en abaissent le coût. Le phénomène est d’abord un dégroupage de la chaîne de valeur bancaire. Il se double, depuis quelques années, d’un mouvement inverse de regroupement : les néobanques les plus avancées obtiennent le statut d’établissement de crédit pour proposer crédit et épargne, tandis que les grands groupes rachètent, incubent ou imitent les modèles des nouveaux entrants.</p>
+
+<p>Le chapitre examine donc la question suivante : les fintechs menacent-elles la fonction d’intermédiation bancaire, ou en redistribuent-elles seulement les maillons et les marges ? La section 2.1 rappelle ce que fait une banque et analyse le dégroupage et la logique des plateformes. La section 2.2 étudie les néobanques et leur économie unitaire. La section 2.3 présente l’open banking et les paiements instantanés. La section 2.4 traite de la blockchain, de la tokenisation, des stablecoins et de l’euro numérique. La section 2.5 analyse les stratégies technologiques de trois grands acteurs français. Le cadre juridique des services de paiement et des cryptoactifs, présenté au chapitre 3, est ici supposé connu.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s2-1"><span class="num">2.1</span>Fintechs et institutions établies : l’économie de l’intermédiation</h2>
+
+<h3 id="s2-1-1"><span class="num">2.1.1</span>Ce que fait une banque</h3>
+
+<p>Une banque remplit trois fonctions économiques liées. Elle gère les moyens de paiement, en tenant les comptes sur lesquels circule la monnaie scripturale. Elle transforme des dépôts courts et liquides en crédits longs et illiquides, en assumant le risque de liquidité qui en résulte. Elle produit enfin de l’information sur les emprunteurs : la théorie de la surveillance déléguée montre qu’il est plus efficace de confier à un intermédiaire unique la surveillance d’un emprunteur que de la faire exercer par chacun de ses prêteurs, à condition que l’intermédiaire soit lui-même incité à surveiller, ce que permet la diversification de son portefeuille de crédits <cite data-ref="diamond1984">(Diamond, 1984)</cite>. Les trois fonctions se renforcent mutuellement : la tenue du compte fournit à la banque une information privilégiée sur les flux de son client, qui nourrit sa capacité à lui prêter.</p>
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>Banque</b><small>intermédiaire intégré</small></span><ul><li><span class="noeud "><b>Paiements</b><small>tenue des comptes, circulation de la monnaie scripturale</small></span><ul><li><span class="noeud feuille"><b>Dégroupé par</b><small>établissements de paiement, néobanques, initiation de paiement</small></span></li></ul></li><li><span class="noeud "><b>Transformation</b><small>dépôts liquides en crédits longs</small></span><ul><li><span class="noeud feuille"><b>Reste réservé</b><small>aux établissements de crédit (dépôts garantis, refinancement)</small></span></li></ul></li><li><span class="noeud "><b>Information</b><small>surveillance déléguée des emprunteurs</small></span><ul><li><span class="noeud feuille"><b>Concurrencé par</b><small>données alternatives, open banking, scoring</small></span></li></ul></li></ul></li></ul></div><figcaption><b>Schéma 2.1.</b> Les trois fonctions économiques de la banque et ce que les fintechs en dégroupent.</figcaption></figure>
+
+
+<p>C’est cet avantage informationnel que la technologie fragilise. Lorsque des données alternatives, comme l’empreinte numérique laissée lors d’un achat en ligne, prédisent le défaut aussi bien qu’un score de bureau de crédit, des acteurs qui ne tiennent pas le compte peuvent concurrencer la banque sur le crédit <cite data-ref="berg2020">(Berg et al., 2020)</cite>. L’open banking va plus loin, puisqu’il oblige la banque à partager, avec le consentement du client, les données de compte qui fondaient son avantage. Le modèle intégré n’est pas condamné pour autant : la collecte de dépôts garantis, l’accès au refinancement de la banque centrale et la capacité à porter le risque de crédit au bilan restent l’apanage des établissements de crédit, et ils supposent un capital et une gouvernance que la réglementation prudentielle rend coûteux.</p>
+
+<h3 id="s2-1-2"><span class="num">2.1.2</span>Le dégroupage de la chaîne de valeur et les statuts réglementaires</h3>
+
+<p>Le droit européen accompagne ce dégroupage en proposant des statuts proportionnés à l’activité exercée. L’établissement de crédit reçoit des dépôts du public et octroie des crédits ; il est soumis à l’ensemble des exigences prudentielles. L’établissement de paiement fournit des services de paiement et peut tenir des comptes de paiement, mais ne reçoit pas de dépôts et ne peut prêter que de manière accessoire et encadrée. L’établissement de monnaie électronique émet de la monnaie électronique contre remise de fonds. Les prestataires de services d’information sur les comptes et d’initiation de paiement, créés par la deuxième directive sur les services de paiement, n’entrent jamais en possession des fonds <cite data-ref="dsp2_2015">(Directive (UE) 2015/2366, 2015)</cite>. Les prestataires de services sur cryptoactifs relèvent enfin du règlement MiCA. Chaque statut ouvre un périmètre d’activité et impose un niveau d’exigences ; le choix du statut est donc une décision stratégique, qui conditionne le modèle d’affaires autant que la technologie.</p>
+<div class="tableau-conteneur"><table><caption>Tableau 2.1. Les principaux statuts réglementaires de la finance numérique en France</caption><thead><tr><th>Statut</th><th>Activités permises</th><th>Autorité</th><th>Exemple du cours</th></tr></thead><tbody><tr><td>Établissement de crédit</td><td>Réception de dépôts, crédit, services de paiement</td><td>BCE sur proposition de l’ACPR</td><td>Qonto depuis novembre 2026, Revolut Bank S.A.</td></tr><tr><td>Société de financement</td><td>Crédit, sans réception de dépôts</td><td>ACPR</td><td>Établissements spécialisés de crédit à la consommation ou d’affacturage</td></tr><tr><td>Établissement de monnaie électronique</td><td>Émission de monnaie électronique, services de paiement</td><td>ACPR</td><td>Société Générale-Forge</td></tr><tr><td>Établissement de paiement</td><td>Services de paiement, comptes de paiement, crédit accessoire</td><td>ACPR</td><td>Qonto avant 2026, Nickel</td></tr><tr><td>Prestataire d’information sur les comptes</td><td>Agrégation de comptes, sans détention de fonds</td><td>ACPR (enregistrement)</td><td>Agrégateurs de comptes</td></tr><tr><td>Prestataire de services sur cryptoactifs</td><td>Conservation, échange, plateforme de négociation</td><td>AMF (règlement MiCA)</td><td>Plateformes agréées MiCA</td></tr></tbody></table></div>
+
+
+
+<div class="outil" data-outil="statut"></div>
+<h3 id="s2-1-3"><span class="num">2.1.3</span>Les marchés bifaces</h3>
+
+<p>Les systèmes de paiement sont l’exemple canonique des marchés bifaces : une carte n’a de valeur pour le porteur que si elle est acceptée par les commerçants, et elle n’intéresse les commerçants que si elle est détenue par de nombreux porteurs. Rochet et Tirole montrent que, sur de tels marchés, la plateforme choisit non seulement un niveau de prix mais une structure de prix entre les deux faces, et qu’elle traite souvent l’une d’elles comme un produit d’appel et l’autre comme un centre de profit <cite data-ref="rochet2003">(Rochet et Tirole, 2003)</cite>.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Porteur de la carte</b>Paie le prix du bien, rarement la transaction</div><div class="etape accent"><b>Banque émettrice</b>Reçoit la commission d’interchange<span class="tag">0,2 % débit, 0,3 % crédit</span></div><div class="etape "><b>Banque acquéreur</b>Facture la commission au commerçant, reverse l’interchange</div><div class="etape "><b>Commerçant</b>Paie la commission de service, reçoit le paiement</div></div><figcaption><b>Schéma 2.2.</b> Le paiement par carte, marché biface. Le porteur paie peu ou pas la transaction ; le commerçant acquitte une commission dont la commission d’interchange, plafonnée, rémunère la banque émettrice.</figcaption></figure>
+
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 2.1 (tarification d’une plateforme monopolistique, d’après Rochet et Tirole, 2003)</span>
+  <p>Soit une plateforme qui facture \(p_A\) à l’acheteur et \(p_V\) au vendeur pour chaque transaction, supporte un coût marginal \(c\) par transaction, et fait face à des élasticités de participation \(\eta_A\) et \(\eta_V\). Le prix total \(p = p_A + p_V\) vérifie une condition de Lerner où intervient la somme des élasticités, et la structure de prix est telle que les prix rapportés aux élasticités sont égaux :</p>
+  \[ \begin{gathered} \frac{p - c}{p} = \frac{1}{\eta_A + \eta_V} \\ \frac{p_A}{\eta_A} = \frac{p_V}{\eta_V} \end{gathered} \]
+</div>
+
+<p>La face la plus élastique paie relativement moins : c’est pourquoi les porteurs de cartes paient peu ou pas la transaction, tandis que les commerçants acquittent une commission dont une partie, la commission d’interchange, est reversée par la banque du commerçant à la banque du porteur. En Europe, ces commissions sont plafonnées depuis 2015 à 0,2 % de la valeur de l’opération pour les cartes de débit des consommateurs et à 0,3 % pour les cartes de crédit des consommateurs <cite data-ref="ifr2015">(Règlement (UE) 2015/751, 2015)</cite>. Ce plafond, qui a réduit le coût d’acceptation pour les commerçants, a aussi réduit le revenu que les émetteurs de cartes peuvent attendre de chaque transaction, ce qui pèse directement sur le modèle des néobanques dont la carte est le produit central. L’exercice 2.2 en chiffre les conséquences.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-2-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="2.2"></div></div>
+<h2 id="s2-2"><span class="num">2.2</span>Les néobanques</h2>
+
+<h3 id="s2-2-1"><span class="num">2.2.1</span>Trois modèles</h3>
+
+<p>Le terme de néobanque recouvre des modèles d’affaires très différents, que trois exemples français ou très présents en France permettent de distinguer. Le premier est celui de l’application financière grand public à vocation mondiale, illustré par Revolut : un compte multidevises et une carte, enrichis progressivement de services de change, d’épargne, d’investissement et de cryptoactifs, avec une monétisation par abonnements à plusieurs niveaux. Après avoir longtemps servi ses clients européens depuis une licence bancaire lituanienne, le groupe a annoncé le 10 août 2026 l’obtention d’une licence bancaire française pour sa nouvelle entité, appelée à servir ses clients d’Europe de l’Ouest <cite data-ref="revolut2026">(Revolut, 2026)</cite>.</p>
+<div class="tableau-conteneur"><table><caption>Tableau 2.2. Trois modèles de néobanques</caption><thead><tr><th></th><th>Revolut</th><th>Qonto</th><th>Nickel</th></tr></thead><tbody><tr><td>Clientèle</td><td>Particuliers, à vocation mondiale</td><td>Indépendants et petites et moyennes entreprises</td><td>Particuliers, dont personnes mal servies par les banques</td></tr><tr><td>Statut en France</td><td>Licence bancaire française depuis le 10 août 2026, après une licence lituanienne</td><td>Établissement de crédit depuis le 18 novembre 2026, auparavant établissement de paiement</td><td>Compte de paiement, filiale de BNP Paribas depuis 2017</td></tr><tr><td>Canal</td><td>Application mobile</td><td>Application et logiciel de gestion</td><td>Réseau de buralistes et application</td></tr><tr><td>Monétisation principale</td><td>Abonnements à plusieurs niveaux, change, services financiers</td><td>Abonnements et outils de gestion, financement en développement</td><td>Cotisation annuelle</td></tr><tr><td>Lecture au sens de Christensen</td><td>Surtout de la continuité pour des clients déjà bancarisés</td><td>Prise de pied sur une clientèle mal servie puis montée en gamme</td><td>Prise de pied sur le bas de marché</td></tr></tbody></table></div>
+
+
+<p>Le deuxième modèle est celui de la néobanque spécialisée sur une clientèle professionnelle, illustré par Qonto, qui équipe des indépendants et des petites et moyennes entreprises d’un compte, de cartes et d’outils de gestion (notes de frais, préparation comptable, facturation). Établissement de paiement depuis son lancement, Qonto a annoncé en novembre 2026 avoir obtenu de l’Autorité de contrôle prudentiel et de résolution et de la Banque centrale européenne un agrément d’établissement de crédit, qui doit lui permettre de proposer progressivement des produits de financement et d’épargne <cite data-ref="qonto2026">(Qonto, 2026)</cite>. Le troisième modèle est celui de l’inclusion bancaire, illustré par Nickel : un compte de paiement sans découvert, ouvert en quelques minutes chez un buraliste avec une pièce d’identité, et distribué par un réseau de plusieurs milliers de points de vente <cite data-ref="nickel2023">(Nickel, 2023)</cite>. Lancé en 2014, Nickel est contrôlé depuis 2017 par BNP Paribas, ce qui illustre la stratégie d’acquisition des grands groupes étudiée à la section 2.5.</p>
+
+<h3 id="s2-2-2"><span class="num">2.2.2</span>L’économie unitaire</h3>
+
+<p>La viabilité d’une néobanque se juge d’abord à son économie unitaire, c’est-à-dire à la comparaison entre ce que coûte l’acquisition d’un client et ce qu’il rapporte sur sa durée de vie. Notons \(R\) le revenu mensuel moyen par client actif, \(m\) le taux de marge brute (après coûts directs de traitement, de cartes et de fraude), \(\delta\) le taux mensuel d’attrition et \(\mathit{CAC}\) le coût d’acquisition d’un client.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 2.1 (valeur vie client et délai de récupération)</span>
+  <p>Si l’attrition est constante, la durée de vie d’un client suit une loi géométrique de moyenne \(1/\delta\) mois, et la valeur vie client, sans actualisation, vaut :</p>
+  \[ \mathit{LTV} = \frac{R \cdot m}{\delta} \]
+  <p>Avec un taux d’actualisation mensuel \(r\), elle devient \(R\, m\, (1 + r)/(r + \delta)\) si le premier revenu est perçu immédiatement. Le délai de récupération du coût d’acquisition, en ignorant l’attrition, est \(\mathit{CAC}/(R \cdot m)\) mois.</p>
+</div>
+
+<p>Le rapport \(\mathit{LTV}/\mathit{CAC}\) est l’indicateur de pilotage le plus utilisé par les investisseurs ; un rapport durablement inférieur à 1 signifie que la croissance détruit de la valeur, puisque chaque client coûte plus qu’il ne rapporte. Deux pièges doivent être signalés. Le premier est la distinction entre clients ouverts et clients actifs : un compte ouvert et jamais alimenté ne produit aucun revenu, et c’est le revenu par client actif qui doit entrer dans le calcul. Le second est la distinction entre compte principal et compte secondaire : un client qui utilise sa néobanque pour ses voyages ou ses achats en ligne, mais domicilie ses revenus ailleurs, génère peu de flux, peu de revenus d’interchange et aucune opportunité de crédit. La conquête du statut de compte principal, qui passe par la domiciliation des revenus et donc par la confiance, est l’enjeu central des néobanques grand public, et l’une des raisons pour lesquelles elles recherchent le statut d’établissement de crédit et la garantie des dépôts qui l’accompagne. La figure 2.1 permet de visualiser l’effet de l’attrition sur la récupération du coût d’acquisition, et l’exercice 2.1 en fait le calcul.</p>
+
+<figure class="figure" data-figure="economie-unitaire">
+  <div class="curseurs">
+    <label>Revenu mensuel par client actif : <output data-sortie="R"></output><input type="range" name="R" min="2" max="30" step="0.5" value="9"></label>
+    <label>Marge brute : <output data-sortie="m"></output><input type="range" name="m" min="20" max="90" step="1" value="60"></label>
+    <label>Attrition mensuelle : <output data-sortie="d"></output><input type="range" name="d" min="0.5" max="8" step="0.1" value="2.5"></label>
+    <label>Coût d’acquisition : <output data-sortie="cac"></output><input type="range" name="cac" min="10" max="300" step="5" value="90"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Marge brute cumulée espérée par client recruté"></canvas></div>
+  <p class="lecture"><span>Durée de vie moyenne : <b data-sortie="vie"></b></span><span>Valeur vie client : <b data-sortie="ltv"></b></span><span>Rapport LTV/CAC : <b data-sortie="ratio"></b></span><span>Mois de récupération espéré : <b data-sortie="recup"></b></span></p>
+  <figcaption><b>Figure 2.1.</b> Marge brute cumulée espérée d’un client recruté, compte tenu de la probabilité qu’il soit encore actif chaque mois, comparée au coût d’acquisition. Lorsque l’attrition est forte, la courbe plafonne en dessous du coût d’acquisition, qui n’est alors jamais récupéré.</figcaption>
+</figure>
+
+<p>Les sources de revenus des néobanques éclairent leur fragilité. Les commissions d’interchange, plafonnées, rapportent peu par transaction. Les abonnements à plusieurs niveaux supposent de convaincre une fraction suffisante de clients de payer pour des services différenciants. Les revenus de placement des dépôts dépendent étroitement du niveau des taux d’intérêt et varient donc fortement avec le cycle monétaire. Le crédit, enfin, est l’une des principales sources de revenus de la banque traditionnelle, mais il exige à la fois un statut adéquat, des fonds propres et une capacité de sélection des risques, c’est-à-dire précisément les outils de scoring étudiés au chapitre 4.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-2-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="2.1"></div></div>
+<h2 id="s2-3"><span class="num">2.3</span>L’open banking et les paiements instantanés</h2>
+
+<h3 id="s2-3-1"><span class="num">2.3.1</span>L’architecture de l’open banking</h3>
+
+<p>La deuxième directive sur les services de paiement a organisé l’accès de tiers aux comptes de paiement autour de trois acteurs <cite data-ref="dsp2_2015">(Directive (UE) 2015/2366, 2015)</cite>. Le prestataire teneur du compte, en général la banque, doit donner accès aux données et aux fonctions de paiement du compte. Le prestataire de services d’information sur les comptes collecte, avec le consentement du client, les données de plusieurs comptes détenus dans différents établissements pour en présenter une vue consolidée. Le prestataire de services d’initiation de paiement déclenche, à la demande du client, un virement depuis son compte au profit d’un bénéficiaire, typiquement un commerçant en ligne. L’accès se fait par des interfaces de programmation sécurisées, sous le contrôle de l’authentification forte du client, dont les modalités sont fixées par le règlement délégué (UE) 2018/389 <cite data-ref="rts2018">(Règlement délégué (UE) 2018/389, 2018)</cite>.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Client</b>Donne son consentement explicite</div><div class="etape accent"><b>Prestataire tiers</b>Information sur les comptes ou initiation de paiement</div><div class="etape neutre"><b>Interface sécurisée</b>Accès programmatique sous authentification forte du client<span class="tag">règlement délégué 2018/389</span></div><div class="etape "><b>Banque teneur du compte</b>Fournit les données ou exécute le virement</div></div><figcaption><b>Schéma 2.3.</b> L’architecture de l’open banking. Le client consent ; le prestataire tiers accède au compte par une interface sécurisée, sous authentification forte, sans jamais détenir les fonds.</figcaption></figure>
+
+
+<div class="tableau-conteneur">
+<table>
+  <caption>Tableau 2.1. Les acteurs de l’open banking et leurs usages en finance d’entreprise</caption>
+  <thead><tr><th>Acteur</th><th>Rôle</th><th>Usage typique pour une direction financière</th></tr></thead>
+  <tbody>
+    <tr><td>Prestataire teneur de compte</td><td>Tient le compte et expose les données et fonctions de paiement par interface</td><td>Fourniture des relevés et exécution des virements</td></tr>
+    <tr><td>Prestataire d’information sur les comptes</td><td>Agrège les données de comptes détenus dans plusieurs établissements</td><td>Position de trésorerie consolidée en temps quasi réel, rapprochement bancaire, prévision de trésorerie</td></tr>
+    <tr><td>Prestataire d’initiation de paiement</td><td>Déclenche un virement depuis le compte du payeur</td><td>Encaissement des ventes en ligne sans carte, paiement de fournisseurs depuis un logiciel de gestion</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Pour le contrôleur de gestion et le trésorier, l’apport principal de l’agrégation est la disponibilité, dans un même outil, de l’ensemble des flux bancaires de l’entreprise, catégorisés automatiquement. C’est la matière première des prévisions de trésorerie étudiées au chapitre 4 et du reporting automatisé du chapitre 5. Les données de compte nourrissent aussi l’analyse du risque de crédit : les flux réels d’une petite entreprise renseignent sur sa santé financière plus vite que des comptes annuels publiés plusieurs mois après la clôture. L’initiation de paiement offre enfin aux commerçants une alternative à la carte, dont l’exercice 2.5 compare le coût.</p>
+
+<h3 id="s2-3-2"><span class="num">2.3.2</span>Paiements instantanés et vérification du bénéficiaire</h3>
+
+<p>Le règlement (UE) 2024/886 du 13 mars 2024 a généralisé le virement instantané en euros. Dans la zone euro, les prestataires de services de paiement doivent permettre la réception de virements instantanés depuis le 9 janvier 2025 et leur émission depuis le 9 octobre 2025, à un prix qui ne peut excéder celui du virement classique <cite data-ref="daj2025ipr">(Direction des affaires juridiques des ministères économiques et financiers, s. d.)</cite>. Depuis cette même date, ils doivent proposer gratuitement un service de vérification du bénéficiaire, qui compare, avant que le payeur n’autorise le virement, le nom du bénéficiaire saisi et le titulaire de l’identifiant de compte <cite data-ref="bdf2025ipr">(Banque de France, s. d.)</cite>. Cette vérification vise les fraudes au faux fournisseur et aux faux conseillers, particulièrement dangereuses avec un paiement instantané et irrévocable. Elle mobilise des techniques de comparaison de chaînes de caractères proches de celles du criblage étudié au chapitre 3.</p>
+<figure class="schema"><ol class="frise"><li class="passe"><time>13 mars 2024</time> Adoption du règlement</li><li class="passe"><time>9 janvier 2025</time> Zone euro : obligation de recevoir des virements instantanés</li><li class="passe"><time>9 octobre 2025</time> Zone euro : obligation d’émettre au prix du virement classique et vérification gratuite du bénéficiaire</li><li class="futur"><time>9 juillet 2027</time> États membres hors zone euro : échéance des obligations correspondantes</li></ol><figcaption><b>Schéma 2.4.</b> Calendrier du règlement (UE) 2024/886 sur les virements instantanés en euros.</figcaption></figure>
+
+
+
+<div class="pratique" id="pratique-2-5"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="2.5"></div></div>
+<h3 id="s2-3-3"><span class="num">2.3.3</span>De l’open banking à l’open finance</h3>
+
+<p>La Commission européenne avait proposé en juin 2023, en même temps que la réforme des services de paiement, un règlement relatif à l’accès aux données financières, destiné à étendre la logique de l’open banking à l’épargne, au crédit, à l’investissement et à l’assurance. Les négociations ont achoppé, et le programme de travail de la Commission pour 2027, adopté en novembre 2026, en annonce le retrait selon les informations disponibles à la date de rédaction <cite data-ref="obt2026fida">(Open Banking Tracker, 2026)</cite>. L’extension du partage des données au-delà des comptes de paiement reposera donc, à moyen terme, sur des initiatives sectorielles et sur le droit à la portabilité prévu par le règlement général sur la protection des données. Ce constat ne doit pas être surinterprété : la réforme des services de paiement, dont l’adoption formelle est en cours, renforcera l’accès aux comptes de paiement et la lutte contre la fraude.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s2-4"><span class="num">2.4</span>Blockchain, tokenisation, stablecoins et euro numérique</h2>
+
+<h3 id="s2-4-1"><span class="num">2.4.1</span>Les notions clés de la blockchain</h3>
+
+<p>Une blockchain est un registre de transactions partagé entre de nombreux participants, organisé en blocs successifs dont chacun contient l’empreinte cryptographique du précédent. L’empreinte, ou hachage, est produite par une fonction qui associe à toute donnée une chaîne de longueur fixe, de telle sorte qu’il soit calculatoirement impossible de retrouver la donnée à partir de l’empreinte ou de trouver deux données de même empreinte, et que la moindre modification de la donnée change complètement l’empreinte. Modifier une transaction ancienne exige alors de recalculer l’empreinte de tous les blocs suivants. Au sein d’un bloc, les transactions sont résumées par un arbre de Merkle, qui permet de prouver l’appartenance d’une transaction au bloc en ne fournissant qu’un nombre de hachages de l’ordre de \(\log_2 n\), où \(n\) est le nombre de transactions.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Bloc n − 1</b><small>Empreinte du bloc n − 2</small><small>Racine de Merkle des transactions</small><small>Nonce</small></div><div class="etape accent"><b>Bloc n</b><small>Empreinte du bloc n − 1</small><small>Racine de Merkle des transactions</small><small>Nonce trouvé par preuve de travail</small></div><div class="etape "><b>Bloc n + 1</b><small>Empreinte du bloc n</small><small>Racine de Merkle des transactions</small><small>Nonce</small></div></div><figcaption><b>Schéma 2.5.</b> Une chaîne de blocs. Chaque bloc contient l’empreinte du précédent : modifier une transaction ancienne change son empreinte et invalide tous les blocs suivants.</figcaption></figure>
+
+
+<p>Le registre étant partagé sans autorité centrale, les participants doivent s’accorder sur son contenu : c’est le rôle du mécanisme de consensus. Dans la preuve de travail introduite par Bitcoin, le droit d’ajouter un bloc revient au premier participant qui trouve un nombre, appelé nonce, tel que l’empreinte du bloc soit inférieure à une cible <cite data-ref="nakamoto2008">(Nakamoto, 2008)</cite>. Faute de raccourci, cette recherche se fait par essais successifs : si la cible impose \(k\) bits initiaux nuls, chaque essai réussit avec la probabilité \(2^{-k}\), le nombre d’essais nécessaires suit une loi géométrique de moyenne \(2^k\) et, pour une puissance de calcul \(H\) essais par seconde, le temps de découverte suit approximativement une loi exponentielle de moyenne \(2^k / H\). Réécrire l’histoire exige de refaire ce travail plus vite que le reste du réseau, ce qui rend l’attaque coûteuse ; c’est aussi la source de la consommation énergétique considérable de ce mécanisme. La preuve d’enjeu remplace la puissance de calcul par la mise en garantie d’actifs, ce qui réduit fortement la consommation d’énergie. Les blockchains publiques sont ouvertes à tous, tandis que les blockchains privées ou à permission réservent la validation à des participants identifiés, ce qui convient davantage aux usages institutionnels. La figure 2.2 fait réaliser une preuve de travail dans le navigateur, et l’exercice 2.3 en calcule les probabilités.</p>
+
+<figure class="figure" data-figure="preuve-travail">
+  <div class="curseurs">
+    <label>Contenu du bloc <input type="text" name="bloc" value="Virement de 1 000 euros de A vers B" autocomplete="off" style="width:100%;padding:.35rem;border:1px solid var(--filet-fort);font:0.9rem var(--mono)"></label>
+    <label>Nombre de zéros hexadécimaux exigés : <output data-sortie="k"></output><input type="range" name="k" min="1" max="5" step="1" value="3"></label>
+  </div>
+  <p><button type="button" class="bouton principal" data-action="miner">Lancer la recherche du nonce</button> <span class="ex-annonce" data-sortie="etat"></span></p>
+  <p class="lecture"><span>Nonce trouvé : <b data-sortie="nonce">—</b></span><span>Essais : <b data-sortie="essais">—</b></span><span>Essais attendus en moyenne : <b data-sortie="attendu"></b></span></p>
+  <p class="lecture" style="word-break:break-all"><span>Empreinte SHA-256 : <b data-sortie="hash" style="font-family:var(--mono);font-weight:400">—</b></span></p>
+  <figcaption><b>Figure 2.2.</b> Preuve de travail réalisée par votre navigateur avec la fonction SHA-256. Chaque zéro hexadécimal supplémentaire multiplie par seize le nombre moyen d’essais ; au-delà de cinq zéros, le calcul deviendrait trop long pour une démonstration. Modifiez un seul caractère du bloc : l’empreinte change entièrement et le nonce doit être recherché à nouveau.</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-2-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="2.3"></div></div>
+<h3 id="s2-4-2"><span class="num">2.4.2</span>Tokenisation et stablecoins</h3>
+
+<p>La tokenisation consiste à représenter un actif (une obligation, une part de fonds, une créance) par un jeton inscrit sur une blockchain. Ses promesses sont la réduction des délais et des coûts de règlement-livraison, la programmabilité des flux (paiement automatique des coupons, conditions de transfert) et la fractionnabilité. Elle suppose toutefois de disposer, sur la même infrastructure, d’un actif de règlement : un jeton représentant de la monnaie. C’est le rôle des stablecoins, cryptoactifs qui visent une valeur stable par rapport à une monnaie officielle. Le règlement MiCA distingue les jetons de monnaie électronique, qui se réfèrent à une seule monnaie officielle et doivent être émis par un établissement de crédit ou de monnaie électronique, et les jetons se référant à un ou plusieurs actifs.</p>
+
+<p>Le groupe Société Générale offre un exemple concret de cette articulation. Sa filiale dédiée aux actifs numériques, Société Générale-Forge, a émis en avril 2023 un stablecoin libellé en euros, l’EUR CoinVertible, puis l’a restructuré en jeton de monnaie électronique conforme au règlement MiCA à compter du 1<sup>er</sup> juillet 2024, après avoir été agréée comme établissement de monnaie électronique par l’Autorité de contrôle prudentiel et de résolution <cite data-ref="sgforge2024">(Société Générale-Forge, 2024)</cite>. Elle a annoncé en juin 2025 le lancement d’un second jeton, libellé en dollars, dont la conservation des réserves est confiée à un dépositaire américain <cite data-ref="sgforge2025">(Société Générale-Forge, 2025)</cite>. La solidité d’un stablecoin repose entièrement sur la qualité et la liquidité de ses réserves : si les détenteurs demandent massivement le remboursement, l’émetteur doit vendre ses actifs de réserve, éventuellement à perte, ce qui peut déclencher une dynamique de panique semblable à celle d’une course aux guichets. L’exercice 2.4 modélise un tel choc.</p>
+
+
+<div class="pratique" id="pratique-2-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="2.4"></div></div>
+<h3 id="s2-4-3"><span class="num">2.4.3</span>L’euro numérique</h3>
+
+<p>L’euro numérique serait une forme numérique de monnaie de banque centrale, accessible aux particuliers et aux entreprises, complémentaire des billets et des pièces. Ses promoteurs y voient un moyen de préserver le rôle de la monnaie publique dans un monde de paiements numériques dominés par des acteurs privés, souvent non européens. Le 30 octobre 2025, le Conseil des gouverneurs de la Banque centrale européenne a clos la phase préparatoire et engagé la phase suivante : si les colégislateurs adoptent le règlement établissant l’euro numérique au cours de 2026, un exercice pilote pourrait débuter à partir de mi-2027, et l’Eurosystème serait prêt pour une émission initiale éventuelle au cours de 2029 <cite data-ref="bce2025euro">(Banque centrale européenne, 2025)</cite>. La décision d’émettre ne sera prise qu’après l’adoption du règlement, qui fait l’objet de négociations entre le Parlement européen et le Conseil <cite data-ref="bce2026faq">(Banque centrale européenne, s. d.)</cite>.</p>
+
+<p>Le débat économique porte principalement sur le risque de désintermédiation. Si les ménages convertissaient une part importante de leurs dépôts bancaires en euros numériques, les banques perdraient une ressource stable et bon marché, devraient se refinancer plus cher et pourraient réduire leur offre de crédit ; en période de crise, la possibilité de convertir instantanément ses dépôts en monnaie de banque centrale pourrait accélérer une course aux guichets. C’est pourquoi les projets de conception prévoient des limites de détention individuelles et l’absence de rémunération, dont le calibrage est au cœur des négociations. Le débat porte aussi sur la protection de la vie privée et sur le coût du dispositif pour les intermédiaires chargés de le distribuer.</p>
+
+<!-- ===================================================================== -->
+
+<div class="tableau-conteneur"><table><caption>Tableau 2.3. Trois formes de monnaie numérique</caption><thead><tr><th></th><th>Dépôt bancaire</th><th>Jeton de monnaie électronique</th><th>Euro numérique (projet)</th></tr></thead><tbody><tr><td>Émetteur</td><td>Banque commerciale</td><td>Établissement de crédit ou de monnaie électronique</td><td>Banque centrale européenne</td></tr><tr><td>Nature de la créance</td><td>Créance sur la banque</td><td>Créance sur l’émetteur, adossée à des réserves</td><td>Monnaie de banque centrale</td></tr><tr><td>Protection principale</td><td>Garantie des dépôts jusqu’à 100 000 euros</td><td>Réserves et règles de MiCA</td><td>Pas de risque de crédit de l’émetteur</td></tr><tr><td>Risque spécifique</td><td>Défaillance bancaire</td><td>Course aux rachats si réserves illiquides</td><td>Désintermédiation des banques</td></tr><tr><td>Statut au 26 novembre 2026</td><td>En vigueur</td><td>Régime MiCA applicable depuis le 30 juin 2024</td><td>Règlement en négociation ; émission éventuelle en 2029</td></tr></tbody></table></div>
+<h2 id="s2-5"><span class="num">2.5</span>Les stratégies technologiques des grands acteurs</h2>
+
+<p>Face aux nouveaux entrants, les grands groupes disposent de trois stratégies, qui ne s’excluent pas : acquérir, développer en interne ou s’allier. BNP Paribas illustre la première avec le rachat de Nickel en 2017, qui lui a apporté un modèle de distribution et une clientèle que son réseau traditionnel atteignait mal. Le même groupe illustre la troisième en matière d’intelligence artificielle générative : après des expérimentations engagées en septembre 2023 par sa division de marchés, il a signé en juillet 2024 avec Mistral AI un accord pluriannuel couvrant l’ensemble des modèles commerciaux de cette entreprise <cite data-ref="bnp2024mistral">(BNP Paribas, 2024)</cite>, renouvelé en mai 2026 pour trois ans et étendu aux logiciels et à des projets de recherche communs <cite data-ref="bnp2026mistral">(BNP Paribas, 2026)</cite>. Le recours à un fournisseur européen répond ici à des préoccupations de confidentialité, de souveraineté et de maîtrise des coûts.</p>
+<div class="tableau-conteneur"><table><caption>Tableau 2.4. Acheter, construire ou s’allier</caption><thead><tr><th>Stratégie</th><th>Exemple du cours</th><th>Atout</th><th>Risque</th></tr></thead><tbody><tr><td>Acquérir</td><td>BNP Paribas et Nickel (2017)</td><td>Accès immédiat à un modèle et à une clientèle</td><td>Intégration, préservation de l’agilité de la cible</td></tr><tr><td>Construire en interne</td><td>Société Générale-Forge</td><td>Maîtrise technologique et réglementaire</td><td>Coût, lenteur, dépendance aux compétences rares</td></tr><tr><td>S’allier</td><td>BNP Paribas et Mistral AI (2024, renouvelé en 2026)</td><td>Accès rapide à l’état de l’art, partage des coûts</td><td>Dépendance au partenaire, réversibilité (DORA)</td></tr><tr><td>Approche mixte</td><td>AXA : plateforme interne puis assistant bureautique</td><td>Adapter l’outil à la sensibilité des données</td><td>Chevauchements et cohérence des usages</td></tr></tbody></table></div>
+
+
+<p>Société Générale illustre la deuxième stratégie avec Société Générale-Forge, filiale intégrée et régulée du groupe, qui porte les activités d’émission d’actifs numériques et de stablecoins décrites plus haut. AXA illustre une approche mixte en matière d’intelligence artificielle générative : l’assureur a déployé dès juillet 2023 AXA Secure GPT, une plateforme interne construite sur les services d’un grand fournisseur d’informatique en nuage et conçue pour offrir aux collaborateurs un accès aux grands modèles de langage dans un environnement sécurisé, en raison des risques de fuite de données liés aux outils ouverts <cite data-ref="axa2023">(AXA, 2023)</cite> ; il a annoncé en juillet 2026 le déploiement progressif d’un assistant intégré à sa suite bureautique, en présentant les deux outils comme complémentaires <cite data-ref="axa2026">(AXA, 2026)</cite>. Ces trois exemples montrent que la question pertinente pour un grand groupe n’est pas d’adopter ou non une technologie, mais de choisir le mode d’accès (acheter, construire, s’allier) en fonction de la criticité du processus, de la sensibilité des données, de la dépendance au fournisseur que DORA oblige à gérer, et de la vitesse requise.</p>
+
+<!-- ===================================================================== -->
+<h2 id="synthese">Synthèse</h2>
+
+<p>Les fintechs n’ont pas supprimé l’intermédiation bancaire : elles en ont dégroupé les maillons, abaissé les coûts de certains d’entre eux et capté une partie de la relation client grâce à une expérience numérique supérieure. Leur économie reste toutefois contrainte par la structure des marchés de paiement, où les revenus d’interchange sont plafonnés, par le coût d’acquisition des clients et par la difficulté de devenir le compte principal. L’obtention du statut d’établissement de crédit par plusieurs néobanques en 2026 marque le passage d’une logique de dégroupage à une logique de regroupement, qui les soumet aux mêmes exigences prudentielles que les banques traditionnelles. L’open banking a déplacé la frontière de l’information bancaire, et les paiements instantanés en ont changé le rythme. La blockchain et la tokenisation ouvrent des perspectives d’infrastructure dont les stablecoins réglementés et l’euro numérique seront les actifs de règlement, sous réserve de maîtriser le risque de désintermédiation. Les grands groupes, enfin, répondent par l’acquisition, le développement interne et l’alliance, en arbitrant entre vitesse, maîtrise des données et dépendance aux fournisseurs.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<details class="question"><summary>1. Pourquoi la tenue du compte donne-t-elle à la banque un avantage dans l’octroi du crédit, et en quoi l’open banking le remet-il en cause ?</summary>
+<p>La tenue du compte donne à la banque une information privilégiée sur les flux de son client, qui réduit le coût de surveillance de l’emprunteur, au cœur de la théorie de la surveillance déléguée. L’open banking oblige la banque à partager ces données, avec le consentement du client, avec des tiers qui peuvent alors évaluer le risque aussi bien qu’elle.</p></details>
+
+<details class="question"><summary>2. Qu’est-ce qu’un marché biface ? Expliquez la gratuité des paiements par carte pour le porteur.</summary>
+<p>C’est un marché où une plateforme doit attirer deux catégories d’utilisateurs dont chacune valorise la présence de l’autre. La plateforme choisit une structure de prix et fait payer davantage la face la moins élastique. Les porteurs, plus sensibles au prix, paient peu ou pas la transaction ; les commerçants acquittent une commission dont la commission d’interchange, plafonnée en Europe à 0,2 % pour les cartes de débit et 0,3 % pour les cartes de crédit des consommateurs, rémunère la banque émettrice.</p></details>
+
+<details class="question"><summary>3. Calculez et interprétez la valeur vie d’un client qui rapporte 8 euros par mois avec 50 % de marge brute et une attrition mensuelle de 2 %.</summary>
+<p>\(\mathit{LTV} = 8 \times 0{,}5 / 0{,}02 = 200\) euros, pour une durée de vie moyenne de cinquante mois. Si le coût d’acquisition est de 100 euros, le rapport vaut 2 et le coût est récupéré en vingt-cinq mois en ignorant l’attrition, davantage en en tenant compte. Le calcul doit porter sur les clients actifs.</p></details>
+
+<details class="question"><summary>4. Distinguez prestataire d’information sur les comptes et prestataire d’initiation de paiement.</summary>
+<p>Le premier agrège, avec le consentement du client, les données de comptes détenus dans plusieurs établissements, sans pouvoir effectuer d’opération. Le second déclenche un virement depuis le compte du client au profit d’un bénéficiaire. Aucun des deux n’entre en possession des fonds.</p></details>
+
+<details class="question"><summary>5. Pourquoi la preuve de travail sécurise-t-elle une blockchain, et à quel prix ?</summary>
+<p>Ajouter un bloc exige de trouver par essais successifs un nonce donnant une empreinte inférieure à une cible ; réécrire l’historique exigerait de refaire ce travail plus vite que le reste du réseau, ce qui est très coûteux. Le prix en est une consommation d’énergie considérable, que la preuve d’enjeu réduit fortement.</p></details>
+
+<details class="question"><summary>6. Quel risque l’euro numérique fait-il peser sur les banques, et comment le limiter ?</summary>
+<p>Un risque de désintermédiation : la conversion de dépôts bancaires en euros numériques priverait les banques d’une ressource stable et bon marché, renchérirait leur refinancement et pourrait réduire le crédit, voire accélérer une course aux guichets en crise. Les projets prévoient des limites de détention individuelles et l’absence de rémunération.</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-2-1">Exercice 2.1</a> : Économie unitaire d’une néobanque : valeur vie client et coût d’acquisition</li><li><a href="#pratique-2-2">Exercice 2.2</a> : Ce que rapporte une carte : revenus d’interchange et abonnements</li><li><a href="#pratique-2-3">Exercice 2.3</a> : Preuve de travail : probabilités, temps de découverte et preuve d’appartenance</li><li><a href="#pratique-2-4">Exercice 2.4</a> : Un stablecoin face à une vague de rachats</li><li><a href="#pratique-2-5">Exercice 2.5</a> : Encaisser par carte ou par initiation de paiement ? Le calcul du commerçant</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="ch1-donnee-innovation.html"><small>Chapitre précédent</small>1. De la Fintech à l’IA générative</a>
+  <a href="ch3-regtech-regulation.html" style="text-align:right"><small>Chapitre suivant</small>3. RegTech, régulation et éthique</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch2.js"></script>
+<script src="../assets/js/figures-ch2.js"></script>
+</body>
+</html>

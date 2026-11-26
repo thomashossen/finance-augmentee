@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratoire d’exercices | Finance augmentée</title>
+<meta name="description" content="Exercices corrigés à valeurs aléatoires reproductibles : scoring, ROC, Benford, capital, Shapley, équité, trésorerie.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="labo">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+  <h1>Laboratoire d’exercices</h1>
+</header>
+<p>Chaque exercice repose sur une graine, entier compris entre 1 et 99 999, qui détermine entièrement ses données. Pour distribuer des sujets différents, attribuez une graine à chaque groupe et conservez la liste : l’enseignant retrouve chaque corrigé en saisissant la graine correspondante. Le filtre ci-dessous restreint l’affichage par niveau de difficulté.</p>
+<div class="ex-commandes" style="margin:1rem 0;border:1px solid var(--filet)">
+  <label>Niveau
+    <select id="filtre-niveau" style="padding:.3rem;border:1px solid var(--filet);background:var(--surface);color:var(--encre)">
+      <option value="">tous</option><option value="fondamental">fondamental</option><option value="approfondi">approfondi</option><option value="expert">expert</option>
+    </select>
+  </label>
+  <span class="ex-annonce" id="compte-exercices"></span>
+</div>
+<h2 id="chapitre-0">Chapitre 0. Prérequis quantitatifs</h2>
+<div data-exercice="0.1"></div>
+<div data-exercice="0.2"></div>
+<div data-exercice="0.3"></div>
+<div data-exercice="0.4"></div>
+<div data-exercice="0.5"></div>
+<div data-exercice="0.6"></div>
+<div data-exercice="0.7"></div>
+<h2 id="chapitre-1">Chapitre 1. De la Fintech à l’IA générative</h2>
+<div data-exercice="1.1"></div>
+<div data-exercice="1.2"></div>
+<div data-exercice="1.3"></div>
+<div data-exercice="1.4"></div>
+<h2 id="chapitre-2">Chapitre 2. Fintechs, néobanques et open banking</h2>
+<div data-exercice="2.1"></div>
+<div data-exercice="2.2"></div>
+<div data-exercice="2.3"></div>
+<div data-exercice="2.4"></div>
+<div data-exercice="2.5"></div>
+<h2 id="chapitre-3">Chapitre 3. RegTech, régulation et éthique</h2>
+<div data-exercice="3.1"></div>
+<div data-exercice="3.2"></div>
+<div data-exercice="3.3"></div>
+<div data-exercice="3.4"></div>
+<div data-exercice="3.5"></div>
+<div data-exercice="3.6"></div>
+<h2 id="chapitre-4">Chapitre 4. IA, apprentissage automatique et scoring</h2>
+<div data-exercice="4.1"></div>
+<div data-exercice="4.2"></div>
+<div data-exercice="4.3"></div>
+<div data-exercice="4.4"></div>
+<div data-exercice="4.5"></div>
+<div data-exercice="4.6"></div>
+<div data-exercice="4.7"></div>
+<div data-exercice="4.8"></div>
+<div data-exercice="4.9"></div>
+<div data-exercice="4.10"></div>
+<div data-exercice="4.11"></div>
+<h2 id="chapitre-5">Chapitre 5. Reporting automatisé et IA générative</h2>
+<div data-exercice="5.1"></div>
+<div data-exercice="5.2"></div>
+<div data-exercice="5.3"></div>
+<div data-exercice="5.4"></div>
+<div data-exercice="5.5"></div>
+<div data-exercice="5.6"></div>
+<h2 id="chapitre-6">Chapitre 6. Du cas d’usage au business case</h2>
+<div data-exercice="6.1"></div>
+<div data-exercice="6.2"></div>
+<div data-exercice="6.3"></div>
+<div data-exercice="6.4"></div>
+<div data-exercice="6.5"></div>
+
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/exercices-ch0.js"></script>
+<script src="../assets/js/exercices-ch1.js"></script>
+<script src="../assets/js/exercices-ch2.js"></script>
+<script src="../assets/js/exercices-ch3.js"></script>
+<script src="../assets/js/exercices-ch4.js"></script>
+<script src="../assets/js/exercices-ch4-suite.js"></script>
+<script src="../assets/js/exercices-ch5.js"></script>
+<script src="../assets/js/exercices-ch6.js"></script>
+<script>
+document.addEventListener('fa:pret', function () {
+  var sel = document.getElementById('filtre-niveau'), compte = document.getElementById('compte-exercices');
+  function filtrer() {
+    var n = 0;
+    document.querySelectorAll('[data-exercice]').forEach(function (el) {
+      var def = FA.trouverExercice(el.getAttribute('data-exercice'));
+      var ok = !sel.value || (def && def.niveau === sel.value);
+      el.hidden = !ok; if (ok) n++;
+    });
+    compte.textContent = n + ' exercice' + (n > 1 ? 's' : '') + ' affiché' + (n > 1 ? 's' : '') + '.';
+  }
+  sel.addEventListener('change', filtrer); filtrer();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examen blanc | Finance augmentée</title>
+<meta name="description" content="Examen blanc du cours de finance augmentée.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="examen">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre"><h1>Examen blanc</h1></header>
+
+<h2 id="mode-emploi">Mode d’emploi</h2>
+<p>Un sujet est entièrement déterminé par son numéro : le même numéro redonne le même sujet et le même corrigé. Laissez les listes sur « tirage aléatoire » pour une composition au hasard, ou choisissez une question et un cas précis pour réviser un thème. Travaillez d’abord sans le corrigé, en temps limité, puis comparez votre copie au corrigé et au barème. Le bouton d’impression produit une copie du sujet seul ou du sujet suivi de son corrigé.</p>
+
+<div class="examen-commandes">
+  <label>Numéro du sujet <input type="number" id="ex-graine" min="1" step="1" inputmode="numeric"></label>
+  <label>Question de cours <select id="ex-question"><option value="">Tirage aléatoire</option></select></label>
+  <label>Étude de cas <select id="ex-cas"><option value="">Tirage aléatoire</option></select></label>
+  <div class="examen-boutons">
+    <button type="button" class="bouton principal" id="ex-nouveau">Nouveau sujet</button>
+    <button type="button" class="bouton" id="ex-generer">Afficher ce numéro</button>
+    <button type="button" class="bouton" id="ex-corrige" aria-expanded="false">Afficher le corrigé</button>
+    <button type="button" class="bouton" id="ex-imprimer">Imprimer le sujet</button>
+    <button type="button" class="bouton" id="ex-imprimer-corrige">Imprimer sujet et corrigé</button>
+  </div>
+</div>
+
+<h2 id="sujet">Sujet</h2>
+<div id="examen" class="examen" aria-live="polite"></div>
+
+<h2 id="catalogue">Catalogue des sujets</h2>
+<p>Le tableau suivant recense les questions de cours et les études de cas, avec les chapitres qu’elles mobilisent.</p>
+<div id="ex-catalogue"></div>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/examen.js"></script>
+
+</body>
+</html>

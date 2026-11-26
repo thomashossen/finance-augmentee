@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 6. Du cas d’usage au business case | Finance augmentée</title>
+<meta name="description" content="Structure d’un business case, valeur actuelle nette, taux de rentabilité interne, coût total de possession, estimation des gains de l’IA, sensibilité, scénarios, simulation de Monte-Carlo, options réelles, start-up et grand groupe, plan de déploiement et soutenance.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch6">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">6</span><h1>Du cas d’usage au business case</h1></div>
+  <p class="chapeau">Transformer une idée de cas d’usage en une décision d’investissement défendable devant un comité : chiffrer des gains incertains et différés, traiter le risque par les scénarios et la simulation, valoriser la flexibilité d’un pilote, et préparer le déploiement.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Structurer un business case technologique et en éviter les erreurs classiques.</li>
+    <li>Calculer et interpréter la valeur actuelle nette, le taux de rentabilité interne, le délai de récupération actualisé et le coût total de possession.</li>
+    <li>Estimer des gains de productivité à partir de la preuve empirique disponible et d’un profil de montée en charge réaliste.</li>
+    <li>Analyser la sensibilité d’un projet, raisonner par scénarios et lire une simulation de Monte-Carlo.</li>
+    <li>Valoriser la flexibilité d’un pilote par la méthode des options réelles.</li>
+    <li>Construire un plan de déploiement et préparer la soutenance du projet de groupe.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Les chapitres précédents ont présenté des technologies, des méthodes et un cadre juridique. Le dernier chapitre traite de la décision : comment une direction financière, une direction des opérations ou un comité d’investissement choisit-il de financer, de différer ou de refuser un projet fondé sur ces technologies ? La difficulté est propre aux projets numériques et d’intelligence artificielle. Leurs coûts sont assez bien connus, mais leurs gains sont incertains, souvent différés, en partie intangibles et dépendants de la manière dont l’organisation s’approprie l’outil. Il en résulte deux erreurs symétriques : le refus de projets utiles, faute de pouvoir chiffrer leurs bénéfices, et l’approbation de projets séduisants sur la foi d’hypothèses de gains jamais confrontées à la réalité.</p>
+
+<p>La question qui guide ce chapitre est donc la suivante : comment transformer une idée de cas d’usage en une décision d’investissement défendable, alors que les bénéfices sont incertains, différés et en partie intangibles ? La section 6.1 présente la structure d’un business case. La section 6.2 rappelle les critères de valorisation. La section 6.3 traite de l’estimation des gains à partir de la preuve empirique. La section 6.4 aborde l’incertitude, et la section 6.5 la valeur de la flexibilité. La section 6.6 compare les contextes de la jeune pousse et du grand groupe. La section 6.7 décrit le plan de déploiement, et la section 6.8 prépare la soutenance du projet de groupe.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s6-1"><span class="num">6.1</span>La structure d’un business case</h2>
+
+<p>Un business case répond à une question unique : pourquoi engager ces ressources maintenant, plutôt qu’autrement ou plus tard ? Sa structure découle de cette question. Il commence par une vision et un problème mesuré : le processus visé, ses volumes, ses délais, ses coûts et ses taux d’erreur actuels. Sans cette mesure de la situation de départ, aucun gain ne peut être établi de façon crédible, et c’est l’erreur la plus fréquente des projets technologiques, qui partent d’une solution à la recherche d’un problème. Il présente ensuite la solution et ses alternatives, dont toujours l’option de ne rien changer et celle d’améliorer le processus sans technologie nouvelle. Viennent alors le chiffrage des gains et des coûts, l’analyse des risques et de la conformité, puis le plan de déploiement et les indicateurs de suivi qui permettront de vérifier, après coup, que les gains annoncés ont été obtenus.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Vision et problème mesuré</b>Volumes, délais, coûts, erreurs actuels</div><div class="etape "><b>Solution et alternatives</b>Dont ne rien changer et améliorer sans technologie</div><div class="etape accent"><b>Gains</b>Temps libéré distingué de la trésorerie</div><div class="etape "><b>Coûts</b>Y compris intégration, données, formation, conformité</div><div class="etape neutre"><b>Risques et conformité</b>Règlement sur l’IA, RGPD, DORA</div><div class="etape "><b>Déploiement et suivi</b>Phases, critères de passage, indicateurs</div></div><figcaption><b>Schéma 6.1.</b> La structure d’un business case. Chaque bloc répond à une question du comité d’investissement.</figcaption></figure>
+
+
+<p>Trois erreurs de chiffrage méritent une attention particulière. La première est la confusion entre temps libéré et économie de trésorerie : un outil qui fait gagner une heure par semaine à chaque collaborateur ne produit un gain financier que si ce temps est réaffecté à une activité qui crée de la valeur ou s’il évite des recrutements ; sinon, le gain est réel mais non monétaire, et il doit être présenté comme tel. La deuxième est le double comptage, lorsqu’un même gain est attribué à plusieurs projets ou compté à la fois comme réduction de coût et comme hausse de chiffre d’affaires. La troisième est l’omission des coûts complémentaires, qui sont souvent les plus importants : intégration aux systèmes existants, préparation des données, formation, conduite du changement, gouvernance du modèle et conformité. La section 6.3 montre que ces investissements complémentaires expliquent pourquoi les gains d’une technologie nouvelle tardent à apparaître.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s6-2"><span class="num">6.2</span>Les critères de valorisation</h2>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 6.1 (critères d’actualisation)</span>
+  <p>Soient un investissement initial \(I_0\), des flux de trésorerie nets \(F_1, \dots, F_T\) et un taux d’actualisation \(r\). La valeur actuelle nette est \(\text{VAN}(r) = -I_0 + \sum_{t=1}^{T} F_t (1 + r)^{-t}\). Le taux de rentabilité interne est le taux \(r^\ast\) qui annule la valeur actuelle nette. Le délai de récupération actualisé est la première date à laquelle la somme des flux actualisés couvre l’investissement. L’indice de profitabilité est \(1 + \text{VAN}/I_0\).</p>
+</div>
+
+<p>La valeur actuelle nette est le critère de référence : elle mesure la création de valeur, en euros d’aujourd’hui, au taux de rentabilité exigé par les apporteurs de capitaux pour un risque comparable. Le taux d’actualisation doit refléter le risque du projet et non celui de l’entreprise dans son ensemble ; en théorie financière, seul le risque systématique, lié à la conjoncture et non diversifiable, justifie une prime. L’incertitude propre au projet (l’outil sera-t-il adopté, les gains seront-ils au rendez-vous ?) se traite plus rigoureusement dans les flux eux-mêmes, en raisonnant sur des flux espérés et des scénarios (section 6.4). La pratique fréquente qui consiste à majorer le taux pour couvrir cette incertitude est commode, mais elle pénalise davantage les flux lointains et conduit à un double comptage si l’on recourt en outre aux scénarios. Le taux de rentabilité interne est commode pour communiquer, mais il présente deux limites connues : il ne tient pas compte de la taille du projet, et il peut ne pas être unique.</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 6.1 (unicité du taux de rentabilité interne)</span>
+  <p>Si la suite des flux \((-I_0, F_1, \dots, F_T)\) ne change de signe qu’une fois, de négatif à positif, et si la somme des flux non actualisés est positive, alors il existe un unique taux de rentabilité interne strictement positif.</p>
+</div>
+<div class="demonstration">
+  <span class="etiquette">Démonstration.</span> Posons \(x = (1 + r)^{-1}\) et \(P(x) = -I_0 + \sum_t F_t x^t\). La règle des signes de Descartes borne le nombre de racines positives de \(P\) par le nombre de changements de signe de ses coefficients, ici un. Comme \(P(0) = -I_0 < 0\) et \(P(1) = -I_0 + \sum_t F_t > 0\), le théorème des valeurs intermédiaires assure l’existence d’une racine dans \(]0, 1[\), donc d’un taux \(r^\ast > 0\), qui est unique. <span class="cqfd">□</span>
+</div>
+
+<p>Les projets numériques comportent souvent des flux non conventionnels : un investissement initial, des gains, puis un nouvel investissement de renouvellement de la plateforme. Le taux de rentabilité interne peut alors être multiple ou trompeur, et seule la valeur actuelle nette reste fiable. Pour comparer des solutions de durées différentes, par exemple un développement interne amorti sur cinq ans et un abonnement à un logiciel en ligne, on utilise le coût total de possession actualisé, converti en coût annuel équivalent : \(\text{CAE} = \text{TCO} \times \tfrac{r}{1 - (1 + r)^{-T}}\). La figure 6.1 représente la valeur actuelle nette en fonction du taux d’actualisation, et les exercices 6.1 et 6.2 mettent ces critères en œuvre.</p>
+
+<figure class="figure" data-figure="profil-van">
+  <div class="curseurs">
+    <label>Investissement initial : <output data-sortie="I"></output><input type="range" name="I" min="100" max="1500" step="10" value="600"></label>
+    <label>Gain annuel en régime de croisière : <output data-sortie="G"></output><input type="range" name="G" min="50" max="800" step="10" value="320"></label>
+    <label>Coût annuel de fonctionnement : <output data-sortie="C"></output><input type="range" name="C" min="0" max="300" step="5" value="90"></label>
+    <label>Montée en charge la première année : <output data-sortie="a1"></output><input type="range" name="a1" min="10" max="100" step="5" value="40"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Valeur actuelle nette en fonction du taux d'actualisation"></canvas></div>
+  <p class="lecture"><span>Valeur actuelle nette à 10 % : <b data-sortie="van10"></b></span><span>Taux de rentabilité interne : <b data-sortie="tri"></b></span></p>
+  <figcaption><b>Figure 6.1.</b> Profil de la valeur actuelle nette d’un projet sur cinq ans, en milliers d’euros. La montée en charge suit le profil 1<sup>re</sup> année, puis 70 %, 90 %, 100 % et 100 % du gain de croisière. Le taux de rentabilité interne est l’abscisse où la courbe coupe l’axe ; une montée en charge lente le réduit fortement, même à gain de croisière inchangé.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+
+<div class="tableau-conteneur"><table><caption>Tableau 6.1. Les critères de décision et leurs limites</caption><thead><tr><th>Critère</th><th>Question à laquelle il répond</th><th>Atout</th><th>Limite</th></tr></thead><tbody><tr><td>Valeur actuelle nette</td><td>Combien de valeur le projet crée-t-il, en euros d’aujourd’hui ?</td><td>Critère de référence, additif</td><td>Dépend du taux et des hypothèses de flux</td></tr><tr><td>Taux de rentabilité interne</td><td>Quel rendement le projet offre-t-il ?</td><td>Parlant pour un comité</td><td>Ignore la taille, peut être multiple</td></tr><tr><td>Délai de récupération actualisé</td><td>En combien de temps l’investissement est-il récupéré ?</td><td>Mesure la liquidité et l’exposition</td><td>Ignore les flux postérieurs</td></tr><tr><td>Indice de profitabilité</td><td>Combien de valeur par euro investi ?</td><td>Utile sous contrainte de budget</td><td>Ne mesure pas la valeur totale</td></tr><tr><td>Coût annuel équivalent</td><td>Quelle solution coûte le moins, à durées différentes ?</td><td>Compare des options de durées différentes</td><td>Suppose un renouvellement à l’identique</td></tr></tbody></table></div>
+
+<div class="pratique" id="pratique-6-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="6.1"></div></div>
+
+<div class="pratique" id="pratique-6-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="6.2"></div></div>
+<h2 id="s6-3"><span class="num">6.3</span>Estimer les gains : ce que dit la preuve empirique</h2>
+
+<p>Les gains d’un outil d’intelligence artificielle générative se chiffrent d’abord en productivité. La preuve empirique la plus solide provient d’études de terrain et d’expériences contrôlées. Dans une entreprise de service client, l’introduction échelonnée d’un assistant conversationnel auprès de 5 172 agents a accru le nombre de demandes résolues par heure de 15 % en moyenne, avec une forte hétérogénéité : les gains se concentrent sur les agents les moins expérimentés, tandis que les plus expérimentés en tirent peu <cite data-ref="brynjolfsson2025">(Brynjolfsson et al., 2025)</cite>. Dans une expérience menée avec des consultants d’un grand cabinet, l’accès à un modèle de langage a permis, pour des tâches situées dans le champ de compétence de l’outil, d’accomplir 12,2 % de tâches en plus, 25,1 % plus vite et avec une qualité nettement supérieure ; mais pour une tâche choisie en dehors de ce champ, les consultants assistés ont été moins nombreux à trouver la bonne réponse que ceux qui travaillaient sans l’outil <cite data-ref="dellacqua2023">(Dell’Acqua et al., 2023)</cite>. Les auteurs parlent d’une frontière technologique irrégulière : des tâches qui paraissent de difficulté comparable se situent de part et d’autre de la limite de ce que l’outil fait bien.</p>
+
+<p>Trois enseignements en découlent pour le chiffrage. D’abord, les gains moyens observés dans une étude ne se transposent pas mécaniquement : ils dépendent des tâches et des profils, et le business case doit raisonner tâche par tâche, en distinguant celles qui sont dans le champ de l’outil de celles qui ne le sont pas. Ensuite, les gains peuvent être négatifs lorsque l’outil est utilisé hors de son champ, ce qui plaide pour des règles d’usage et des contrôles, dont le coût doit être intégré. Enfin, les gains ne sont pas immédiats. Les technologies à usage général exigent des investissements complémentaires, largement immatériels (réorganisation des processus, formation, nouvelles compétences), qui pèsent d’abord sur la productivité mesurée avant de la relever : c’est la courbe en J de la productivité <cite data-ref="brynjolfsson2021">(Brynjolfsson et al., 2021)</cite>. Un business case honnête intègre donc un profil de montée en charge, avec des gains faibles la première année, et budgète explicitement ces investissements complémentaires.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s6-4"><span class="num">6.4</span>Traiter l’incertitude</h2>
+
+<h3 id="s6-4-1"><span class="num">6.4.1</span>Sensibilité et point mort</h3>
+
+<p>L’analyse de sensibilité fait varier une hypothèse à la fois, toutes choses égales par ailleurs, et mesure l’effet sur la valeur actuelle nette. Elle identifie les hypothèses critiques, celles dont une erreur modérée renverse la décision, et oriente l’effort de collecte d’information vers elles. Le point mort d’une hypothèse est la valeur pour laquelle la valeur actuelle nette s’annule : par exemple, le taux d’adoption minimal en deçà duquel le projet détruit de la valeur. L’élasticité de la valeur actuelle nette à une hypothèse, rapport de la variation relative de la première à celle de la seconde, permet de comparer des hypothèses d’unités différentes ; elle est d’autant plus élevée que la valeur actuelle nette est proche de zéro, ce qui rappelle qu’un projet marginalement rentable est fragile. L’exercice 6.3 en donne une application.</p>
+<figure class="figure" data-figure="tornade">
+  <div class="curseurs">
+    <label>Variation testée de chaque hypothèse : <output data-sortie="v"></output><input type="range" name="v" min="5" max="50" step="5" value="20"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Diagramme en tornade de la sensibilité de la VAN"></canvas></div>
+  <p class="lecture"><span>VAN du scénario central : <b data-sortie="base"></b></span><span>Hypothèse la plus critique : <b data-sortie="crit"></b></span></p>
+  <figcaption><b>Figure 6.2.</b> Diagramme en tornade : pour chaque hypothèse, valeur actuelle nette obtenue en la dégradant puis en l’améliorant de la variation choisie, les autres restant au scénario central (investissement 600, gain de croisière 320, coûts annuels 90, montée en charge de 40 % la première année, taux de 10 %, cinq ans, en milliers d’euros). Les barres les plus longues désignent les hypothèses à mesurer en priorité, par exemple lors d’un pilote.</figcaption>
+</figure>
+
+
+
+<div class="pratique" id="pratique-6-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="6.3"></div></div>
+<h3 id="s6-4-2"><span class="num">6.4.2</span>Scénarios et valeur de l’information</h3>
+
+<p>Les scénarios font varier ensemble plusieurs hypothèses cohérentes entre elles (pessimiste, central, optimiste) et leur affectent des probabilités. On en déduit l’espérance et la dispersion de la valeur actuelle nette, ainsi que la probabilité de perte. Ils permettent aussi de chiffrer la valeur de l’information : si l’on pouvait connaître le scénario avant de décider, on n’investirait que lorsque la valeur actuelle nette est positive. La valeur espérée de l’information parfaite, \(\mathbb{E}[\max(\text{VAN}, 0)] - \max(\mathbb{E}[\text{VAN}], 0)\), est le montant maximal qu’il est rationnel de dépenser pour réduire l’incertitude, par exemple au moyen d’une étude ou d’un pilote ; elle fournit un plafond au budget d’un pilote. L’exercice 6.4 la fait calculer.</p>
+
+
+<div class="pratique" id="pratique-6-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="6.4"></div></div>
+<h3 id="s6-4-3"><span class="num">6.4.3</span>Simulation de Monte-Carlo</h3>
+
+<p>La simulation de Monte-Carlo généralise les scénarios en tirant au hasard un grand nombre de combinaisons d’hypothèses selon des lois de probabilité choisies, puis en calculant pour chacune la valeur actuelle nette. On obtient une distribution complète, dont on lit l’espérance, les quantiles et la probabilité de perte. Sa qualité dépend entièrement de celle des lois retenues et de leurs corrélations : supposer indépendants un gain par utilisateur et un taux d’adoption qui dépendent tous deux de la qualité de l’outil sous-estime la probabilité des mauvais résultats. La simulation ne crée pas d’information ; elle rend visibles les conséquences des hypothèses. La figure 6.3 en propose une version interactive.</p>
+
+<figure class="figure" data-figure="monte-carlo">
+  <div class="curseurs">
+    <label>Gain annuel moyen (milliers d’euros) : <output data-sortie="mu"></output><input type="range" name="mu" min="100" max="800" step="10" value="450"></label>
+    <label>Incertitude sur le gain (écart-type relatif) : <output data-sortie="sg"></output><input type="range" name="sg" min="0" max="60" step="1" value="30"></label>
+    <label>Incertitude sur l’adoption (écart-type, points) : <output data-sortie="sa"></output><input type="range" name="sa" min="0" max="30" step="1" value="15"></label>
+    <label>Dépassement de coût d’investissement possible : <output data-sortie="dep"></output><input type="range" name="dep" min="0" max="80" step="5" value="30"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Distribution simulée de la valeur actuelle nette"></canvas></div>
+  <p class="lecture"><span>Espérance : <b data-sortie="esp"></b></span><span>Probabilité de perte : <b data-sortie="pperte"></b></span><span>Quantile à 5 % : <b data-sortie="q05"></b></span></p>
+  <figcaption><b>Figure 6.3.</b> Distribution de la valeur actuelle nette sur 5 000 tirages, pour un projet de 600 milliers d’euros d’investissement nominal, 90 milliers de coûts annuels, cinq ans et un taux de 10 %. Le gain suit une loi normale tronquée à zéro, l’adoption moyenne de 85 % une loi normale bornée entre 0 et 100 %, et le dépassement de coût une loi uniforme entre zéro et la valeur indiquée.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+<h2 id="s6-5"><span class="num">6.5</span>Valoriser la flexibilité : pilotes et options réelles</h2>
+
+<p>La valeur actuelle nette suppose une décision immédiate et irréversible : investir maintenant, ou jamais. Or les projets technologiques se déploient le plus souvent par étapes, et chaque étape apporte une information qui permet de poursuivre, d’étendre, de réorienter ou d’abandonner. Cette flexibilité a une valeur, que la théorie des options réelles transpose de l’évaluation des options financières. Lancer un pilote revient à acheter, pour le coût du pilote, le droit et non l’obligation d’investir plus tard dans le déploiement complet. L’application de ces méthodes aux investissements en technologies de l’information a été défendue sur un cas réel de déploiement d’un réseau bancaire électronique, en soulignant aussi les limites que les hypothèses des modèles d’évaluation d’options imposent à leur usage <cite data-ref="benaroch1999">(Benaroch et Kauffman, 1999)</cite>.</p>
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>Aujourd’hui</b><small>décision</small></span><ul><li><span class="noeud "><b>Déployer maintenant</b><small>valeur V − K</small></span></li><li><span class="noeud feuille"><b>Renoncer</b><small>valeur 0</small></span></li><li><span class="noeud accent"><b>Lancer un pilote</b><small>coût P</small></span><ul><li><span class="noeud "><b>Résultat favorable</b><small>valeur uV : déployer, gain uV − K</small></span></li><li><span class="noeud feuille"><b>Résultat défavorable</b><small>valeur dV : renoncer, gain 0</small></span></li></ul></li></ul></li></ul></div><figcaption><b>Schéma 6.2.</b> L’arbre de décision d’un pilote. Le pilote coûte P mais permet de ne déployer que dans l’état favorable ; sa valeur est comparée à celle de la meilleure décision immédiate, max(V − K ; 0).</figcaption></figure>
+
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 6.2 (valeur d’une option d’investir dans le modèle binomial à une période)</span>
+  <p>Soit \(V\) la valeur actuelle des flux du projet s’il est lancé, qui vaudra \(uV\) ou \(dV\) dans un an, avec \(d < 1 + r_f < u\), et \(K\) l’investissement de déploiement payé dans un an. La valeur aujourd’hui du droit d’investir est :</p>
+  \[ \begin{gathered} C = \frac{q \max(uV - K, 0) + (1 - q) \max(dV - K, 0)}{1 + r_f} \\ q = \frac{1 + r_f - d}{u - d} \end{gathered} \]
+  <p>Cette valeur est toujours positive ou nulle, et au moins égale à la valeur d’un engagement ferme à investir dans un an.</p>
+</div>
+
+<p>La probabilité \(q\) n’est pas la probabilité réelle de succès mais une probabilité dite neutre au risque, qui permet d’actualiser au taux sans risque parce que l’option peut, en théorie, être répliquée par un portefeuille de l’actif sous-jacent et d’emprunt <cite data-ref="cox1979">(Cox et al., 1979)</cite>. Cette hypothèse de réplication est fragile pour un projet interne, dont la valeur n’est pas cotée : en pratique, l’arbre de décision actualisé au taux du projet avec des probabilités subjectives est souvent plus défendable devant un comité, et le modèle binomial sert surtout à structurer le raisonnement. L’enseignement principal est robuste : plus l’incertitude est forte, plus la valeur de l’option est élevée, ce qui justifie de commencer par un pilote lorsque l’incertitude est grande et que le pilote la réduit. L’exercice 6.5 compare un déploiement immédiat et un déploiement précédé d’un pilote.</p>
+
+<!-- ===================================================================== -->
+
+<div class="outil" data-outil="pilote"></div>
+
+<div class="pratique" id="pratique-6-5"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="6.5"></div></div>
+<h2 id="s6-6"><span class="num">6.6</span>Jeune pousse ou grand groupe : adaptation et pivot</h2>
+
+<p>Le même cas d’usage ne se présente pas de la même manière dans une jeune pousse et dans un grand groupe. La jeune pousse est contrainte par sa trésorerie : sa durée de survie se mesure en mois, comme le rapport de la trésorerie disponible à la consommation mensuelle nette, et ses décisions visent à valider le plus vite possible les hypothèses dont dépend son modèle (le besoin existe-t-il, les clients paient-ils, le coût d’acquisition est-il soutenable). Le pivot, changement de cible, de produit ou de modèle de revenus, y est une réponse normale à l’invalidation d’une hypothèse, à condition que les critères d’abandon aient été fixés avant l’expérience et non après, faute de quoi chaque résultat décevant est réinterprété comme un succès partiel.</p>
+<div class="tableau-conteneur"><table><caption>Tableau 6.2. Le même cas d’usage dans une jeune pousse et dans un grand groupe</caption><thead><tr><th></th><th>Jeune pousse</th><th>Grand groupe</th></tr></thead><tbody><tr><td>Contrainte principale</td><td>Trésorerie : durée de survie en mois</td><td>Systèmes existants, gouvernance, exposition réglementaire</td></tr><tr><td>Atout</td><td>Vitesse, liberté de pivoter</td><td>Clients, données, capacité d’investissement</td></tr><tr><td>Question clé</td><td>Les hypothèses du modèle sont-elles validées ?</td><td>Acheter, construire ou s’allier ?</td></tr><tr><td>Piège</td><td>Réinterpréter chaque échec comme un succès partiel</td><td>Écarter les projets qui menacent l’activité existante</td></tr><tr><td>Traduction en options réelles</td><td>Financement par tours, critères de passage</td><td>Déploiement par phases, comités de décision</td></tr></tbody></table></div>
+
+
+<p>Le grand groupe dispose de ressources, de clients et de données, mais il est contraint par ses systèmes existants, sa gouvernance et son exposition réglementaire. Le choix entre acheter, construire et s’allier, illustré au chapitre 2, y est structurant, de même que les obligations de gestion du risque lié aux prestataires et de conformité des systèmes d’intelligence artificielle étudiées au chapitre 3. Le dilemme qui l’attend est celui qui a été décrit au chapitre 1 : les projets qui menacent ses activités existantes sont précisément ceux que ses processus de décision tendent à écarter. Dans les deux contextes, le déploiement par étapes, avec des critères de passage d’une étape à l’autre fixés à l’avance, est la traduction managériale de la logique des options réelles.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s6-7"><span class="num">6.7</span>Le plan de déploiement et le suivi des gains</h2>
+
+<p>Le plan de déploiement organise le projet en phases successives : cadrage (mesure de la situation de départ, choix de la solution, analyse de conformité), pilote sur un périmètre restreint, industrialisation (intégration, sécurité, documentation, formation), généralisation. Chaque phase se conclut par une décision formelle de poursuivre, d’ajuster ou d’arrêter, fondée sur des critères fixés au cadrage. La conformité n’est pas une étape finale : la qualification au regard du règlement sur l’intelligence artificielle, l’analyse d’impact relative à la protection des données et l’évaluation du prestataire au titre de DORA doivent intervenir dès le cadrage, car elles peuvent modifier la solution ou son coût.</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Cadrage</b>Mesure de départ, choix de la solution, analyse de conformité<span class="tag">décision 1</span></div><div class="etape accent"><b>Pilote</b>Périmètre restreint, périmètre témoin, indicateurs<span class="tag">décision 2</span></div><div class="etape "><b>Industrialisation</b>Intégration, sécurité, documentation, formation<span class="tag">décision 3</span></div><div class="etape "><b>Généralisation</b>Déploiement à l’ensemble du périmètre<span class="tag">décision 4</span></div><div class="etape neutre"><b>Revue après mise en œuvre</b>Gains obtenus comparés aux gains annoncés</div></div><figcaption><b>Schéma 6.3.</b> Le déploiement par phases. Chaque phase se conclut par une décision formelle (poursuivre, ajuster, arrêter) fondée sur des critères fixés au cadrage.</figcaption></figure>
+
+
+<p>Le suivi des gains referme la boucle. Il repose sur un petit nombre d’indicateurs définis au cadrage, mesurés avant et après : le taux d’adoption réel, la qualité (taux d’erreur, réclamations, corrections), le temps de traitement et le coût unitaire. Les gains doivent être attribués avec prudence, en comparant si possible un périmètre équipé à un périmètre témoin, sans quoi toute amélioration contemporaine du projet lui est attribuée. Une revue après mise en œuvre, quelques mois après la généralisation, compare les gains obtenus aux gains annoncés ; c’est ce qui permet à l’organisation d’améliorer la qualité de ses business cases futurs.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s6-8"><span class="num">6.8</span>Préparer la soutenance du projet de groupe</h2>
+
+<p>La soutenance dure quinze minutes, suivies de cinq minutes de questions. Le temps est court au regard des six étapes exigées par le syllabus ; il faut donc hiérarchiser. Une répartition indicative consacre deux minutes à l’entreprise et à son modèle économique, trois minutes au processus et à sa mesure, trois minutes à la solution et à ses alternatives, trois minutes au chiffrage et à sa sensibilité, deux minutes aux risques et à la conformité, deux minutes au plan de déploiement. Les questions du jury portent le plus souvent sur les hypothèses de gains (d’où viennent-elles, que se passe-t-il si elles sont fausses), sur les coûts oubliés, sur la conformité et sur ce que le groupe ferait si le pilote décevait. La meilleure préparation consiste à identifier soi-même les deux hypothèses les plus fragiles du dossier et à montrer qu’on en a mesuré les conséquences. Le <a href="../projet/guide-projet.html">guide du projet</a> rappelle les attendus et propose une grille d’évaluation.</p>
+
+<!-- ===================================================================== -->
+<h2 id="synthese">Synthèse</h2>
+
+<p>Un business case technologique solide part d’un problème mesuré et non d’une solution, compare la solution à des alternatives, chiffre les gains en distinguant temps libéré et trésorerie, intègre tous les coûts, y compris complémentaires et de conformité, et actualise les flux à un taux qui reflète le risque du projet. Il prend au sérieux la preuve empirique, qui montre des gains réels mais hétérogènes, parfois négatifs hors du champ de compétence des outils, et différés par la nécessité d’investissements complémentaires. Il traite l’incertitude par la sensibilité, les scénarios et la simulation, et il en tire la conclusion pratique : lorsque l’incertitude est forte, un déploiement par étapes, précédé d’un pilote dont le coût est inférieur à la valeur de l’information qu’il apporte, vaut mieux qu’un engagement immédiat. Il se termine enfin par un plan de déploiement et des indicateurs qui permettront de vérifier les gains annoncés.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<details class="question"><summary>1. Pourquoi le temps libéré par un outil n’est-il pas toujours une économie ?</summary>
+<p>Parce qu’il ne se traduit en trésorerie que s’il est réaffecté à une activité créatrice de valeur ou s’il évite des dépenses, typiquement des recrutements. Sinon le gain est réel mais non monétaire, et doit être présenté séparément des flux de la valeur actuelle nette.</p></details>
+
+<details class="question"><summary>2. Dans quel cas le taux de rentabilité interne est-il unique, et pourquoi lui préférer la valeur actuelle nette ?</summary>
+<p>Lorsque les flux ne changent de signe qu’une fois, de négatif à positif, et que leur somme est positive (proposition 6.1). La valeur actuelle nette reste fiable pour des flux non conventionnels, tient compte de la taille du projet et mesure directement la création de valeur.</p></details>
+
+<details class="question"><summary>3. Que nous apprennent les études empiriques sur les gains de l’IA générative ?</summary>
+<p>Des gains moyens significatifs (de l’ordre de 15 % dans le service client étudié par Brynjolfsson, Li et Raymond), concentrés sur les moins expérimentés, et une frontière irrégulière : hors du champ de compétence de l’outil, la performance peut se dégrader. Les gains supposent aussi des investissements complémentaires qui les retardent (courbe en J).</p></details>
+
+<details class="question"><summary>4. Qu’est-ce que la valeur espérée de l’information parfaite, et à quoi sert-elle ?</summary>
+<p>C’est \(\mathbb{E}[\max(\text{VAN}, 0)] - \max(\mathbb{E}[\text{VAN}], 0)\), la valeur de pouvoir décider après avoir connu le scénario. Elle plafonne ce qu’il est rationnel de dépenser pour réduire l’incertitude, par exemple le budget d’un pilote.</p></details>
+
+<details class="question"><summary>5. Pourquoi un pilote a-t-il une valeur, et quand vaut-il la peine ?</summary>
+<p>Parce qu’il donne le droit, et non l’obligation, d’investir dans le déploiement après avoir observé ses résultats, ce qui évite d’investir dans les états défavorables. Il vaut la peine lorsque l’incertitude est forte, que le pilote la réduit effectivement et que son coût est inférieur à la valeur de la flexibilité qu’il procure.</p></details>
+
+<details class="question"><summary>6. Quelles sont les trois erreurs de chiffrage les plus fréquentes d’un business case technologique ?</summary>
+<p>La confusion entre temps libéré et trésorerie, le double comptage des gains, et l’omission des coûts complémentaires (intégration, données, formation, conduite du changement, gouvernance et conformité).</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-6-1">Exercice 6.1</a> : Évaluer un projet d’automatisation : VAN, TRI et délai de récupération</li><li><a href="#pratique-6-2">Exercice 6.2</a> : Développer en interne ou s’abonner ? Coût total de possession et coût annuel équivalent</li><li><a href="#pratique-6-3">Exercice 6.3</a> : Sensibilité d’un business case : point mort d’adoption et élasticités</li><li><a href="#pratique-6-4">Exercice 6.4</a> : Raisonner par scénarios : espérance, risque et valeur de l’information</li><li><a href="#pratique-6-5">Exercice 6.5</a> : Faut-il commencer par un pilote ? Une option réelle dans le modèle binomial</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="ch5-reporting-ia-generative.html"><small>Chapitre précédent</small>5. Reporting automatisé et IA générative</a>
+  <a href="../projet/guide-projet.html" style="text-align:right"><small>Suite</small>Guide du cas d’usage chiffré</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch6.js"></script>
+<script src="../assets/js/figures-ch6.js"></script>
+</body>
+</html>

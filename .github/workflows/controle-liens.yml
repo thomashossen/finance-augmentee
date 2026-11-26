@@ -1,0 +1,29 @@
+# Contrôle mensuel des liens du site et de la bibliographie.
+# En cas de lien mort, l'exécution échoue et GitHub prévient le propriétaire du dépôt.
+name: Contrôle des liens
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # le 1er de chaque mois à 6 h (UTC)
+  workflow_dispatch:       # lancement manuel depuis l'onglet Actions
+  push:
+    paths:
+      - "**.html"
+      - "assets/js/refs.js"
+
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les liens internes et externes
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-concurrency 4
+            --accept 200,206,301,302,403,429
+            --exclude-path assets/vendor
+            './**/*.html'
+            './assets/js/refs.js'
+          fail: true

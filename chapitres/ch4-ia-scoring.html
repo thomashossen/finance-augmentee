@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 4. Intelligence artificielle, apprentissage automatique et scoring | Finance augmentée</title>
+<meta name="description" content="Apprentissage supervisé, régression logistique, grilles de score, perte attendue et capital, courbe ROC, explicabilité, équité, loi de Benford, prévision de trésorerie et cadre juridique du scoring.">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../" data-page="ch4">
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="barre">
+  <button class="bouton-icone bouton-menu" id="bouton-menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <a class="titre-site" href="../index.html">Finance augmentée <span>Technologies émergentes et intelligence artificielle</span></a>
+  <span class="espace"></span>
+</header>
+<div class="cadre">
+<nav class="navigation" id="navigation" aria-label="Plan du cours"></nav>
+<main class="contenu" id="contenu">
+
+<header class="entete-chapitre">
+  <div class="titre-ligne"><span class="folio" aria-hidden="true">4</span><h1>Intelligence artificielle, apprentissage automatique et scoring</h1></div>
+  <p class="chapeau">Du modèle logistique aux valeurs de Shapley, de la courbe ROC au capital réglementaire, de la loi de Benford à la prévision de trésorerie : comment une probabilité devient une décision, et à quelles conditions cette décision peut être expliquée, jugée équitable et défendue devant un superviseur.</p>
+</header>
+
+<div class="objectifs">
+  <p>À l’issue de ce chapitre, vous saurez :</p>
+  <ol>
+    <li>Formaliser un problème de classification supervisée et justifier un protocole de validation adapté au crédit.</li>
+    <li>Estimer, lire et transformer un modèle logistique en grille de points, puis en perte attendue et en exigence de fonds propres.</li>
+    <li>Évaluer un modèle par sa discrimination, sa calibration et sa stabilité, et en déduire un seuil de décision économiquement fondé.</li>
+    <li>Expliquer une prédiction individuelle par les valeurs de Shapley et mesurer l’équité d’une politique d’octroi.</li>
+    <li>Mobiliser ces outils pour l’audit des écritures, la détection de la fraude et la prévision de trésorerie, dans le respect du cadre juridique applicable.</li>
+  </ol>
+</div>
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Le crédit est le terrain historique de la décision algorithmique en finance. Bien avant que l’expression d’intelligence artificielle ne se banalise, les prêteurs résumaient en un nombre unique, la note de score, la probabilité qu’un emprunteur honore ses engagements, et adossaient à ce nombre des décisions d’octroi, de tarification et de provisionnement <cite data-ref="thomas2017">(Thomas et al., 2017)</cite>. Ce chapitre prend le scoring pour fil conducteur parce qu’il concentre, en un objet mesurable, l’ensemble des questions que l’intelligence artificielle pose aux métiers du contrôle de gestion, de l’audit et de la finance d’entreprise : la qualité d’une prédiction, la traduction d’une probabilité en décision économique, l’explication de cette décision à la personne qu’elle concerne, l’équité de traitement entre groupes de population et la conformité à un cadre juridique devenu dense en quelques années.</p>
+
+<p>La question qui organise le chapitre est la suivante : dans quelle mesure l’apprentissage automatique améliore-t-il la décision de crédit et la détection des anomalies, et à quelles conditions ce gain de précision demeure-t-il compatible avec les exigences d’explicabilité, d’équité et de conformité qui pèsent sur les établissements financiers ? La réponse que nous construirons est nuancée. Le gain de discrimination apporté par les modèles flexibles est réel mais souvent modeste, et sa valeur ne se mesure qu’une fois traduite en décision ; il s’accompagne d’un coût d’opacité, d’une redistribution des gagnants et des perdants et d’une charge de gouvernance que le droit de l’Union européenne rend désormais explicite.</p>
+
+<p>La section 4.1 pose le cadre conceptuel de l’apprentissage supervisé. La section 4.2 construit le modèle de scoring, de la régression logistique à la perte attendue et au capital réglementaire. La section 4.3 traite de l’évaluation des modèles et du choix d’un seuil de décision. La section 4.4 aborde l’explicabilité et l’équité. Les sections 4.5 et 4.6 transposent ces outils à la détection des fraudes et des anomalies comptables, puis à la prévision de trésorerie. La section 4.7 présente le cadre juridique, la section 4.8 propose l’atelier sans code prévu par le syllabus, et le chapitre se termine par des questions de révision et onze exercices corrigés à valeurs renouvelables.</p>
+
+<div class="encadre attention">
+  <span class="etiquette">Prérequis et conventions</span>
+  <p>Ce chapitre suppose acquises les notions de probabilité conditionnelle, d’espérance, de loi normale et de logarithme, ainsi que les bases de l’analyse financière (soldes intermédiaires de gestion, capacité d’autofinancement). Les fondements de l’intelligence artificielle générative (fonctionnement des grands modèles de langage, paramètres de génération, génération augmentée par récupération) sont traités dans le cours d’introduction à l’intelligence artificielle du programme et ne sont que rappelés ici. Dans tout le chapitre, la variable \(Y\) vaut 1 en cas de défaut et 0 sinon, et les probabilités sont exprimées en proportion ou en pourcentage selon le contexte.</p>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="s4-1"><span class="num">4.1</span>Des règles à l’apprentissage : le cadre conceptuel</h2>
+
+<h3 id="s4-1-1"><span class="num">4.1.1</span>Trois manières de produire une décision automatisée</h3>
+
+<p>Une décision automatisée peut d’abord reposer sur des règles explicites, énoncées par un expert et appliquées mécaniquement par la machine : refuser tout dossier dont le taux d’endettement dépasse un seuil, signaler toute transaction supérieure à un montant donné, bloquer tout virement vers une liste de bénéficiaires. Ces systèmes à règles sont transparents et faciles à auditer, mais rigides : chaque connaissance nouvelle doit être écrite à la main, et les interactions entre critères deviennent rapidement ingérables. Ils restent néanmoins omniprésents en finance, notamment dans les politiques de crédit, où ils encadrent les modèles statistiques par des critères d’exclusion, et dans la surveillance des transactions, où ils produisent la première couche d’alertes.</p>
+
+<p>Le deuxième paradigme, l’apprentissage statistique, renverse la logique : plutôt que de dicter la règle, on l’infère à partir d’exemples étiquetés. Breiman a décrit ce renversement comme le passage d’une culture de la modélisation des données, qui postule un mécanisme générateur et en estime les paramètres, à une culture algorithmique, qui juge un modèle d’abord à sa capacité prédictive hors échantillon <cite data-ref="breiman2001b">(Breiman, 2001b)</cite>. Le troisième paradigme, l’apprentissage profond, prolonge le second en apprenant aussi les représentations des données, couche après couche, ce qui le rend performant sur les données non structurées que sont les textes, les images ou les signaux. Pour le scoring de crédit, la rupture est moins nette qu’on ne le dit souvent : la régression logistique, pilier des grilles de score depuis plusieurs décennies, est déjà un modèle appris sur données. Ce qui distingue les méthodes récentes tient à leur flexibilité fonctionnelle, à leur appétit pour des volumes et des types de données nouveaux, et au coût d’opacité qui en résulte.</p>
+
+<h3 id="s4-1-2"><span class="num">4.1.2</span>Formaliser l’apprentissage supervisé</h3>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 4.1 (apprentissage supervisé et risque)</span>
+  <p>On observe un échantillon \((x_i, y_i)_{1 \le i \le n}\) supposé tiré de manière indépendante dans une loi jointe \(P\) du couple \((X, Y)\), où \(x_i \in \mathbb{R}^p\) décrit l’emprunteur et \(y_i \in \{0, 1\}\) indique le défaut. On cherche une fonction \(f\) dans une classe \(\mathcal{F}\) qui minimise le risque \(\mathcal{R}(f) = \mathbb{E}[ \ell(Y, f(X)) ]\), où \(\ell\) est une fonction de perte. La loi \(P\) étant inconnue, on minimise en pratique le risque empirique \(\hat{\mathcal{R}}_n(f) = \tfrac{1}{n}\sum_{i=1}^n \ell(y_i, f(x_i))\), éventuellement augmenté d’une pénalité de complexité \(\lambda\, \Omega(f)\).</p>
+<figure class="schema"><div class="flux"><div class="etape "><b>Données</b>Historique de dossiers et de défauts, données alternatives<span class="tag">4.1, 4.4</span></div><div class="etape "><b>Préparation</b>Discrétisation, poids de l’évidence, contrôle des variables sensibles<span class="tag">4.2.2</span></div><div class="etape "><b>Apprentissage</b>Régression logistique, forêts, boosting<span class="tag">4.1.3, 4.2.1</span></div><div class="etape "><b>Validation</b>Hors échantillon : ROC, Gini, calibration<span class="tag">4.3.2</span></div><div class="etape accent"><b>Décision</b>Seuil fixé par les coûts asymétriques<span class="tag">4.3.3</span></div><div class="etape neutre"><b>Surveillance</b>Stabilité de la population, dérive, recalibrage<span class="tag">4.3.4</span></div></div><figcaption><b>Schéma 4.1.</b> Le cycle de vie d’un modèle de scoring, de la donnée à la surveillance. Chaque étape renvoie à une section du chapitre.</figcaption></figure>
+
+</div>
+
+<p>Lorsque \(f(x)\) est une probabilité \(p\), la perte naturelle est la perte logarithmique, \(\ell(y, p) = -[ y \ln p + (1 - y)\ln(1 - p) ]\), dont la minimisation coïncide avec la maximisation de la vraisemblance d’un modèle de Bernoulli. Cette perte est dite propre : son espérance est minimale lorsque la probabilité annoncée égale la vraie probabilité conditionnelle, ce qui incite le modèle à produire des probabilités calibrées et non seulement un bon classement. Le score de Brier, \(\tfrac{1}{n}\sum_i (p_i - y_i)^2\), partage cette propriété et sert couramment à juger la qualité probabiliste d’un modèle.</p>
+
+<p>Minimiser le risque empirique sans retenue conduit au surapprentissage : un modèle suffisamment flexible mémorise le bruit de l’échantillon et généralise mal. Pour une perte quadratique, l’erreur de prévision se décompose en trois termes, \(\mathbb{E}[(Y - \hat f(X))^2] = \sigma^2 + \text{biais}^2 + \text{variance}\) : le bruit irréductible, l’erreur systématique due à une classe de modèles trop pauvre et la sensibilité du modèle estimé à l’échantillon particulier. Accroître la flexibilité réduit le biais et augmente la variance ; la pénalisation, la limitation de la profondeur des arbres ou l’arrêt précoce de l’optimisation réalisent l’arbitrage. Celui-ci ne se tranche qu’empiriquement, sur des données que le modèle n’a pas vues : échantillon de validation, validation croisée en \(k\) blocs et, en crédit, validation hors période, qui estime la performance sur une cohorte postérieure à celle d’apprentissage et révèle ainsi la sensibilité du modèle aux évolutions de la conjoncture et de la clientèle.</p>
+
+<p>Deux pièges propres au crédit méritent une attention particulière. Le premier est la fuite d’information, qui consiste à utiliser une variable connue seulement après la décision, par exemple le nombre de relances adressées au client : le modèle semble excellent en validation et s’effondre en production. Le second est le biais de sélection : le défaut n’est observé que pour les dossiers acceptés, si bien qu’un modèle estimé sur ces seuls dossiers apprend sur une population tronquée par la politique antérieure ; les procédures dites d’inférence des refusés tentent de le corriger, au prix d’hypothèses invérifiables. L’Autorité de contrôle prudentiel et de résolution range ces difficultés sous son principe de stabilité, qu’elle décompose en dérive temporelle, défaut de généralisation et instabilité liée au réapprentissage <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>.</p>
+
+<h3 id="s4-1-3"><span class="num">4.1.3</span>Familles de modèles et état de la preuve empirique</h3>
+
+<p>La régression logistique, présentée en détail à la section 4.2, reste le modèle de référence du scoring : elle est rapide à estimer, stable et directement interprétable. Les arbres de décision partitionnent l’espace des caractéristiques par des seuils successifs ; lisibles lorsqu’ils sont peu profonds, ils sont instables, car une légère modification des données peut changer la première coupure et tout l’arbre qui en découle. Les forêts aléatoires agrègent un grand nombre d’arbres estimés sur des échantillons rééchantillonnés, en tirant au hasard les variables candidates à chaque nœud ; Breiman montre que leur erreur de généralisation converge lorsque le nombre d’arbres augmente et dépend de la force des arbres individuels et de la corrélation entre eux <cite data-ref="breiman2001a">(Breiman, 2001a)</cite>. Le boosting de gradient construit au contraire les arbres séquentiellement, chacun corrigeant les erreurs des précédents ; la bibliothèque XGBoost a popularisé une variante régularisée et très efficace sur le plan calculatoire <cite data-ref="chen2016">(Chen et Guestrin, 2016)</cite>. Les réseaux de neurones, enfin, dominent les données non structurées mais apportent en général peu sur les données tabulaires de crédit, au regard de leur coût d’opacité.</p>
+
+<p>Que dit la preuve empirique ? L’étude de référence de Lessmann et ses coauteurs compare quarante et un classifieurs sur huit jeux de données réels de crédit, au moyen de plusieurs indicateurs de performance, et examine si les gains de précision ont une portée économique <cite data-ref="lessmann2015">(Lessmann et al., 2015)</cite>. Ses enseignements sont doubles : les méthodes d’ensemble surpassent en moyenne la régression logistique, ce qui plaide pour réviser le modèle de référence des comparaisons, mais l’écart dépend des jeux de données et de l’indicateur retenu, et sa valeur doit être jugée à l’aune de ses conséquences financières plutôt que d’un gain abstrait de discrimination. La flexibilité des modèles compte donc moins que l’information qu’on leur fournit. Berg et ses coauteurs montrent ainsi que quelques variables d’empreinte numérique, collectées sans effort lors d’une commande en ligne (type d’appareil, fournisseur de messagerie, erreurs de saisie dans l’adresse électronique), prédisent le défaut aussi bien qu’un score de bureau de crédit et le complètent plutôt qu’elles ne s’y substituent, avec des conséquences directes pour l’accès au crédit des personnes sans historique bancaire <cite data-ref="berg2020">(Berg et al., 2020)</cite>.</p>
+
+<h3 id="s4-1-4"><span class="num">4.1.4</span>Grands modèles de langage et agents : quelle place dans la chaîne du crédit ?</h3>
+
+<p>Les grands modèles de langage prédisent le jeton suivant d’une séquence à partir de régularités apprises sur d’immenses corpus ; les agents les combinent avec des outils (recherche, calcul, accès à des bases) dans une boucle de raisonnement, d’action et d’observation. Dans la chaîne du crédit et de l’audit, leur apport est réel en amont et en aval de la décision : extraction d’informations à partir de documents non structurés (liasses fiscales, relevés, contrats), synthèse d’un dossier pour l’analyste, rédaction d’une première version de la motivation d’un refus, ou contrôle de cohérence entre pièces. Ils sont en revanche mal adaptés à la production de la probabilité de défaut elle-même, pour quatre raisons. Leur sortie est, sauf paramétrage contraire, non déterministe, ce qui heurte l’exigence de reproductibilité d’une décision. Ils produisent le vraisemblable et non le vrai, d’où des hallucinations qui, dans un dossier de crédit, prennent la forme de chiffres inventés ou mal recopiés. Leurs probabilités verbales ne sont pas calibrées au sens de la section 4.3. Enfin, le recours à un modèle hébergé par un tiers soulève des questions de confidentialité, de secret bancaire et de dépendance à un prestataire.</p>
+
+<p>La règle de conduite qui en découle oppose l’augmentation de l’analyste à l’automatisation de la décision : le modèle de langage prépare, structure et vérifie ; le modèle statistique, documenté et validé, estime le risque ; l’humain décide dans les cas que la politique de crédit lui réserve. Cette répartition n’exonère pas le modèle de langage du droit applicable : un système d’intelligence artificielle, quelle que soit sa technique, qui serait destiné à évaluer la solvabilité de personnes physiques relèverait des systèmes à haut risque décrits à la section 4.7.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s4-2"><span class="num">4.2</span>Le modèle de scoring : de la probabilité à la perte</h2>
+
+<h3 id="s4-2-1"><span class="num">4.2.1</span>Le modèle logistique</h3>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 4.2 (modèle logistique)</span>
+  <p>Le modèle logistique postule \(P(Y = 1 \mid X = x) = \Lambda(\beta_0 + \beta^\top x)\), où \(\Lambda(z) = \tfrac{1}{1 + e^{-z}}\) est la fonction logistique. De manière équivalente, le logarithme de la cote est linéaire en \(x\) :</p>
+  \[ \ln \frac{P(Y=1 \mid x)}{1 - P(Y=1 \mid x)} = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p \]
+</div>
+
+<p>Les paramètres s’estiment par maximum de vraisemblance. La log-vraisemblance \(L(\beta) = \sum_i [ y_i \ln p_i + (1 - y_i)\ln(1 - p_i) ]\), avec \(p_i = \Lambda(\beta_0 + \beta^\top x_i)\), est concave ; ses conditions du premier ordre s’écrivent \(\sum_i (y_i - p_i)\, \tilde x_i = 0\), où \(\tilde x_i = (1, x_i)\). Elles n’ont pas de solution explicite et se résolvent par l’algorithme de Newton-Raphson, appelé dans ce contexte moindres carrés repondérés itérativement. L’estimateur existe et est unique dès lors que les données ne sont pas parfaitement séparables par un hyperplan, situation qu’on rencontre lorsqu’une variable prédit parfaitement le défaut sur l’échantillon et qui doit alerter sur une fuite d’information.</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 4.1 (calibration moyenne et effets marginaux)</span>
+  <p>(i) Si le modèle comporte une constante, la probabilité moyenne prédite sur l’échantillon d’estimation égale le taux de défaut observé : \(\tfrac{1}{n}\sum_i \hat p_i = \tfrac{1}{n}\sum_i y_i\). (ii) L’effet marginal d’une variable continue est \(\partial p / \partial x_j = \beta_j\, p\,(1 - p)\) ; il est maximal en \(p = 1/2\), où il vaut \(\beta_j / 4\). (iii) Une variation unitaire de \(x_j\) multiplie la cote par \(e^{\beta_j}\), quel que soit le profil de l’emprunteur.</p>
+</div>
+<div class="demonstration">
+  <span class="etiquette">Démonstration.</span> (i) La condition du premier ordre relative à la constante s’écrit \(\sum_i (y_i - \hat p_i) = 0\). (ii) On dérive \(\Lambda\) : \(\Lambda'(z) = \Lambda(z)(1 - \Lambda(z))\), et le produit \(p(1-p)\) est maximal en \(p = 1/2\). (iii) La cote vaut \(e^{\beta_0 + \beta^\top x}\) ; augmenter \(x_j\) d’une unité la multiplie par \(e^{\beta_j}\). <span class="cqfd">□</span>
+</div>
+
+<p>Le point (i) est une calibration en moyenne seulement : il garantit que le modèle reproduit le taux de défaut global de l’échantillon d’apprentissage, non qu’il soit calibré dans chaque classe de risque, ni qu’il le reste sur une cohorte ultérieure. Le point (iii) rend la régression logistique directement lisible par un comité de crédit : un coefficient de 0,9 associé à un incident de paiement signifie qu’un incident multiplie la cote du défaut par \(e^{0{,}9} \approx 2{,}46\), toutes choses égales par ailleurs. La figure 4.1 permet de faire varier les coefficients et d’observer la forme sigmoïde de la relation entre une variable et la probabilité.</p>
+
+<figure class="figure" data-figure="logistique">
+  <div class="curseurs">
+    <label>Constante \(\beta_0\) : <output data-sortie="b0"></output><input type="range" name="b0" min="-8" max="0" step="0.05" value="-4.5"></label>
+    <label>Coefficient de l’endettement \(\beta_1\) : <output data-sortie="b1"></output><input type="range" name="b1" min="0.01" max="0.2" step="0.001" value="0.06"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Probabilité de défaut en fonction du taux d'endettement"></canvas></div>
+  <p class="lecture"><span>Probabilité de défaut à 35 % d’endettement : <b data-sortie="p35"></b></span><span>Endettement pour lequel la probabilité atteint 50 % : <b data-sortie="x50"></b></span><span>Pente maximale : <b data-sortie="pente"></b></span></p>
+  <figcaption><b>Figure 4.1.</b> Fonction logistique \(p = \Lambda(\beta_0 + \beta_1 x)\). La constante translate la courbe, le coefficient en règle la pente ; l’endettement qui porte la probabilité à 50 % vaut \(-\beta_0/\beta_1\).</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-4-3"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.3"></div></div>
+<h3 id="s4-2-2"><span class="num">4.2.2</span>Discrétisation, poids de l’évidence et grille de points</h3>
+
+<p>Dans la pratique bancaire, les variables continues sont fréquemment discrétisées en classes avant l’estimation. Ce choix, qui sacrifie de l’information, présente des avantages opérationnels : il permet d’imposer une relation monotone entre la variable et le risque, neutralise les valeurs extrêmes, traite les valeurs manquantes comme une classe à part entière et produit une grille lisible par les conseillers. Chaque classe \(j\) d’une variable est alors codée par son poids de l’évidence.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 4.3 (poids de l’évidence et valeur d’information)</span>
+  <p>Soient \(g_j\) et \(b_j\) les effectifs de bons payeurs et de défauts de la classe \(j\), et \(G\) et \(B\) leurs totaux. Le poids de l’évidence de la classe est \(\text{WoE}_j = \ln\tfrac{g_j / G}{b_j / B}\), et la valeur d’information de la variable est :</p>
+  \[ \text{IV} = \sum_j \left( \frac{g_j}{G} - \frac{b_j}{B} \right) \text{WoE}_j \;\ge\; 0 \]
+</div>
+
+<p>La valeur d’information est la divergence de Kullback-Leibler symétrisée, dite divergence de Jeffreys, entre la distribution des bons payeurs et celle des défauts sur les classes de la variable : elle est nulle si et seulement si les deux distributions coïncident, c’est-à-dire si la variable ne discrimine pas. Le poids de l’évidence admet une lecture bayésienne : par la formule de Bayes, \(\ln\tfrac{P(Y=0 \mid j)}{P(Y=1 \mid j)} = \ln\tfrac{G}{B} + \text{WoE}_j\), de sorte que le poids de l’évidence mesure la révision de la cote a priori qu’apporte l’information « le client appartient à la classe \(j\) ». Si les variables étaient indépendantes conditionnellement à \(Y\), il suffirait d’additionner les poids de l’évidence ; la régression logistique estimée sur les variables codées en poids de l’évidence affecte à chacune un coefficient qui corrige les redondances entre variables corrélées.</p>
+
+<p>La probabilité estimée est ensuite traduite en points selon trois conventions : un score de référence \(S_0\) associé à une cote de référence \(O_0\) et un nombre de points \(\text{PDO}\) qui double la cote (de l’anglais <i>points to double the odds</i>). Le score est affine en logarithme de la cote :</p>
+\[ \begin{gathered} \text{Score} = \text{Décalage} + \text{Facteur} \times \ln(\text{cote}) \\ \text{Facteur} = \frac{\text{PDO}}{\ln 2} \\ \text{Décalage} = S_0 - \text{Facteur} \times \ln O_0 \end{gathered} \]
+<p>Lorsque le modèle est une régression logistique sur variables codées en poids de l’évidence, le score se décompose additivement en points attribués à chaque classe de chaque variable, ce qui fait de la grille un instrument transparent : le conseiller voit quelles caractéristiques ont coûté ou rapporté des points. La grille n’ajoute aucune information au modèle, dont elle est une transformation monotone ; elle laisse inchangée la capacité de discrimination, mais propage intégralement les éventuels défauts de calibration. L’exercice 4.4 construit une telle échelle et l’exercice 4.5 calcule poids de l’évidence et valeur d’information.</p>
+
+
+<div class="pratique" id="pratique-4-4"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.4"></div></div>
+
+<div class="pratique" id="pratique-4-5"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.5"></div></div>
+<h3 id="s4-2-3"><span class="num">4.2.3</span>Du score à la perte et au capital</h3>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 4.4 (perte attendue)</span>
+  <p>Pour une exposition donnée, la perte attendue à un an est \(EL = PD \times LGD \times EAD\), où \(PD\) est la probabilité de défaut à un an, \(LGD\) la perte en cas de défaut exprimée en proportion de l’exposition et \(EAD\) l’exposition au moment du défaut.</p>
+</div>
+
+<p>La perte attendue est un coût du crédit, qui doit être couvert par la marge et par les dépréciations ; les fonds propres ont pour fonction d’absorber la perte inattendue, c’est-à-dire l’écart entre la perte d’une année défavorable et la perte moyenne. Dans l’approche fondée sur les notations internes du dispositif de Bâle, cette perte inattendue est calculée à partir d’un modèle à un facteur, dans lequel le défaut d’un emprunteur survient lorsque la valeur de ses actifs, combinaison d’un facteur systématique commun et d’un facteur idiosyncratique, franchit un seuil. Conditionnellement à une réalisation défavorable du facteur commun, d’occurrence millénaire, la probabilité de défaut devient \(\Phi( \tfrac{\Phi^{-1}(PD) + \sqrt{R}\, \Phi^{-1}(0{,}999)}{\sqrt{1 - R}} )\), où \(R\) est la corrélation des actifs avec le facteur commun. L’exigence de fonds propres par unité d’exposition est la perte en cas de défaut appliquée à l’écart entre cette probabilité conditionnelle et la probabilité moyenne, et les actifs pondérés valent 12,5 fois cette exigence multipliée par l’exposition <cite data-ref="bcbs2020cre31">(Comité de Bâle sur le contrôle bancaire, 2020)</cite>. Pour la catégorie des autres expositions sur la clientèle de détail, la corrélation décroît de 16 % à 3 % lorsque la probabilité de défaut augmente, selon une interpolation exponentielle que l’exercice 4.6 met en œuvre.</p>
+
+<p>Cette architecture éclaire une distinction fondamentale entre deux propriétés d’un modèle. La discrimination mesure sa capacité à classer les emprunteurs du moins risqué au plus risqué ; elle est invariante à toute transformation croissante du score. La calibration mesure l’adéquation des probabilités annoncées aux fréquences de défaut observées. Un modèle peut être excellent pour classer et mal calibré, par exemple s’il a été estimé sur une période de conjoncture favorable : ses rangs sont justes, ses niveaux trop bas. Or la perte attendue, la tarification et le capital dépendent des niveaux. La calibration se contrôle classe de risque par classe de risque : sous l’hypothèse d’indépendance des défauts, le nombre de défauts \(d_k\) observés dans une classe d’effectif \(n_k\) et de probabilité \(PD_k\) suit une loi binomiale, et la statistique \(z_k = \tfrac{d_k - n_k PD_k}{\sqrt{n_k PD_k (1 - PD_k)}}\) permet un test approché. L’hypothèse d’indépendance étant contredite par la corrélation des défauts que le modèle de Bâle postule précisément, ce test rejette trop souvent la calibration en période de crise et doit être interprété avec prudence.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-4-6"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.6"></div></div>
+<h2 id="s4-3"><span class="num">4.3</span>Évaluer un modèle et choisir un seuil</h2>
+
+<h3 id="s4-3-1"><span class="num">4.3.1</span>Matrice de confusion et taux de base</h3>
+
+<p>Fixer un seuil \(c\) transforme la probabilité en décision binaire : le dossier est classé en défaut si \(\hat p > c\). Les quatre cas possibles (vrais positifs, faux positifs, faux négatifs, vrais négatifs) forment la matrice de confusion, dont dérivent les indicateurs usuels. Le rappel, ou sensibilité, est la part des défauts détectés, \(VP/(VP + FN)\) ; la spécificité est la part des non-défauts correctement écartés, \(VN/(VN + FP)\), et son complément est le taux de faux positifs ; la précision, ou valeur prédictive positive, est la part de défauts parmi les dossiers signalés, \(VP/(VP + FP)\) ; l’exactitude est la part de décisions correctes.</p>
+<figure class="schema"><div class="matrice"><div></div><div class="axe">Prédit défaillant : refus</div><div class="axe">Prédit sain : acceptation</div><div class="axe vertical">Défaillant</div><div class="case forte"><b>Vrai positif</b>Perte évitée</div><div class="case faible"><b>Faux négatif</b>Perte en cas de défaut : LGD × EAD</div><div class="axe vertical">Sain</div><div class="case faible"><b>Faux positif</b>Marge perdue sur un bon client</div><div class="case forte"><b>Vrai négatif</b>Marge encaissée</div></div><figcaption><b>Schéma 4.2.</b> La matrice de confusion d’un modèle de défaut et le coût de chaque type d’erreur.</figcaption></figure>
+
+
+<p>Ces indicateurs n’ont pas la même sensibilité au taux de base \(\pi = P(Y = 1)\). Le rappel et la spécificité sont des probabilités conditionnelles à la classe réelle, et ne dépendent donc pas de la proportion de défauts dans la population. La précision, au contraire, en dépend fortement, comme le montre la formule de Bayes :</p>
+\[ \text{Précision} = \frac{\pi \cdot \text{Rappel}}{\pi \cdot \text{Rappel} + (1 - \pi)(1 - \text{Spécificité})} \]
+<p>L’exactitude est le plus trompeur des indicateurs en présence de classes déséquilibrées : avec 5 % de défauts, la règle triviale qui accepte tout le monde atteint 95 % d’exactitude sans détecter un seul défaut. C’est le paradoxe de l’exactitude, que l’exercice 4.1 permet de vérifier sur des matrices renouvelées. Le score \(F_1\), moyenne harmonique de la précision et du rappel, résume l’arbitrage entre ces deux indicateurs lorsqu’on s’intéresse surtout à la classe minoritaire, mais il ignore les vrais négatifs et suppose implicitement des coûts d’erreur symétriques.</p>
+
+
+<div class="pratique" id="pratique-4-1"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.1"></div></div>
+<h3 id="s4-3-2"><span class="num">4.3.2</span>Courbe ROC, aire sous la courbe, indice de Gini et statistique de Kolmogorov-Smirnov</h3>
+
+<p>Plutôt que de juger un modèle à un seuil arbitraire, on peut décrire l’ensemble des compromis qu’il offre. La courbe ROC trace, pour tous les seuils possibles, le taux de vrais positifs en fonction du taux de faux positifs <cite data-ref="fawcett2006">(Fawcett, 2006)</cite>. Un modèle sans pouvoir prédictif suit la diagonale ; un modèle parfait passe par le coin supérieur gauche.</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 4.2 (interprétation probabiliste de l’aire sous la courbe)</span>
+  <p>Soient \(S_1\) et \(S_0\) les scores de risque d’un défaut et d’un non-défaut tirés indépendamment. L’aire sous la courbe ROC vaut \(\text{AUC} = P(S_1 > S_0) + \tfrac{1}{2} P(S_1 = S_0)\). Sur un échantillon de \(n_1\) défauts et \(n_0\) non-défauts, son estimateur est \(U / (n_1 n_0)\), où \(U\) est la statistique de Mann-Whitney, égale au nombre de paires concordantes et calculable par \(U = R_1 - n_1(n_1 + 1)/2\), avec \(R_1\) la somme des rangs des défauts.</p>
+</div>
+
+<p>Deux transformations de l’aire sous la courbe sont d’usage courant en crédit. L’indice de Gini, \(2\,\text{AUC} - 1\), varie de 0 pour un modèle aléatoire à 1 pour un modèle parfait. La statistique de Kolmogorov-Smirnov, \(KS = \max_c [ TPR(c) - FPR(c) ]\), mesure l’écart maximal entre les fonctions de répartition des scores des deux populations, c’est-à-dire la distance verticale maximale entre la courbe ROC et la diagonale. Dans le modèle binormal, où les scores des non-défauts suivent une loi \(\mathcal{N}(0, 1)\) et ceux des défauts une loi \(\mathcal{N}(d, 1)\), on obtient des expressions fermées, \(\text{AUC} = \Phi(d / \sqrt{2})\) et \(KS = 2\,\Phi(d/2) - 1\), que la figure 4.2 permet d’explorer.</p>
+
+<p>Ces indicateurs ont trois limites qu’un auditeur doit connaître. Ils agrègent la performance sur tous les seuils, y compris ceux qui ne seront jamais utilisés. Ils sont invariants à toute transformation croissante du score et sont donc aveugles à la calibration. Enfin, ils sont insensibles au taux de base, ce qui est une qualité pour comparer des modèles mais un défaut pour anticiper la charge opérationnelle : en détection de fraude, où les positifs sont rarissimes, une aire sous la courbe flatteuse peut coexister avec une précision désastreuse, et la courbe précision-rappel est alors plus informative.</p>
+
+
+<div class="pratique" id="pratique-4-2"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.2"></div></div>
+<h3 id="s4-3-3"><span class="num">4.3.3</span>Choisir un seuil : la décision sous coûts asymétriques</h3>
+
+<p>Le seuil de décision est un choix économique, non statistique. Considérons un prêt d’exposition unitaire qui rapporte une marge nette \(m\) si l’emprunteur rembourse et coûte \(LGD\) s’il fait défaut. Le prêt est rentable en espérance si \((1 - p)\, m - p \cdot LGD > 0\), c’est-à-dire si :</p>
+\[ p < p^\ast = \frac{m}{m + LGD} \]
+<p>Plus généralement, si \(C_{FN}\) désigne le coût d’un faux négatif (accepter un futur défaillant) et \(C_{FP}\) celui d’un faux positif (refuser un bon payeur), la règle bayésienne consiste à classer en défaut dès que \(p > C_{FP}/(C_{FP} + C_{FN})\). Ce seuil suppose que les probabilités soient calibrées : appliqué à un score mal calibré, il conduit à une politique erronée même si l’aire sous la courbe est excellente. Dans l’espace ROC, le coût espéré est constant le long de droites de pente \(\tfrac{(1 - \pi)\, C_{FP}}{\pi\, C_{FN}}\), et le point de fonctionnement optimal est celui où une telle droite est tangente à la courbe <cite data-ref="fawcett2006">(Fawcett, 2006)</cite>. Dans le modèle binormal, la condition de tangence se résout explicitement : le seuil optimal sur le score est \(c^\ast = \tfrac{d}{2} + \tfrac{1}{d}\ln\tfrac{(1 - \pi)\, C_{FP}}{\pi\, C_{FN}}\).</p>
+
+<figure class="figure" data-figure="roc">
+  <div class="curseurs">
+    <label>Séparation des populations \(d\) : <output data-sortie="d"></output><input type="range" name="d" min="0.1" max="3" step="0.05" value="1.4"></label>
+    <label>Taux de défaut \(\pi\) : <output data-sortie="pi"></output><input type="range" name="pi" min="1" max="30" step="0.5" value="6"></label>
+    <label>Rapport de coûts \(C_{FN}/C_{FP}\) : <output data-sortie="ratio"></output><input type="range" name="ratio" min="1" max="40" step="1" value="10"></label>
+  </div>
+  <div class="double">
+    <div class="zone-graphique"><canvas data-role="roc" role="img" aria-label="Courbe ROC du modèle binormal"></canvas></div>
+    <div class="zone-graphique"><canvas data-role="cout" role="img" aria-label="Coût espéré en fonction du seuil"></canvas></div>
+  </div>
+  <p class="lecture"><span>AUC : <b data-sortie="auc"></b></span><span>Gini : <b data-sortie="gini"></b></span><span>KS : <b data-sortie="ks"></b></span><span>Seuil optimal \(c^\ast\) : <b data-sortie="seuil"></b></span><span>Point optimal : <b data-sortie="point"></b></span></p>
+  <figcaption><b>Figure 4.2.</b> Modèle binormal. À gauche, la courbe ROC et la droite d’iso-coût tangente au point de fonctionnement optimal ; à droite, le coût espéré par dossier en fonction du seuil. L’aire sous la courbe ne dépend que de \(d\), alors que le seuil optimal dépend aussi du taux de défaut et du rapport des coûts : deux établissements dotés du même modèle peuvent rationnellement retenir des seuils très différents.</figcaption>
+</figure>
+
+<h3 id="s4-3-4"><span class="num">4.3.4</span>Stabilité dans le temps</h3>
+
+<p>Un modèle validé se dégrade lorsque la population qu’il évalue s’éloigne de celle sur laquelle il a été estimé. L’indice de stabilité de la population compare la répartition des dossiers par classe de score en production, \(a_k\), à la répartition de référence, \(e_k\) : \(\text{PSI} = \sum_k (a_k - e_k)\ln(a_k / e_k)\). On reconnaît la forme de la valeur d’information, appliquée cette fois à deux périodes plutôt qu’à deux classes de comportement. Les seuils conventionnels de la profession, qui qualifient de stable une population dont l’indice reste inférieur à 0,1 et de profondément modifiée une population dont l’indice dépasse 0,25, n’ont pas de fondement inférentiel et doivent être lus comme des signaux d’alerte. Le suivi de la stabilité se complète d’un contrôle a posteriori de la discrimination et de la calibration sur les cohortes dont le défaut est observable, ce qui suppose d’attendre la fin de la période de performance, souvent douze mois : la surveillance d’un modèle de crédit est structurellement en retard sur ses éventuelles dérives.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s4-4"><span class="num">4.4</span>Expliquer et traiter équitablement</h2>
+
+<h3 id="s4-4-1"><span class="num">4.4.1</span>Pourquoi et pour qui expliquer</h3>
+
+<p>Expliquer un modèle répond à des besoins distincts selon le destinataire. Le document de réflexion publié par l’Autorité de contrôle prudentiel et de résolution en juin 2020 retient quatre principes d’évaluation des algorithmes d’intelligence artificielle en finance, interdépendants et en partie concurrents : le traitement adéquat des données, la performance, la stabilité et l’explicabilité <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>. Il propose une échelle de quatre niveaux d’explication, par exigence croissante : l’observation (que fait l’algorithme ?), la justification (pourquoi tel résultat ?), l’approximation (comment fonctionne-t-il ?) et la réplication (comment prouver qu’il fonctionne correctement ?). Le niveau requis dépend de l’audience, du client au contrôleur interne puis à l’auditeur, et du risque associé au processus. Pour la conception d’un modèle interne de risque de crédit soumis à l’équipe de validation, le document suggère le niveau le plus élevé, celui de la réplication.</p>
+
+<p>Le droit ajoute une exigence d’explication envers la personne concernée. L’article 22 du règlement général sur la protection des données reconnaît le droit de ne pas faire l’objet d’une décision fondée exclusivement sur un traitement automatisé produisant des effets juridiques ou affectant la personne de manière significative, sauf exceptions assorties de garanties, et l’article 15 lui ouvre l’accès à des informations utiles concernant la logique sous-jacente <cite data-ref="rgpd2016">(Règlement (UE) 2016/679, 2016)</cite>. La Cour de justice de l’Union européenne a jugé que l’établissement automatisé d’une valeur de probabilité par une société d’information commerciale constitue une telle décision lorsque le prêteur s’appuie de manière déterminante sur cette valeur pour accorder ou refuser le crédit <cite data-ref="cjue2023schufa">(Cour de justice de l’Union européenne, 2023)</cite>. Elle a ensuite précisé que la personne a droit à une explication de la procédure et des principes concrètement appliqués, présentée de manière concise et intelligible, ce qui exclut tant la simple communication d’une formule mathématique complexe que la description exhaustive de toutes les étapes du traitement, la protection du secret des affaires devant être mise en balance par l’autorité ou la juridiction saisie <cite data-ref="cjue2025dnb">(Cour de justice de l’Union européenne, 2025)</cite>.</p>
+
+<h3 id="s4-4-2"><span class="num">4.4.2</span>Valeurs de Shapley et méthode SHAP</h3>
+
+<p>La théorie des jeux coopératifs fournit un cadre axiomatique pour répartir une prédiction entre les variables qui y concourent. On considère les \(n\) variables comme des joueurs et l’on définit, pour toute coalition \(S\) de variables, la valeur \(v(S)\) comme la prédiction obtenue lorsque seules les variables de \(S\) prennent la valeur observée chez le client, les autres étant intégrées par rapport à une distribution de référence.</p>
+
+<div class="encadre definition">
+  <span class="etiquette">Définition 4.5 (valeur de Shapley)</span>
+  <p>La valeur de Shapley de la variable \(i\) est :</p>
+  \[ \varphi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!\,(n - |S| - 1)!}{n!} \left[ v(S \cup \{i\}) - v(S) \right] \]
+  <p>C’est la contribution marginale moyenne de \(i\) lorsque les variables sont introduites dans un ordre tiré uniformément au hasard. Elle est l’unique règle de partage qui satisfait l’efficacité (\(\sum_i \varphi_i = v(N) - v(\varnothing)\)), la symétrie, la nullité des joueurs sans contribution et l’additivité <cite data-ref="shapley1953">(Shapley, 1953)</cite>.</p>
+</div>
+
+<p>Lundberg et Lee ont montré que plusieurs méthodes d’explication locale apparemment disparates, parmi lesquelles la méthode LIME de régression locale pondérée, s’inscrivent dans une même classe de méthodes d’attribution additive, qui expliquent une prédiction par une fonction affine de variables binaires de présence, et que la seule méthode de cette classe vérifiant simultanément l’exactitude locale, l’absence d’attribution aux variables manquantes et la cohérence est celle des valeurs de Shapley <cite data-ref="lundberg2017">(Lundberg et Lee, 2017)</cite>. Leur proposition, dite SHAP, est devenue un standard de fait de la validation des modèles de crédit. Le calcul exact exige d’évaluer \(2^n\) coalitions, ce qui impose des approximations par échantillonnage ou des algorithmes exploitant la structure du modèle, notamment pour les ensembles d’arbres.</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 4.3 (valeurs de Shapley d’un modèle linéaire)</span>
+  <p>Si la prédiction est linéaire, \(f(x) = \beta_0 + \sum_j \beta_j x_j\), et si les variables absentes d’une coalition sont remplacées par leur espérance, alors \(\varphi_j = \beta_j\,(x_j - \mathbb{E}[X_j])\). Pour une régression logistique, ce résultat vaut sur l’échelle du logarithme de la cote, non sur celle de la probabilité.</p>
+</div>
+<div class="demonstration">
+  <span class="etiquette">Démonstration.</span> Avec la convention retenue, \(v(S) = \beta_0 + \sum_{j \in S} \beta_j x_j + \sum_{j \notin S} \beta_j \mathbb{E}[X_j]\). La contribution marginale de \(i\) à toute coalition vaut \(\beta_i (x_i - \mathbb{E}[X_i])\), indépendamment de \(S\) ; la somme des poids de Shapley étant égale à 1, la moyenne pondérée de ces contributions identiques leur est égale. <span class="cqfd">□</span>
+</div>
+
+<p>Trois limites doivent être gardées à l’esprit. D’abord, les valeurs de Shapley dépendent de la convention de référence : lorsque les variables sont corrélées, remplacer une variable par sa loi marginale fait évaluer le modèle sur des profils irréalistes, tandis que la conditionner aux autres variables redistribue l’effet entre variables corrélées ; les deux conventions peuvent produire des explications sensiblement différentes. Ensuite, elles expliquent le modèle et non le monde : une variable fortement contributive n’est pas une cause du défaut. Enfin, elles ne disent pas ce que le client devrait changer pour obtenir une décision favorable ; c’est l’objet des explications contrefactuelles, qui recherchent la plus petite modification du profil renversant la décision et répondent mieux à l’exigence d’une explication actionnable. L’exercice 4.10 fait calculer des valeurs de Shapley à partir d’une fonction caractéristique donnée.</p>
+
+
+<div class="pratique" id="pratique-4-10"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.10"></div></div>
+<h3 id="s4-4-3"><span class="num">4.4.3</span>Équité algorithmique</h3>
+
+<p>Soit \(A\) un attribut protégé, \(\hat Y\) la décision (1 pour l’octroi) et \(Y\) le comportement de remboursement (1 pour un bon payeur). Trois familles de critères d’équité coexistent. La parité démographique exige que le taux d’octroi soit indépendant du groupe, \(P(\hat Y = 1 \mid A = a)\) constant. L’égalité des chances, proposée par Hardt, Price et Srebro, exige que les bons payeurs aient la même probabilité d’obtenir le crédit quel que soit leur groupe, \(P(\hat Y = 1 \mid Y = 1, A = a)\) constant ; l’égalité des taux d’erreur l’étend aux mauvais payeurs <cite data-ref="hardt2016">(Hardt et al., 2016)</cite>. La calibration par groupe exige enfin qu’un même score corresponde à la même probabilité de remboursement dans tous les groupes.</p>
+
+<div class="encadre proposition">
+  <span class="etiquette">Proposition 4.4 (incompatibilité des critères d’équité)</span>
+  <p>Sauf si le score prédit parfaitement le comportement ou si les taux de base sont identiques entre les groupes, aucun score ne peut être simultanément calibré dans chaque groupe et équilibré pour la classe positive et pour la classe négative <cite data-ref="kleinberg2017">(Kleinberg et al., 2017)</cite>.</p>
+</div>
+
+<p>Ce résultat transforme la question de l’équité : il ne s’agit pas de trouver le modèle équitable, mais de choisir, en le justifiant, le critère que l’on privilégie et le coût de précision que l’on accepte pour le satisfaire. La preuve empirique montre que l’enjeu n’est pas théorique. Sur un vaste échantillon de crédits immobiliers américains, Fuster et ses coauteurs constatent qu’un modèle de forêt aléatoire prédit le défaut plus précisément qu’un modèle logistique, mais que les emprunteurs noirs et hispaniques bénéficient proportionnellement moins de ce gain et que la dispersion des taux s’accroît, entre groupes et au sein des groupes ; dans leur cadre d’équilibre, cet effet tient principalement à la flexibilité accrue du modèle plutôt qu’à sa capacité à reconstituer indirectement l’appartenance au groupe <cite data-ref="fuster2022">(Fuster et al., 2022)</cite>. Il en résulte que retirer la variable protégée des données ne suffit pas : d’autres variables peuvent en être des approximations, et la flexibilité seule redistribue les gagnants et les perdants. Le règlement européen sur l’intelligence artificielle tire les conséquences de ces constats en imposant, pour les systèmes à haut risque, un examen des biais possibles dans les jeux de données d’entraînement, de validation et de test, dans le cadre de leur gouvernance des données <cite data-ref="aiact2024">(Règlement (UE) 2024/1689, 2024)</cite>. L’exercice 4.11 fait mesurer ces critères sur une politique d’octroi.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-4-11"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.11"></div></div>
+<h2 id="s4-5"><span class="num">4.5</span>Fraude, anomalies comptables et audit exhaustif</h2>
+
+<h3 id="s4-5-1"><span class="num">4.5.1</span>Le paradoxe du taux de base</h3>
+
+<p>La détection de la fraude partage le formalisme du scoring, mais dans un régime extrême de déséquilibre des classes. Supposons qu’une transaction sur mille soit frauduleuse, et qu’un modèle détecte 90 % des fraudes en signalant à tort 2 % des transactions légitimes. Sur cent mille transactions, il produit 90 vraies alertes et près de 2 000 fausses : moins d’une alerte sur vingt est fondée. Cette arithmétique bayésienne, déjà rencontrée à la section 4.3.1, gouverne le dimensionnement des équipes d’investigation et fixe le vrai critère de choix du seuil, qui est la capacité de traitement des analystes plutôt qu’une métrique statistique. Elle explique aussi l’intérêt des architectures en cascade, où un premier filtre large est suivi d’un modèle plus fin, et l’importance de mesurer les faux négatifs, qui restent invisibles tant qu’on n’examine pas un échantillon de transactions non alertées. Les ateliers conduits par l’Autorité de contrôle prudentiel et de résolution en matière de lutte contre le blanchiment illustrent ce dernier point : lorsqu’un algorithme d’apprentissage a remplacé une partie des contrôles de premier niveau, une fraction des opérateurs a été affectée à l’annotation manuelle en parallèle de l’algorithme, afin de préserver la capacité à évaluer l’efficacité du dispositif et de fournir de nouvelles données d’apprentissage <cite data-ref="acpr2020">(Dupont et al., 2020)</cite>. L’exercice 4.8 fait dimensionner une cellule d’investigation à partir de ces grandeurs.</p>
+
+
+<div class="pratique" id="pratique-4-8"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.8"></div></div>
+<h3 id="s4-5-2"><span class="num">4.5.2</span>La loi de Benford</h3>
+
+<p>Dans de nombreux ensembles de montants issus de processus économiques, le premier chiffre significatif n’est pas uniformément distribué : le chiffre 1 apparaît dans environ 30 % des cas et le chiffre 9 dans moins de 5 %. Cette régularité, décrite par Benford à partir de vingt sources de données hétérogènes <cite data-ref="benford1938">(Benford, 1938)</cite>, s’écrit :</p>
+\[ \begin{gathered} P(D_1 = d) = \log_{10}\!\left(1 + \frac{1}{d}\right) \\ d \in \{1, \dots, 9\} \end{gathered} \]
+<p>Elle découle de l’invariance d’échelle : si une distribution de montants est indifférente à l’unité monétaire, la mantisse de leur logarithme décimal est uniformément répartie, et la probabilité que le premier chiffre soit \(d\) est la longueur de l’intervalle \([\log_{10} d, \log_{10}(d+1)[\). Elle s’applique aux montants issus de processus multiplicatifs et couvrant plusieurs ordres de grandeur, comme les factures fournisseurs ou les montants de transactions ; elle ne s’applique pas aux nombres attribués (numéros de facture), aux montants plafonnés ou bornés, ni aux populations trop homogènes (un loyer mensuel identique pour tous les locataires).</p>
+
+<p>Deux statistiques mesurent l’écart à la loi. Le test du khi-deux, \(\chi^2 = \sum_d (O_d - E_d)^2 / E_d\), suit approximativement une loi du khi-deux à huit degrés de liberté sous l’hypothèse de conformité ; il est cependant si puissant sur de grands fichiers qu’il rejette des écarts sans portée pratique. Nigrini propose donc l’écart absolu moyen entre proportions observées et théoriques, \(\text{MAD} = \tfrac{1}{9}\sum_d |\hat p_d - p_d|\), qui ne dépend pas de l’effectif, et des seuils empiriques pour le premier chiffre : conformité étroite en deçà de 0,006, acceptable jusqu’à 0,012, marginalement acceptable jusqu’à 0,015 et non-conformité au-delà <cite data-ref="nigrini2012">(Nigrini, 2012)</cite>. Les manipulations laissent des signatures typiques : excès de montants juste inférieurs à un seuil d’autorisation, sur-représentation des nombres ronds, doublons. La figure 4.3 simule l’effet d’un fractionnement de factures sous un seuil de double signature de 5 000 euros, et l’exercice 4.7 applique les deux tests à un journal des achats.</p>
+
+<figure class="figure" data-figure="benford">
+  <div class="curseurs">
+    <label>Excès de montants commençant par 4 : <output data-sortie="delta"></output><input type="range" name="delta" min="0" max="8" step="0.1" value="3"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Distribution du premier chiffre et loi de Benford"></canvas></div>
+  <p class="lecture"><span>Écart absolu moyen de la population : <b data-sortie="mad"></b></span><span>Diagnostic selon les seuils de Nigrini : <b data-sortie="classe"></b></span></p>
+  <figcaption><b>Figure 4.3.</b> Effet d’un fractionnement de factures sous un seuil d’autorisation de 5 000 euros : la masse déplacée vers le chiffre 4 est prélevée proportionnellement sur les chiffres 5 à 9. Le diagnostic porte ici sur la population ; sur un échantillon, la fluctuation aléatoire s’ajoute à l’écart.</figcaption>
+</figure>
+
+
+<div class="pratique" id="pratique-4-7"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.7"></div></div>
+<h3 id="s4-5-3"><span class="num">4.5.3</span>Du sondage à l’exhaustivité</h3>
+
+<p>L’audit traditionnel des écritures repose sur l’échantillonnage, faute de pouvoir examiner chaque écriture. La normalisation des données comptables change cette contrainte. En France, le fichier des écritures comptables que l’entreprise remet à l’administration en cas de contrôle doit regrouper dans un fichier unique, par exercice, l’ensemble des écritures de tous les journaux, après opérations d’inventaire et hors écritures de centralisation, classées par ordre chronologique de validation et selon un format standardisé <cite data-ref="bofip2017fec">(Direction générale des finances publiques, 2017)</cite>. Ce format commun permet d’appliquer des tests à la totalité des écritures : écritures passées le week-end ou en dehors des heures ouvrées, saisies par des utilisateurs inhabituels, montants ronds ou juste inférieurs à un seuil, écritures rétroactives, combinaisons de comptes rares, contreparties inhabituelles d’un compte de trésorerie.</p>
+
+<p>Au-delà de ces tests déterministes, les méthodes non supervisées repèrent les écritures atypiques sans disposer d’exemples étiquetés de fraude. La forêt d’isolement en est un exemple représentatif : elle construit des arbres qui partitionnent aléatoirement les données et repose sur l’idée que les observations anormales, rares et différentes, sont isolées en moins de coupures que les observations normales <cite data-ref="liu2008">(Liu et al., 2008)</cite>. Le score d’anomalie d’une observation \(x\) est \(s(x, n) = 2^{-\mathbb{E}[h(x)] / c(n)}\), où \(h(x)\) est la profondeur à laquelle \(x\) est isolée et \(c(n)\) la profondeur moyenne attendue dans un arbre de recherche binaire construit sur \(n\) observations ; un score proche de 1 signale une anomalie probable. Une anomalie statistique n’est pas une fraude : elle est un élément qui oriente le jugement professionnel de l’auditeur et appelle des diligences complémentaires sur pièces.</p>
+
+<!-- ===================================================================== -->
+<h2 id="s4-6"><span class="num">4.6</span>Prévision de trésorerie</h2>
+
+<p>La prévision de trésorerie à court terme est un terrain naturel de l’automatisation, car les séries d’encaissements et de décaissements sont régulières, nombreuses et déjà numérisées dans les systèmes de gestion. La méthode de référence la plus simple est le lissage exponentiel, qui prévoit la prochaine valeur par une moyenne pondérée des observations passées, avec des poids géométriquement décroissants <cite data-ref="hyndman2021">(Hyndman et Athanasopoulos, 2021)</cite> :</p>
+\[ \begin{gathered} \ell_t = \alpha\, y_t + (1 - \alpha)\, \ell_{t-1} \\ \hat y_{t+1 \mid t} = \ell_t \\ \ell_t = \sum_{j=0}^{t-2} \alpha (1-\alpha)^j y_{t-j} + (1-\alpha)^{t-1}\ell_1 \end{gathered} \]
+<p>Le paramètre \(\alpha \in\, ]0, 1]\) règle l’arbitrage entre réactivité et lissage ; il se choisit en minimisant la somme des carrés des erreurs de prévision à un pas sur l’historique. Les méthodes de Holt et de Holt-Winters étendent cette logique à une tendance et à une saisonnalité, ce qui est indispensable pour des encaissements marqués par des cycles de facturation trimestriels ou des effets de fin d’année. La figure 4.4 permet d’observer l’effet de \(\alpha\) sur une série d’encaissements mensuels.</p>
+
+<figure class="figure" data-figure="lissage">
+  <div class="curseurs">
+    <label>Paramètre de lissage \(\alpha\) : <output data-sortie="alpha"></output><input type="range" name="alpha" min="0.05" max="0.95" step="0.01" value="0.3"></label>
+  </div>
+  <div class="zone-graphique"><canvas role="img" aria-label="Encaissements observés et prévisions par lissage exponentiel"></canvas></div>
+  <p class="lecture"><span>Racine de l’erreur quadratique moyenne : <b data-sortie="rmse"></b></span><span>\(\alpha\) minimisant l’erreur sur l’historique : <b data-sortie="opt"></b></span><span>Prévision du mois suivant : <b data-sortie="prev"></b></span></p>
+  <figcaption><b>Figure 4.4.</b> Lissage exponentiel simple appliqué à douze mois d’encaissements (données illustratives). Sur une série en tendance haussière, la prévision par lissage simple est systématiquement en retard, ce qui pousse la valeur optimale de \(\alpha\) vers le haut : c’est le signe qu’un modèle avec tendance serait plus approprié.</figcaption>
+</figure>
+
+<p>Le choix d’une mesure d’erreur n’est pas neutre. L’erreur absolue moyenne s’exprime dans l’unité de la série et se lit directement ; la racine de l’erreur quadratique moyenne pénalise davantage les écarts importants, ce qui correspond au coût asymétrique d’une impasse de trésorerie ; l’erreur relative absolue moyenne, commode car sans unité, devient instable lorsque la série approche de zéro et inutilisable pour des flux nets qui changent de signe. Pour ces derniers, on rapporte l’erreur absolue du modèle à celle d’une méthode naïve de référence, ce qui fournit une mesure d’erreur échelonnée comparable d’une série à l’autre. Quelle que soit la sophistication du modèle, il doit toujours être comparé à ces méthodes naïves (dernière valeur observée, moyenne, valeur de la même période l’année précédente), car un modèle complexe qui ne les bat pas n’apporte rien. En pratique, le gain le plus important ne vient souvent pas de l’algorithme mais de l’information mobilisée : intégrer les échéances des factures émises, les délais de paiement observés client par client et les décaissements programmés transforme une extrapolation statistique en prévision fondée sur les engagements, et c’est sur ce terrain que la facturation électronique, étudiée au chapitre 5, change la donne. L’exercice 4.9 fait calculer pas à pas une prévision et ses mesures d’erreur.</p>
+
+<!-- ===================================================================== -->
+
+<div class="pratique" id="pratique-4-9"><p class="pratique-etiquette">Mettre en pratique</p><div data-exercice="4.9"></div></div>
+<h2 id="s4-7"><span class="num">4.7</span>Le cadre juridique du scoring</h2>
+
+<p>Quatre ensembles de textes encadrent aujourd’hui le scoring des particuliers dans l’Union européenne : le règlement sur l’intelligence artificielle, le règlement général sur la protection des données et sa jurisprudence, la directive relative aux contrats de crédit aux consommateurs, et les orientations prudentielles de l’Autorité bancaire européenne. Ils se superposent plus qu’ils ne se remplacent, et leurs exigences convergent sur trois points : la documentation et la gouvernance des modèles, l’explication de la décision et l’intervention humaine.</p>
+<figure class="schema"><div class="organigramme"><ul><li><span class="noeud racine"><b>Organe de direction</b><small>approuve la politique de modèles et l’appétit pour le risque</small></span><ul><li><span class="noeud "><b>Première ligne</b><small>métiers et équipes de modélisation : conception, documentation, usage</small></span></li><li><span class="noeud "><b>Deuxième ligne</b><small>gestion des risques, validation indépendante, conformité</small></span></li><li><span class="noeud "><b>Troisième ligne</b><small>audit interne : revue périodique du dispositif</small></span></li><li><span class="noeud accent"><b>Contrôle externe</b><small>superviseur, commissaires aux comptes</small></span></li></ul></li></ul></div><figcaption><b>Schéma 4.3.</b> La gouvernance d’un modèle de scoring selon le schéma des trois lignes de maîtrise, complété par le contrôle externe.</figcaption></figure>
+
+
+<div class="encadre droit">
+  <span class="etiquette">Encadré 4.1 (le scoring dans le règlement sur l’intelligence artificielle)</span>
+  <p>L’annexe III du règlement (UE) 2024/1689 range parmi les systèmes à haut risque ceux qui sont destinés à évaluer la solvabilité des personnes physiques ou à établir leur note de crédit, à l’exception des systèmes utilisés pour détecter la fraude financière <cite data-ref="aiact2024">(Règlement (UE) 2024/1689, 2024)</cite>. Trois conséquences en découlent. Le scoring des entreprises n’est pas visé par cette rubrique. La détection de la fraude échappe à la qualification de haut risque au titre de cette rubrique, ce qui n’exclut ni les autres obligations du règlement ni celles du droit de la protection des données. Enfin, la qualification dépend de la destination du système et non de sa technique : un modèle logistique classique, s’il est un système d’intelligence artificielle au sens du règlement, est concerné au même titre qu’un réseau de neurones.</p>
+  <p>Les fournisseurs de tels systèmes doivent notamment mettre en place un système de gestion des risques, une gouvernance des données incluant l’examen des biais, une documentation technique, la journalisation des événements, des informations destinées aux déployeurs, des mesures de contrôle humain et des exigences d’exactitude, de robustesse et de cybersécurité. Les déployeurs, c’est-à-dire les prêteurs qui utilisent le système, doivent l’utiliser conformément à sa notice, confier le contrôle humain à des personnes compétentes, surveiller son fonctionnement et, pour cette catégorie de systèmes, réaliser une analyse d’impact sur les droits fondamentaux. Toute personne faisant l’objet d’une décision fondée sur la sortie d’un tel système et l’affectant de manière significative peut obtenir des explications claires sur le rôle du système dans la procédure décisionnelle.</p>
+  <p>Calendrier : le règlement est entré en vigueur le 1<sup>er</sup> août 2024. Le règlement (UE) 2026/1744, dit omnibus numérique sur l’intelligence artificielle, publié au Journal officiel le 24 juillet 2026 et entré en vigueur le 27 juillet 2026, a reporté l’application des obligations relatives aux systèmes à haut risque de l’annexe III, initialement prévue le 2 août 2026, au 2 décembre 2027 <cite data-ref="omnibus2026">(Règlement (UE) 2026/1744, 2026)</cite>.</p>
+</div>
+
+<p>Le droit de la protection des données s’applique d’ores et déjà, sans attendre ce calendrier. L’arrêt de la Cour de justice de décembre 2023 étend la notion de décision individuelle automatisée au calcul du score lui-même lorsqu’il détermine de manière décisive la décision du prêteur, ce qui place les sociétés d’information commerciale dans le champ de l’article 22, et l’arrêt de février 2025 précise le contenu du droit à l’explication. La directive (UE) 2023/2225 relative aux contrats de crédit aux consommateurs renforce l’évaluation de la solvabilité, qui doit reposer sur des informations pertinentes et exactes, et ouvre au consommateur, lorsque cette évaluation repose sur un traitement automatisé, le droit de demander une intervention humaine, d’obtenir une explication, d’exprimer son point de vue et de solliciter un réexamen <cite data-ref="ccd2023">(Directive (UE) 2023/2225, 2023)</cite>. En France, sa transposition par l’ordonnance n° 2025-880 du 3 septembre 2025 est applicable depuis le 20 novembre 2026 <cite data-ref="minefi2026ccd2">(Direction des affaires juridiques des ministères économiques et financiers, 2026)</cite>. Les orientations de l’Autorité bancaire européenne relatives à l’octroi et au suivi des prêts, applicables depuis le 30 juin 2021, consacrent enfin une section aux modèles automatisés d’évaluation de la solvabilité et de décision de crédit, et attendent des établissements qu’ils en comprennent la méthodologie, en maîtrisent les données, en assurent l’explicabilité et en encadrent l’usage par le jugement humain <cite data-ref="eba2020lom">(Autorité bancaire européenne, 2020)</cite>.</p>
+
+<div class="tableau-conteneur">
+<table>
+  <caption>Tableau 4.1. Exigences convergentes applicables au scoring des particuliers</caption>
+  <thead><tr><th>Exigence</th><th>Fondements principaux</th><th>Traduction opérationnelle</th></tr></thead>
+  <tbody>
+    <tr><td>Gouvernance et documentation du modèle</td><td>Règlement sur l’intelligence artificielle ; orientations de l’Autorité bancaire européenne</td><td>Dossier de modèle, validation indépendante, suivi de la stabilité et de la calibration, journalisation</td></tr>
+    <tr><td>Qualité des données et examen des biais</td><td>Règlement sur l’intelligence artificielle ; règlement général sur la protection des données</td><td>Cartographie des variables, exclusion des fuites d’information, mesures d’équité documentées</td></tr>
+    <tr><td>Explication à la personne concernée</td><td>Articles 15 et 22 du règlement général sur la protection des données ; arrêts C-634/21 et C-203/22 ; directive 2023/2225</td><td>Motifs intelligibles, principaux facteurs, explications contrefactuelles, sans divulgation intégrale de l’algorithme</td></tr>
+    <tr><td>Intervention humaine</td><td>Article 22 du règlement général sur la protection des données ; directive 2023/2225 ; règlement sur l’intelligence artificielle</td><td>Procédure de réexamen par une personne compétente, disposant de l’autorité et de l’information nécessaires pour s’écarter du score</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="s4-8"><span class="num">4.8</span>Atelier sans code : formuler une requête et challenger un score</h2>
+
+<p>L’atelier de la séance 4 met en pratique les sections précédentes sans écrire une ligne de code, au moyen d’un outil d’intelligence artificielle générative dans sa version gratuite. Il a un double objectif : apprendre à formuler une requête structurée sur un cas financier, et surtout apprendre à vérifier la réponse obtenue, car l’outil peut produire un raisonnement fluide et un calcul faux. Aucune donnée réelle de client ou d’entreprise ne doit être saisie dans l’outil ; le cas fourni est fictif.</p>
+
+<div class="encadre">
+  <span class="etiquette">Cas de l’atelier</span>
+  <p>La banque fictive Lumen utilise le modèle logistique de l’exercice 4.3. Générez dans le laboratoire une variante de cet exercice et notez sa graine : elle fixe les coefficients, le profil du client et le seuil de la politique de crédit. Le client conteste le refus qui lui a été opposé et demande une explication.</p>
+</div>
+
+<p>La démarche suit six étapes successives, que le compte rendu de l’atelier doit documenter.</p>
+<ol>
+  <li>Rédiger une requête structurée qui précise le rôle attendu de l’outil, le contexte, les données (coefficients, profil, seuil), la tâche et le format de réponse, en exigeant que chaque calcul intermédiaire soit affiché.</li>
+  <li>Recalculer à la main ou au tableur le logit, la probabilité de défaut et la décision, puis comparer avec la réponse de l’outil et qualifier chaque écart (erreur de calcul, erreur de formule, hypothèse ajoutée sans justification).</li>
+  <li>Demander à l’outil l’endettement maximal compatible avec la politique, puis vérifier ce contrefactuel par le calcul de la question e de l’exercice 4.3.</li>
+  <li>Demander une décomposition de la décision par variable, puis la confronter à la proposition 4.3 : sur l’échelle du logarithme de la cote, la contribution d’une variable est son coefficient multiplié par l’écart à la moyenne.</li>
+  <li>Faire rédiger une motivation de refus de dix lignes au plus, puis l’évaluer au regard de l’arrêt C-203/22 : la motivation doit être intelligible, citer les principaux facteurs et ne pas se réduire à une formule.</li>
+  <li>Conclure sur la fiabilité de l’outil pour cette tâche et sur la répartition des rôles entre l’outil, le modèle statistique et l’analyste.</li>
+</ol>
+
+<pre class="brut">Rôle : tu es analyste crédit dans une banque de détail.
+Contexte : la banque utilise un modèle logistique. Le logarithme de la cote du défaut vaut
+  [constante] + [b1] × taux d'endettement (%) + [b2] × ancienneté bancaire (années) + [b3] × incident (0 ou 1).
+Données du client : endettement [x1] %, ancienneté [x2] ans, incident [x3].
+Politique : refus si la probabilité de défaut dépasse [seuil] %.
+Tâche : 1) calcule le logit puis la probabilité de défaut en affichant chaque étape ;
+2) indique la décision ; 3) calcule l'endettement maximal qui rendrait le dossier acceptable,
+toutes choses égales par ailleurs ; 4) rédige une explication de dix lignes au plus destinée au client.
+Contraintes : n'invente aucune donnée ; signale toute hypothèse ; arrondis à quatre décimales.</pre>
+
+<!-- ===================================================================== -->
+<h2 id="synthese">Synthèse</h2>
+
+<p>Le scoring illustre une thèse qui vaut pour l’ensemble de la finance augmentée : la valeur d’un modèle ne réside ni dans sa sophistication ni dans un indicateur de performance isolé, mais dans la qualité de la décision qu’il permet. Cette qualité suppose une bonne discrimination, mesurée par l’aire sous la courbe ROC ; une bonne calibration, sans laquelle la perte attendue, la tarification et le capital sont faux ; un seuil fondé sur les coûts réels des erreurs et sur la capacité opérationnelle ; une stabilité surveillée dans le temps. Elle suppose aussi une explication adaptée à chaque destinataire, un choix explicite et documenté du critère d’équité, dont la théorie montre qu’il ne peut satisfaire toutes les exigences à la fois, et une gouvernance conforme à un cadre juridique désormais précis. Les modèles flexibles apportent un gain de discrimination souvent réel, mais ce gain doit être mis en regard de son coût d’opacité et de ses effets redistributifs. Les mêmes outils, transposés à l’audit des écritures et à la trésorerie, font passer le contrôle du sondage à l’exhaustivité et la prévision de l’extrapolation à l’exploitation des engagements, à condition de ne jamais confondre une anomalie statistique avec une fraude ni une prévision précise avec une prévision utile.</p>
+
+<!-- ===================================================================== -->
+<h2 id="revision">Questions de révision</h2>
+
+<p class="note">Ces questions reprennent le format de la partie « questions de cours » de l’examen final. Rédigez votre réponse avant d’ouvrir l’élément de réponse proposé.</p>
+
+<details class="question"><summary>1. Pourquoi l’exactitude est-elle un indicateur inadapté pour évaluer un modèle de détection de la fraude ?</summary>
+<p>Parce que les classes sont très déséquilibrées : avec une fraude pour mille transactions, la règle qui ne signale rien atteint une exactitude de 99,9 % sans détecter aucune fraude. L’exactitude est dominée par la classe majoritaire. Il faut lui préférer le rappel, la précision (qui intègre le taux de base) et, pour comparer des modèles indépendamment du seuil, l’aire sous la courbe ROC ou la courbe précision-rappel, plus informative lorsque les positifs sont rares.</p></details>
+
+<details class="question"><summary>2. Distinguez discrimination et calibration. Pourquoi un modèle peut-il être bon sur l’une et mauvais sur l’autre ?</summary>
+<p>La discrimination est la capacité à classer correctement les dossiers du moins au plus risqué ; elle est mesurée par l’aire sous la courbe ROC et invariante à toute transformation croissante du score. La calibration est l’adéquation des probabilités annoncées aux fréquences observées. Multiplier toutes les probabilités par deux laisse le classement, donc l’aire sous la courbe, inchangé, mais détruit la calibration. Un modèle estimé en période favorable classe bien mais sous-estime les niveaux ; or la perte attendue, le prix et le capital dépendent des niveaux.</p></details>
+
+<details class="question"><summary>3. Établissez le seuil d’acceptation d’un prêt en fonction de la marge et de la perte en cas de défaut.</summary>
+<p>Le prêt rapporte \(m\) avec probabilité \(1 - p\) et coûte \(LGD\) avec probabilité \(p\). Il est rentable en espérance si \((1 - p)m - p \cdot LGD > 0\), soit \(p < m/(m + LGD)\). C’est un cas particulier de la règle \(p > C_{FP}/(C_{FP} + C_{FN})\), avec \(C_{FP} = m\) et \(C_{FN} = LGD\). Ce seuil n’a de sens que si les probabilités sont calibrées, et il néglige le coût du capital, que l’on peut intégrer en retranchant de la marge la rémunération exigée des fonds propres mobilisés.</p></details>
+
+<details class="question"><summary>4. Que garantissent les valeurs de Shapley, et que ne garantissent-elles pas ?</summary>
+<p>Elles garantissent un partage de l’écart entre la prédiction du client et la prédiction de référence qui est exhaustif (efficacité), symétrique, nul pour une variable sans influence et additif ; c’est l’unique partage vérifiant ces axiomes. Elles ne garantissent ni une interprétation causale, ni l’indépendance vis-à-vis de la convention de référence lorsque les variables sont corrélées, ni le caractère actionnable de l’explication, pour lequel on recourt aux explications contrefactuelles.</p></details>
+
+<details class="question"><summary>5. Pourquoi ne peut-on pas satisfaire simultanément tous les critères d’équité ?</summary>
+<p>Kleinberg, Mullainathan et Raghavan montrent que, sauf prédiction parfaite ou égalité des taux de base entre groupes, un score ne peut être à la fois calibré dans chaque groupe et équilibré pour les deux classes. Le choix d’un critère (parité démographique, égalité des chances, calibration) est donc un arbitrage normatif à justifier et documenter. Retirer la variable protégée ne suffit pas, car d’autres variables peuvent en être des approximations et la seule flexibilité du modèle peut redistribuer les gains, comme le montrent Fuster et ses coauteurs.</p></details>
+
+<details class="question"><summary>6. Le scoring de crédit d’une PME relève-t-il des systèmes à haut risque du règlement sur l’intelligence artificielle ? Et un modèle de détection de la fraude ?</summary>
+<p>Non dans les deux cas au titre de la rubrique de l’annexe III consacrée au crédit, qui vise l’évaluation de la solvabilité des personnes physiques et exclut expressément les systèmes de détection de la fraude financière. Cela n’exclut pas d’autres obligations : droit de la protection des données lorsque des personnes physiques sont concernées (par exemple un dirigeant caution), exigences prudentielles de gouvernance des modèles, orientations de l’Autorité bancaire européenne.</p></details>
+
+<details class="question"><summary>7. Pourquoi le test du khi-deux appliqué à la loi de Benford doit-il être complété par l’écart absolu moyen ?</summary>
+<p>Parce que sa puissance croît avec l’effectif : sur un fichier de plusieurs dizaines de milliers d’écritures, il rejette la conformité pour des écarts insignifiants en pratique. L’écart absolu moyen de Nigrini ne dépend pas de l’effectif et s’interprète au moyen de seuils empiriques (0,006, 0,012, 0,015 pour le premier chiffre). Dans tous les cas, un écart n’établit pas une fraude : il oriente l’échantillonnage vers les écritures à examiner sur pièces.</p></details>
+
+<details class="question"><summary>8. Quel rôle confier à un grand modèle de langage dans un processus d’octroi de crédit ?</summary>
+<p>Un rôle d’augmentation de l’analyste plutôt que de décision : extraction et structuration d’informations issues de documents, synthèse de dossier, contrôles de cohérence, première rédaction de motivations, toujours vérifiées. Il ne doit pas produire la probabilité de défaut, faute de déterminisme, de calibration et de traçabilité suffisantes, et en raison des risques d’hallucination et de confidentialité. Un système qui évaluerait la solvabilité de personnes physiques relèverait en tout état de cause du régime des systèmes à haut risque.</p></details>
+
+<!-- ===================================================================== -->
+<h2 id="exercices">Exercices du chapitre</h2>
+<p>Les exercices figurent à la fin de la section qu’ils mettent en pratique. Ils sont également regroupés dans le <a href="../exercices/laboratoire.html">laboratoire d’exercices</a>.</p>
+<ol class="index-exercices"><li><a href="#pratique-4-1">Exercice 4.1</a> : Matrice de confusion et paradoxe de l’exactitude</li><li><a href="#pratique-4-2">Exercice 4.2</a> : Aire sous la courbe ROC par la statistique de Mann-Whitney</li><li><a href="#pratique-4-3">Exercice 4.3</a> : Lire et exploiter une régression logistique</li><li><a href="#pratique-4-4">Exercice 4.4</a> : Construire une grille de score par la méthode des points pour doubler la cote</li><li><a href="#pratique-4-5">Exercice 4.5</a> : Poids de l’évidence et valeur d’information d’une variable discrétisée</li><li><a href="#pratique-4-6">Exercice 4.6</a> : Perte attendue, seuil d’acceptation et exigence de fonds propres</li><li><a href="#pratique-4-7">Exercice 4.7</a> : Tester la conformité d’un journal des achats à la loi de Benford</li><li><a href="#pratique-4-8">Exercice 4.8</a> : Dimensionner une cellule d’investigation : alertes de fraude et taux de base</li><li><a href="#pratique-4-9">Exercice 4.9</a> : Prévoir les encaissements clients par lissage exponentiel simple</li><li><a href="#pratique-4-10">Exercice 4.10</a> : Expliquer un score par les valeurs de Shapley</li><li><a href="#pratique-4-11">Exercice 4.11</a> : Mesurer l’équité d’une politique d’octroi entre deux groupes</li></ol>
+
+<h2 id="references">Références du chapitre</h2>
+<ol class="references" id="references-page"></ol>
+
+<nav class="pied-chapitre" aria-label="Chapitres voisins">
+  <a href="ch3-regtech-regulation.html"><small>Chapitre précédent</small>3. RegTech, régulation et éthique</a>
+  <a href="ch5-reporting-ia-generative.html" style="text-align:right"><small>Chapitre suivant</small>5. Reporting automatisé et IA générative</a>
+</nav>
+
+</main>
+<aside class="sommaire-page" id="sommaire-page" aria-label="Sommaire de la page"></aside>
+</div>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<script src="../assets/js/refs.js"></script>
+<script src="../assets/js/index-recherche.js"></script>
+<script src="../assets/js/glossaire-donnees.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/moteur-exercices.js"></script>
+<script src="../assets/js/composants.js"></script>
+<script src="../assets/js/exercices-ch4.js"></script>
+<script src="../assets/js/exercices-ch4-suite.js"></script>
+<script src="../assets/js/figures-ch4.js"></script>
+</body>
+</html>
