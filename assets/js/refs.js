@@ -37,7 +37,7 @@ window.FA_REFS = {
   },
   hardt2016: {
     type: 'article', chapitres: [4],
-    apa: 'Hardt, M., Price, E. et Srebro, N. (2016). Equality of opportunity in supervised learning. Dans <i>Advances in Neural Information Processing Systems 29</i> (p. 3315–3323). https://papers.nips.cc/paper/2016/file/9d2682367c3935defcb1f9e247a97c0d-Paper.pdf'
+    apa: 'Hardt, M., Price, E. et Srebro, N. (2016). Equality of opportunity in supervised learning. Dans <i>Advances in Neural Information Processing Systems 29</i> (p. 3315–3323). https://papers.neurips.cc/paper_files/paper/2016/hash/6a9659feb1216f14f7384ba499518b38-Abstract.html'
   },
   kleinberg2017: {
     type: 'article', chapitres: [4],

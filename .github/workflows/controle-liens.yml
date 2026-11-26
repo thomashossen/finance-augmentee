@@ -1,5 +1,7 @@
 # Contrôle mensuel des liens du site et de la bibliographie.
 # En cas de lien mort, l'exécution échoue et GitHub prévient le propriétaire du dépôt.
+# Le code 202 est accepté : doi.org le renvoie pour certains éditeurs (IEEE, De Gruyter)
+# dont la protection contre les robots diffère la réponse, alors que le lien est valide.
 name: Contrôle des liens
 
 on:
@@ -10,6 +12,7 @@ on:
     paths:
       - "**.html"
       - "assets/js/refs.js"
+      - ".github/workflows/controle-liens.yml"
 
 jobs:
   liens:
@@ -22,7 +25,7 @@ jobs:
           args: >-
             --no-progress
             --max-concurrency 4
-            --accept 200,206,301,302,403,429
+            --accept 200,202,206,301,302,403,429
             --exclude-path assets/vendor
             './**/*.html'
             './assets/js/refs.js'
